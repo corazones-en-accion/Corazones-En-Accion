@@ -4,22 +4,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5e9">
   <title>Corazones en Acción</title>
 
   <style>
+    :root {
+      --cream: #f8f5e9;
+      --pink: #f6a6c5;
+      --orange: #f8b18c;
+      --coral: #f5a09a;
+      --dark: #594b50;
+      --muted: #81766e;
+      --accent: #d9829e;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8f5e9;
-      overflow: hidden;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* INTRODUCCIÓN */
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      overflow: hidden;
+      color: var(--dark);
+    }
+
+    /* =================================
+       INTRODUCCIÓN ORIGINAL
+    ================================= */
 
     .intro {
       position: fixed;
@@ -30,7 +48,7 @@
       align-items: center;
       overflow: hidden;
       isolation: isolate;
-      background: #f8f5e9;
+      background: var(--cream);
       opacity: 1;
       visibility: visible;
       transition: opacity 1s ease, visibility 1s ease;
@@ -41,8 +59,6 @@
       visibility: hidden;
       pointer-events: none;
     }
-
-    /* MANCHAS DIFUMINADAS */
 
     .blobs {
       position: absolute;
@@ -62,19 +78,9 @@
       will-change: transform;
     }
 
-    .blob.pink {
-      background: #f6a6c5;
-    }
-
-    .blob.orange {
-      background: #f8b18c;
-    }
-
-    .blob.coral {
-      background: #f5a09a;
-    }
-
-    /* Manchas grandes */
+    .blob.pink { background: var(--pink); }
+    .blob.orange { background: var(--orange); }
+    .blob.coral { background: var(--coral); }
 
     .blob-1 {
       width: 340px;
@@ -111,8 +117,6 @@
       animation-delay: -3s;
     }
 
-    /* Manchas medianas */
-
     .blob-5 {
       width: 190px;
       height: 190px;
@@ -148,8 +152,6 @@
       animation-duration: 16s;
       animation-delay: -2s;
     }
-
-    /* Manchas pequeñas */
 
     .blob-9 {
       width: 120px;
@@ -188,20 +190,10 @@
     }
 
     @keyframes drift {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-
-      50% {
-        transform: translate(25px, -30px) scale(1.12);
-      }
-
-      100% {
-        transform: translate(-20px, 25px) scale(0.95);
-      }
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -30px) scale(1.12); }
+      100% { transform: translate(-20px, 25px) scale(0.95); }
     }
-
-    /* LOGO CENTRAL */
 
     .logo-container {
       position: relative;
@@ -229,7 +221,6 @@
         opacity: 0;
         transform: translateY(18px) scale(0.96);
       }
-
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -237,16 +228,9 @@
     }
 
     @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-9px);
-      }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
     }
-
-    /* TEXTO INFERIOR */
 
     .hint {
       position: absolute;
@@ -263,12 +247,8 @@
     }
 
     @keyframes fade-in {
-      to {
-        opacity: 1;
-      }
+      to { opacity: 1; }
     }
-
-    /* BOTÓN OMITIR */
 
     .skip {
       position: absolute;
@@ -289,33 +269,611 @@
       background: rgba(255, 255, 255, 0.75);
     }
 
-    /* PÁGINA PRINCIPAL */
+    /* =================================
+       FONDO ANIMADO DE LA PÁGINA
+    ================================= */
 
     .home {
+      position: relative;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 30px;
-      background: #f8f5e9;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--cream);
     }
 
-    .home h1 {
-      color: #d9829e;
-      font-size: clamp(30px, 5vw, 48px);
+    .home-blobs {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .home-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.48;
+      mix-blend-mode: multiply;
+      animation: home-drift 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .home-blob.pink { background: var(--pink); }
+    .home-blob.orange { background: var(--orange); }
+    .home-blob.coral { background: var(--coral); }
+
+    .hb1 {
+      width: 400px;
+      height: 400px;
+      top: 0;
+      left: -150px;
+    }
+
+    .hb2 {
+      width: 350px;
+      height: 350px;
+      top: 200px;
+      right: -130px;
+      animation-delay: -5s;
+    }
+
+    .hb3 {
+      width: 300px;
+      height: 300px;
+      top: 550px;
+      left: 15%;
+      animation-delay: -8s;
+    }
+
+    .hb4 {
+      width: 420px;
+      height: 420px;
+      top: 850px;
+      right: -130px;
+      animation-delay: -12s;
+    }
+
+    .hb5 {
+      width: 280px;
+      height: 280px;
+      top: 1250px;
+      left: -100px;
+      animation-delay: -3s;
+    }
+
+    .hb6 {
+      width: 330px;
+      height: 330px;
+      top: 1650px;
+      right: 10%;
+      animation-delay: -9s;
+    }
+
+    .hb7 {
+      width: 220px;
+      height: 220px;
+      top: 2300px;
+      left: 35%;
+      animation-delay: -6s;
+    }
+
+    .hb8 {
+      width: 300px;
+      height: 300px;
+      top: 2800px;
+      right: -100px;
+      animation-delay: -11s;
+    }
+
+    .hb9 {
+      width: 200px;
+      height: 200px;
+      top: 350px;
+      left: 45%;
+      animation-delay: -14s;
+    }
+
+    .hb10 {
+      width: 240px;
+      height: 240px;
+      top: 1100px;
+      left: 55%;
+      animation-delay: -7s;
+    }
+
+    .hb11 {
+      width: 180px;
+      height: 180px;
+      top: 1950px;
+      left: 5%;
+      animation-delay: -10s;
+    }
+
+    .hb12 {
+      width: 260px;
+      height: 260px;
+      top: 2500px;
+      left: 10%;
+      animation-delay: -4s;
+    }
+
+    @keyframes home-drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(35px, -35px) scale(1.15); }
+    }
+
+    /* =================================
+       ENCABEZADO Y NAVEGACIÓN
+    ================================= */
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 22px 6% 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: min(230px, 55vw);
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.035);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 35px;
+      padding: 12px 25px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(217, 130, 158, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #77616a;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: #d66e91;
+    }
+
+    .nav .nav-cta {
+      background: var(--pink);
+      color: #704253;
+      padding: 10px 19px;
+      border-radius: 30px;
+    }
+
+    .nav .nav-cta:hover {
+      background: var(--coral);
+      color: #704253;
+    }
+
+    /* =================================
+       PORTADA PRINCIPAL
+    ================================= */
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, 88%);
+      min-height: 590px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+      padding: 45px 0 85px;
+    }
+
+    .hero-content {
+      animation: content-in 1s ease both;
+    }
+
+    @keyframes content-in {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #bd6b87;
+      background: rgba(246, 166, 197, 0.22);
+      padding: 10px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      color: #cf7795;
+      font-size: clamp(42px, 5.5vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 23px;
+    }
+
+    .hero p {
+      max-width: 490px;
+      color: #756970;
+      font-size: 17px;
+      line-height: 1.85;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 25px;
+      border-radius: 35px;
+      background: #e997b2;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 8px 22px rgba(217, 130, 158, 0.23);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-4px);
+      background: #dc829f;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      animation: image-in 1.2s ease both;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes image-in {
+      from {
+        opacity: 0;
+        transform: translateX(30px) rotate(2deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+      }
+    }
+
+    .hero-image-frame {
+      position: relative;
+      width: 100%;
+      padding: 12px;
+      border-radius: 35px;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 18px 55px rgba(160, 105, 120, 0.14);
+      transform: rotate(2deg);
+    }
+
+    .hero-image-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 26px;
+    }
+
+    .image-decoration {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      right: -25px;
+      bottom: -25px;
+      border-radius: 50%;
+      background: var(--orange);
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .image-decoration.two {
+      width: 60px;
+      height: 60px;
+      top: -20px;
+      left: -20px;
+      right: auto;
+      bottom: auto;
+      background: var(--pink);
+    }
+
+    /* =================================
+       SECCIONES GENERALES
+    ================================= */
+
+    .section {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 88%);
+      margin: 0 auto;
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading span {
+      display: block;
+      color: #ce8299;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      color: #c97692;
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 16px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* =================================
+       QUIÉNES SOMOS
+    ================================= */
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 30px;
+      padding: 45px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(160, 105, 120, 0.07);
+    }
+
+    .about-card p {
+      max-width: 760px;
+      margin: auto;
+      color: #756970;
+      line-height: 1.9;
+      font-size: 17px;
+    }
+
+    /* =================================
+       VALORES
+    ================================= */
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .value-card {
+      padding: 32px 22px;
+      border-radius: 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.57);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .value-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      font-size: 29px;
+    }
+
+    .value-card:nth-child(1) .value-icon {
+      background: #f9d5e2;
+    }
+
+    .value-card:nth-child(2) .value-icon {
+      background: #fbd8bd;
+    }
+
+    .value-card:nth-child(3) .value-icon {
+      background: #f8d0ca;
+    }
+
+    .value-card h3 {
+      color: #bf728c;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* =================================
+       PROGRAMAS
+    ================================= */
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .program-card {
+      padding: 30px 25px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.63);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .program-card .number {
+      display: inline-grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border-radius: 15px;
+      background: #f8d3df;
+      color: #b65c7b;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .program-card h3 {
+      color: #bf728c;
+      font-size: 19px;
+      margin-bottom: 13px;
+    }
+
+    .program-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* =================================
+       CONTACTO
+    ================================= */
+
+    .contact-section {
+      padding-bottom: 100px;
+    }
+
+    .contact-card {
+      text-align: center;
+      padding: 55px 25px;
+      border-radius: 35px;
+      background: linear-gradient(
+        130deg,
+        rgba(246, 166, 197, 0.55),
+        rgba(248, 177, 140, 0.55),
+        rgba(245, 160, 154, 0.55)
+      );
+      box-shadow: 0 15px 40px rgba(190, 120, 135, 0.1);
+    }
+
+    .contact-card h2 {
+      color: #8f5268;
+      font-size: clamp(29px, 4vw, 42px);
       margin-bottom: 15px;
     }
 
-    .home p {
-      color: #81766e;
-      font-size: 17px;
-      max-width: 550px;
-      line-height: 1.7;
+    .contact-card p {
+      color: #785d64;
+      line-height: 1.8;
+      margin-bottom: 25px;
     }
 
-    /* RESPONSIVE */
+    .contact-link {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #cf7895;
+      border-radius: 30px;
+      padding: 14px 25px;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-4px);
+    }
+
+    /* =================================
+       PIE DE PÁGINA
+    ================================= */
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px 20px;
+      background: rgba(255, 255, 255, 0.38);
+      color: #89757b;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* =================================
+       RESPONSIVE
+    ================================= */
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-top: 55px;
+        text-align: center;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero p {
+        max-width: 550px;
+      }
+
+      .hero-image-wrap {
+        width: min(520px, 95%);
+        margin: auto;
+      }
+
+      .values-grid,
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .about-card {
+        padding: 30px 22px;
+      }
+    }
 
     @media (max-width: 600px) {
       .logo-container {
@@ -341,15 +899,71 @@
         bottom: 25px;
         font-size: 11px;
       }
+
+      .site-header {
+        padding-top: 17px;
+      }
+
+      .brand-logo {
+        width: min(190px, 55vw);
+      }
+
+      .nav {
+        gap: 12px 18px;
+        padding: 12px 15px;
+        border-radius: 20px;
+        width: 100%;
+      }
+
+      .nav a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 55px 0 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .hero-image-frame {
+        padding: 8px;
+        border-radius: 25px;
+      }
+
+      .hero-image-frame img {
+        border-radius: 19px;
+      }
+
+      .section-heading h2 {
+        font-size: 30px;
+      }
+
+      .home-blob {
+        filter: blur(60px);
+      }
+
+      .contact-card {
+        padding: 40px 20px;
+      }
     }
 
-    /* RESPETAR MOVIMIENTO REDUCIDO */
+    /* MOVIMIENTO REDUCIDO */
 
     @media (prefers-reduced-motion: reduce) {
-      .blob,
-      .logo-container,
-      .hint {
-        animation: none;
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
 
       .logo-container {
@@ -365,11 +979,11 @@
 
 <body>
 
-  <!-- INTRO -->
+  <!-- =================================
+       INTRODUCCIÓN
+  ================================= -->
 
   <section class="intro" id="intro">
-
-    <!-- MANCHAS DEL FONDO -->
 
     <div class="blobs">
       <div class="blob pink blob-1"></div>
@@ -386,11 +1000,7 @@
       <div class="blob coral blob-12"></div>
     </div>
 
-    <!-- BOTÓN OMITIR -->
-
     <button class="skip" id="skip">Omitir intro</button>
-
-    <!-- LOGO -->
 
     <div class="logo-container">
       <img
@@ -400,26 +1010,254 @@
       >
     </div>
 
-    <!-- FRASE INFERIOR -->
-
     <div class="hint">
       Corazones En Accion
     </div>
 
   </section>
 
-  <!-- PÁGINA PRINCIPAL -->
+  <!-- =================================
+       PÁGINA PRINCIPAL
+  ================================= -->
 
-  <main class="home">
-    <h1>Corazones en Acción</h1>
+  <main class="home" id="inicio">
 
-    <p>
-      Pequeñas acciones pueden generar grandes cambios.
-      Conoce nuestro proyecto y descubre cómo puedes formar parte.
-    </p>
+    <!-- MANCHAS DIFUMINADAS DE FONDO -->
+
+    <div class="home-blobs" aria-hidden="true">
+      <div class="home-blob pink hb1"></div>
+      <div class="home-blob orange hb2"></div>
+      <div class="home-blob coral hb3"></div>
+      <div class="home-blob pink hb4"></div>
+      <div class="home-blob orange hb5"></div>
+      <div class="home-blob coral hb6"></div>
+      <div class="home-blob pink hb7"></div>
+      <div class="home-blob orange hb8"></div>
+      <div class="home-blob coral hb9"></div>
+      <div class="home-blob pink hb10"></div>
+      <div class="home-blob orange hb11"></div>
+      <div class="home-blob coral hb12"></div>
+    </div>
+
+    <!-- ENCABEZADO -->
+
+    <header class="site-header">
+
+      <a href="#inicio" aria-label="Ir al inicio">
+        <img
+          class="brand-logo"
+          src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
+          alt="Logo de Corazones en Acción"
+        >
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#valores">Valores</a>
+        <a href="#programas">Programas</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
+
+    </header>
+
+    <!-- PORTADA -->
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <span class="hero-label">
+          ♥ Juntos podemos hacer la diferencia
+        </span>
+
+        <h1>
+          ¡Iluminemos<br>
+          su futuro!
+        </h1>
+
+        <p>
+          Pequeñas acciones pueden generar grandes cambios.
+          Creemos en el poder de la educación, la empatía y
+          la colaboración para construir un futuro lleno de
+          oportunidades para la niñez.
+        </p>
+
+        <a href="#nosotros" class="hero-button">
+          Conoce nuestra labor
+          <span>→</span>
+        </a>
+
+      </div>
+
+      <div class="hero-image-wrap">
+
+        <div class="image-decoration"></div>
+        <div class="image-decoration two"></div>
+
+        <div class="hero-image-frame">
+          <img
+            src="NI%C3%91OYFUNDA.png"
+            alt="Fotografía de una actividad de Corazones en Acción"
+          >
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+
+    <section class="section" id="nosotros">
+
+      <div class="section-heading">
+        <span>Conócenos</span>
+        <h2>¿Quiénes somos?</h2>
+        <p>
+          Trabajamos por una niñez que conozca sus derechos,
+          descubra sus capacidades y tenga oportunidades para
+          construir un mejor futuro.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <p>
+          En Corazones en Acción creemos que cada niña, niño y
+          adolescente merece crecer en un entorno de respeto,
+          aprendizaje, inclusión y bienestar. A través de la
+          educación y la colaboración comunitaria buscamos
+          impulsar cambios positivos en sus vidas.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- VALORES -->
+
+    <section class="section" id="valores">
+
+      <div class="section-heading">
+        <span>Lo que nos mueve</span>
+        <h2>Nuestros valores</h2>
+        <p>
+          Son la base de cada acción y de nuestro compromiso
+          con la niñez.
+        </p>
+      </div>
+
+      <div class="values-grid">
+
+        <article class="value-card">
+          <div class="value-icon">💗</div>
+          <h3>Empatía</h3>
+          <p>
+            Escuchar, comprender y acompañar a los demás
+            con respeto y solidaridad.
+          </p>
+        </article>
+
+        <article class="value-card">
+          <div class="value-icon">📚</div>
+          <h3>Educación</h3>
+          <p>
+            Impulsar el aprendizaje como una herramienta
+            para abrir nuevas oportunidades.
+          </p>
+        </article>
+
+        <article class="value-card">
+          <div class="value-icon">🌈</div>
+          <h3>Equidad</h3>
+          <p>
+            Promover oportunidades y un trato justo
+            para todas las niñas y niños.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PROGRAMAS -->
+
+    <section class="section" id="programas">
+
+      <div class="section-heading">
+        <span>Conoce nuestras iniciativas</span>
+        <h2>Programas y proyectos</h2>
+        <p>
+          Cada iniciativa representa una oportunidad para
+          aprender, compartir y crecer.
+        </p>
+      </div>
+
+      <div class="programs-grid">
+
+        <article class="program-card">
+          <span class="number">01</span>
+          <h3>Lectura en Acción</h3>
+          <p>
+            Un espacio para acercar a niñas y niños al
+            maravilloso mundo de la lectura.
+          </p>
+        </article>
+
+        <article class="program-card">
+          <span class="number">02</span>
+          <h3>Mentes Valientes</h3>
+          <p>
+            Una iniciativa orientada a fortalecer el
+            aprendizaje, la confianza y el desarrollo personal.
+          </p>
+        </article>
+
+        <article class="program-card">
+          <span class="number">03</span>
+          <h3>Héroes de la Nutri-Aventura</h3>
+          <p>
+            Una propuesta para acercar a la niñez al
+            conocimiento de la alimentación y el bienestar.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACTO -->
+
+    <section class="section contact-section" id="contacto">
+
+      <div class="contact-card">
+        <h2>¡Súmate a esta aventura!</h2>
+
+        <p>
+          Cada pequeño gesto puede convertirse en una gran
+          oportunidad para iluminar el futuro de la niñez.
+        </p>
+
+        <a
+          class="contact-link"
+          href="mailto:corazonesaccion.mx@hotmail.com"
+        >
+          Ponte en contacto
+        </a>
+      </div>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="footer">
+      <p>© 2026 Corazones en Acción</p>
+      <p>Pequeñas acciones, grandes cambios. ♥</p>
+    </footer>
+
   </main>
 
-  <!-- ANIMACIÓN Y TRANSICIÓN -->
+  <!-- =================================
+       ANIMACIÓN Y TRANSICIÓN ORIGINAL
+  ================================= -->
 
   <script>
     const intro = document.getElementById("intro");
