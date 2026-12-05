@@ -4,18 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f5e9">
-  <title>Corazones en Acción</title>
+
+  <title>Corazones en Acción | Iluminemos su futuro</title>
+
+  <meta
+    name="description"
+    content="Corazones en Acción: un espacio para compartir esperanza, sonrisas y momentos especiales."
+  >
 
   <style>
+    /* =====================================
+       1. CONFIGURACIÓN GENERAL
+    ===================================== */
+
     :root {
       --cream: #f8f5e9;
       --pink: #f6a6c5;
       --orange: #f8b18c;
       --coral: #f5a09a;
-      --dark: #594b50;
-      --muted: #81766e;
       --accent: #d9829e;
+      --dark: #594b4b;
+      --white: #ffffff;
     }
 
     * {
@@ -29,28 +38,34 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
       background: var(--cream);
-      overflow: hidden;
       color: var(--dark);
+      overflow-x: hidden;
     }
 
-    /* =================================
-       INTRODUCCIÓN ORIGINAL
-    ================================= */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* =====================================
+       2. INTRODUCCIÓN ANIMADA
+    ===================================== */
 
     .intro {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 10000;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       overflow: hidden;
-      isolation: isolate;
       background: var(--cream);
-      opacity: 1;
-      visibility: visible;
       transition: opacity 1s ease, visibility 1s ease;
     }
 
@@ -60,223 +75,161 @@
       pointer-events: none;
     }
 
-    .blobs {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(65px);
-      opacity: 0.65;
-      mix-blend-mode: multiply;
-      animation: drift 15s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-
-    .blob.pink { background: var(--pink); }
-    .blob.orange { background: var(--orange); }
-    .blob.coral { background: var(--coral); }
-
-    .blob-1 {
-      width: 340px;
-      height: 340px;
-      top: -130px;
-      left: -100px;
-      animation-duration: 19s;
-    }
-
-    .blob-2 {
-      width: 300px;
-      height: 300px;
-      bottom: -120px;
-      right: -80px;
-      animation-duration: 22s;
-      animation-delay: -5s;
-    }
-
-    .blob-3 {
-      width: 260px;
-      height: 260px;
-      top: 35%;
-      right: -130px;
-      animation-duration: 18s;
-      animation-delay: -8s;
-    }
-
-    .blob-4 {
-      width: 250px;
-      height: 250px;
-      bottom: -100px;
-      left: 10%;
-      animation-duration: 24s;
-      animation-delay: -3s;
-    }
-
-    .blob-5 {
-      width: 190px;
-      height: 190px;
-      top: 12%;
-      right: 22%;
-      animation-duration: 17s;
-      animation-delay: -7s;
-    }
-
-    .blob-6 {
-      width: 170px;
-      height: 170px;
-      top: 60%;
-      left: 5%;
-      animation-duration: 21s;
-      animation-delay: -4s;
-    }
-
-    .blob-7 {
-      width: 210px;
-      height: 210px;
-      top: -70px;
-      left: 48%;
-      animation-duration: 20s;
-      animation-delay: -9s;
-    }
-
-    .blob-8 {
-      width: 160px;
-      height: 160px;
-      bottom: 10%;
-      right: 25%;
-      animation-duration: 16s;
-      animation-delay: -2s;
-    }
-
-    .blob-9 {
-      width: 120px;
-      height: 120px;
-      top: 25%;
-      left: 25%;
-      animation-duration: 14s;
-      animation-delay: -6s;
-    }
-
-    .blob-10 {
-      width: 110px;
-      height: 110px;
-      bottom: 25%;
-      right: 8%;
-      animation-duration: 18s;
-      animation-delay: -10s;
-    }
-
-    .blob-11 {
-      width: 140px;
-      height: 140px;
-      top: 75%;
-      left: 45%;
-      animation-duration: 20s;
-      animation-delay: -12s;
-    }
-
-    .blob-12 {
-      width: 100px;
-      height: 100px;
-      top: 15%;
-      left: 70%;
-      animation-duration: 15s;
-      animation-delay: -3s;
-    }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(25px, -30px) scale(1.12); }
-      100% { transform: translate(-20px, 25px) scale(0.95); }
-    }
-
-    .logo-container {
+    .intro-logo {
       position: relative;
       z-index: 2;
-      width: min(78vw, 490px);
-      margin-top: 30px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      animation:
-        logo-in 1.5s ease forwards,
-        float 5s ease-in-out 1.5s infinite;
+      width: min(280px, 65vw);
+      animation: logoFloat 4s ease-in-out infinite;
     }
 
-    .logo {
+    .intro-logo img {
       display: block;
       width: 100%;
       height: auto;
       object-fit: contain;
     }
 
-    @keyframes logo-in {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-
-    .hint {
-      position: absolute;
-      z-index: 2;
-      bottom: 35px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      color: #8e8178;
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      opacity: 0;
-      animation: fade-in 1.5s ease 1.2s forwards;
-    }
-
-    @keyframes fade-in {
-      to { opacity: 1; }
-    }
-
-    .skip {
+    .skip-intro {
       position: absolute;
       z-index: 3;
-      top: 25px;
-      right: 25px;
-      padding: 10px 18px;
-      border: 1px solid rgba(130, 110, 100, 0.3);
+      bottom: 35px;
+      right: 35px;
+      padding: 11px 22px;
+      border: 1px solid rgba(217, 130, 158, 0.5);
       border-radius: 30px;
-      background: rgba(255, 255, 255, 0.35);
-      color: #776d66;
-      font-size: 12px;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--dark);
       cursor: pointer;
       transition: background 0.3s ease;
     }
 
-    .skip:hover {
-      background: rgba(255, 255, 255, 0.75);
+    .skip-intro:hover {
+      background: white;
     }
 
-    /* =================================
-       FONDO ANIMADO DE LA PÁGINA
-    ================================= */
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* Manchas de colores de la introducción */
+
+    .intro-blob {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.42;
+      animation: blobFloat 9s ease-in-out infinite alternate;
+    }
+
+    .intro-blob:nth-child(1) {
+      background: var(--pink);
+      top: 8%;
+      left: 8%;
+    }
+
+    .intro-blob:nth-child(2) {
+      background: var(--orange);
+      top: 12%;
+      right: 12%;
+      animation-delay: 1s;
+    }
+
+    .intro-blob:nth-child(3) {
+      background: var(--coral);
+      bottom: 10%;
+      left: 18%;
+      animation-delay: 2s;
+    }
+
+    .intro-blob:nth-child(4) {
+      background: var(--pink);
+      bottom: 12%;
+      right: 10%;
+      animation-delay: 3s;
+    }
+
+    .intro-blob:nth-child(5) {
+      background: var(--orange);
+      top: 45%;
+      left: 35%;
+      animation-delay: 1.5s;
+    }
+
+    .intro-blob:nth-child(6) {
+      background: var(--coral);
+      top: 25%;
+      left: 65%;
+      animation-delay: 2.5s;
+    }
+
+    .intro-blob:nth-child(7) {
+      background: var(--pink);
+      bottom: 35%;
+      right: 35%;
+      animation-delay: 1s;
+    }
+
+    .intro-blob:nth-child(8) {
+      background: var(--orange);
+      top: 5%;
+      left: 45%;
+      animation-delay: 3s;
+    }
+
+    .intro-blob:nth-child(9) {
+      background: var(--coral);
+      bottom: 5%;
+      left: 48%;
+      animation-delay: 2s;
+    }
+
+    .intro-blob:nth-child(10) {
+      background: var(--pink);
+      top: 55%;
+      right: 5%;
+      animation-delay: 4s;
+    }
+
+    .intro-blob:nth-child(11) {
+      background: var(--orange);
+      top: 65%;
+      left: 5%;
+      animation-delay: 2.5s;
+    }
+
+    .intro-blob:nth-child(12) {
+      background: var(--coral);
+      top: 30%;
+      right: 40%;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes blobFloat {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(25px, -30px) scale(1.15);
+      }
+    }
+
+    /* =====================================
+       3. PÁGINA PRINCIPAL
+    ===================================== */
 
     .home {
       position: relative;
-      min-height: 100vh;
       isolation: isolate;
+      min-height: 100vh;
       overflow: hidden;
       background: var(--cream);
     }
@@ -291,384 +244,350 @@
 
     .home-blob {
       position: absolute;
+      width: 300px;
+      height: 300px;
       border-radius: 50%;
       filter: blur(85px);
-      opacity: 0.48;
-      mix-blend-mode: multiply;
-      animation: home-drift 22s ease-in-out infinite alternate;
-      will-change: transform;
+      opacity: 0.32;
+      animation: homeBlobFloat 12s ease-in-out infinite alternate;
     }
 
-    .home-blob.pink { background: var(--pink); }
-    .home-blob.orange { background: var(--orange); }
-    .home-blob.coral { background: var(--coral); }
-
     .hb1 {
-      width: 400px;
-      height: 400px;
-      top: 0;
-      left: -150px;
+      background: var(--pink);
+      top: 3%;
+      left: -100px;
     }
 
     .hb2 {
-      width: 350px;
-      height: 350px;
-      top: 200px;
-      right: -130px;
-      animation-delay: -5s;
+      background: var(--orange);
+      top: 15%;
+      right: -100px;
+      animation-delay: 2s;
     }
 
     .hb3 {
-      width: 300px;
-      height: 300px;
-      top: 550px;
-      left: 15%;
-      animation-delay: -8s;
+      background: var(--coral);
+      top: 35%;
+      left: 25%;
+      animation-delay: 4s;
     }
 
     .hb4 {
-      width: 420px;
-      height: 420px;
-      top: 850px;
-      right: -130px;
-      animation-delay: -12s;
+      background: var(--pink);
+      top: 55%;
+      right: 10%;
+      animation-delay: 1s;
     }
 
     .hb5 {
-      width: 280px;
-      height: 280px;
-      top: 1250px;
-      left: -100px;
-      animation-delay: -3s;
+      background: var(--orange);
+      top: 75%;
+      left: -80px;
+      animation-delay: 3s;
     }
 
     .hb6 {
-      width: 330px;
-      height: 330px;
-      top: 1650px;
-      right: 10%;
-      animation-delay: -9s;
+      background: var(--coral);
+      top: 90%;
+      right: 20%;
+      animation-delay: 2s;
     }
 
     .hb7 {
-      width: 220px;
-      height: 220px;
-      top: 2300px;
-      left: 35%;
-      animation-delay: -6s;
+      background: var(--pink);
+      top: 25%;
+      left: 70%;
+      animation-delay: 5s;
     }
 
     .hb8 {
-      width: 300px;
-      height: 300px;
-      top: 2800px;
-      right: -100px;
-      animation-delay: -11s;
+      background: var(--orange);
+      top: 48%;
+      left: 5%;
+      animation-delay: 2s;
     }
 
     .hb9 {
-      width: 200px;
-      height: 200px;
-      top: 350px;
+      background: var(--coral);
+      top: 68%;
       left: 45%;
-      animation-delay: -14s;
+      animation-delay: 4s;
     }
 
     .hb10 {
-      width: 240px;
-      height: 240px;
-      top: 1100px;
-      left: 55%;
-      animation-delay: -7s;
+      background: var(--pink);
+      top: 105%;
+      left: 70%;
+      animation-delay: 3s;
     }
 
     .hb11 {
-      width: 180px;
-      height: 180px;
-      top: 1950px;
-      left: 5%;
-      animation-delay: -10s;
+      background: var(--orange);
+      top: 120%;
+      left: 10%;
+      animation-delay: 1s;
     }
 
     .hb12 {
-      width: 260px;
-      height: 260px;
-      top: 2500px;
-      left: 10%;
-      animation-delay: -4s;
+      background: var(--coral);
+      top: 140%;
+      right: -50px;
+      animation-delay: 5s;
     }
 
-    @keyframes home-drift {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(35px, -35px) scale(1.15); }
+    @keyframes homeBlobFloat {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(35px, -40px) scale(1.2);
+      }
     }
 
-    /* =================================
-       ENCABEZADO Y NAVEGACIÓN
-    ================================= */
+    /* =====================================
+       4. ENCABEZADO Y NAVEGACIÓN
+    ===================================== */
 
     .site-header {
       position: relative;
-      z-index: 2;
+      z-index: 5;
       width: 100%;
-      padding: 22px 6% 15px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 13px;
+      padding: 22px 7% 18px;
+      text-align: center;
     }
 
     .brand-logo {
-      width: min(230px, 55vw);
+      display: block;
+      width: 125px;
+      margin: 0 auto 15px;
+    }
+
+    .brand-logo img {
+      display: block;
+      width: 100%;
       height: auto;
       object-fit: contain;
-      transition: transform 0.3s ease;
     }
 
-    .brand-logo:hover {
-      transform: scale(1.035);
-    }
-
-    .nav {
+    .main-nav {
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 12px 35px;
-      padding: 12px 25px;
-      border-radius: 40px;
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(217, 130, 158, 0.16);
-      backdrop-filter: blur(12px);
+      gap: 32px;
     }
 
-    .nav a {
-      text-decoration: none;
-      color: #77616a;
-      font-size: 14px;
+    .main-nav a {
+      position: relative;
+      color: var(--dark);
+      font-size: 15px;
       font-weight: 600;
       transition: color 0.3s ease;
     }
 
-    .nav a:hover {
-      color: #d66e91;
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
     }
 
-    .nav .nav-cta {
-      background: var(--pink);
-      color: #704253;
-      padding: 10px 19px;
-      border-radius: 30px;
+    .main-nav a:hover {
+      color: var(--accent);
     }
 
-    .nav .nav-cta:hover {
-      background: var(--coral);
-      color: #704253;
+    .main-nav a:hover::after {
+      width: 100%;
     }
 
-    /* =================================
-       PORTADA PRINCIPAL
-    ================================= */
+    /* =====================================
+       5. PORTADA PRINCIPAL
+    ===================================== */
 
     .hero {
       position: relative;
       z-index: 1;
-      width: min(1160px, 88%);
-      min-height: 590px;
-      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
       gap: 65px;
-      padding: 45px 0 85px;
+      width: min(1180px, 86%);
+      min-height: 650px;
+      margin: 0 auto;
+      padding: 65px 0 100px;
     }
 
-    .hero-content {
-      animation: content-in 1s ease both;
+    .hero-text {
+      max-width: 550px;
     }
 
-    @keyframes content-in {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #bd6b87;
-      background: rgba(246, 166, 197, 0.22);
-      padding: 10px 17px;
+    .hero-tag {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 9px 18px;
       border-radius: 30px;
+      background: rgba(246, 166, 197, 0.25);
+      color: #b66e87;
       font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
-    .hero h1 {
-      color: #cf7795;
+    .hero-text h1 {
+      margin-bottom: 22px;
+      color: var(--dark);
       font-size: clamp(42px, 5.5vw, 72px);
       line-height: 1.08;
-      letter-spacing: -2px;
-      margin-bottom: 23px;
+      font-weight: 800;
     }
 
-    .hero p {
-      max-width: 490px;
-      color: #756970;
-      font-size: 17px;
-      line-height: 1.85;
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+
+    .hero-text p {
+      max-width: 470px;
       margin-bottom: 30px;
+      color: #766868;
+      font-size: 18px;
+      line-height: 1.8;
     }
 
     .hero-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 25px;
-      border-radius: 35px;
-      background: #e997b2;
-      color: #fff;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
-      box-shadow: 0 8px 22px rgba(217, 130, 158, 0.23);
+      display: inline-block;
+      padding: 15px 28px;
+      border-radius: 30px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(217, 130, 158, 0.25);
       transition: transform 0.3s ease, background 0.3s ease;
     }
 
     .hero-button:hover {
       transform: translateY(-4px);
-      background: #dc829f;
+      background: #c97090;
     }
 
-    .hero-image-wrap {
-      position: relative;
-      animation: image-in 1.2s ease both;
-      animation-delay: 0.2s;
-    }
-
-    @keyframes image-in {
-      from {
-        opacity: 0;
-        transform: translateX(30px) rotate(2deg);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0) rotate(0);
-      }
-    }
-
-    .hero-image-frame {
-      position: relative;
+    .hero-image {
       width: 100%;
-      padding: 12px;
-      border-radius: 35px;
-      background: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 18px 55px rgba(160, 105, 120, 0.14);
-      transform: rotate(2deg);
+      max-width: 540px;
+      justify-self: end;
     }
 
-    .hero-image-frame img {
+    /* Fotografía con animación y clic */
+
+    .memory-photo {
+      position: relative;
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 25px;
+      background: transparent;
+      cursor: pointer;
+      animation: memoryFloat 5s ease-in-out infinite;
     }
 
-    .image-decoration {
-      position: absolute;
-      width: 95px;
-      height: 95px;
-      right: -25px;
-      bottom: -25px;
-      border-radius: 50%;
-      background: var(--orange);
-      opacity: 0.8;
-      z-index: -1;
+    .memory-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 25px;
+      box-shadow: 0 18px 40px rgba(80, 50, 50, 0.17);
+      transition: transform 0.3s ease;
     }
 
-    .image-decoration.two {
-      width: 60px;
-      height: 60px;
-      top: -20px;
-      left: -20px;
-      right: auto;
-      bottom: auto;
-      background: var(--pink);
+    .memory-photo:hover img {
+      transform: scale(1.025);
     }
 
-    /* =================================
-       SECCIONES GENERALES
-    ================================= */
+    .photo-hint {
+      display: inline-block;
+      margin-top: 13px;
+      color: #b66e87;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @keyframes memoryFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* =====================================
+       6. SECCIONES GENERALES
+    ===================================== */
 
     .section {
       position: relative;
       z-index: 1;
-      width: min(1080px, 88%);
+      width: min(1100px, 86%);
       margin: 0 auto;
-      padding: 90px 0;
+      padding: 95px 0;
     }
 
     .section-heading {
+      margin-bottom: 45px;
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 45px;
     }
 
     .section-heading span {
       display: block;
-      color: #ce8299;
+      margin-bottom: 12px;
+      color: var(--accent);
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 12px;
     }
 
     .section-heading h2 {
-      color: #c97692;
-      font-size: clamp(30px, 4vw, 43px);
-      margin-bottom: 16px;
+      color: var(--dark);
+      font-size: clamp(30px, 4vw, 44px);
     }
 
     .section-heading p {
-      color: var(--muted);
-      font-size: 16px;
+      max-width: 650px;
+      margin: 15px auto 0;
+      color: #766868;
       line-height: 1.8;
     }
 
-    /* =================================
-       QUIÉNES SOMOS
-    ================================= */
+    /* =====================================
+       7. NOSOTROS
+    ===================================== */
 
-    .about-card {
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 30px;
-      padding: 45px;
-      text-align: center;
-      box-shadow: 0 12px 40px rgba(160, 105, 120, 0.07);
-    }
-
-    .about-card p {
-      max-width: 760px;
+    .about-content {
+      max-width: 800px;
       margin: auto;
-      color: #756970;
-      line-height: 1.9;
-      font-size: 17px;
+      padding: 38px;
+      border: 1px solid rgba(217, 130, 158, 0.15);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.65);
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(100, 70, 70, 0.05);
     }
 
-    /* =================================
-       VALORES
-    ================================= */
+    .about-content p {
+      color: #766868;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    /* =====================================
+       8. VALORES
+    ===================================== */
 
     .values-grid {
       display: grid;
@@ -677,188 +596,305 @@
     }
 
     .value-card {
-      padding: 32px 22px;
-      border-radius: 25px;
+      padding: 30px 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
       text-align: center;
-      background: rgba(255, 255, 255, 0.57);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 10px 25px rgba(100, 70, 70, 0.05);
       transition: transform 0.3s ease;
     }
 
     .value-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-7px);
     }
 
     .value-icon {
-      width: 65px;
-      height: 65px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 18px;
-      border-radius: 22px;
-      font-size: 29px;
-    }
-
-    .value-card:nth-child(1) .value-icon {
-      background: #f9d5e2;
-    }
-
-    .value-card:nth-child(2) .value-icon {
-      background: #fbd8bd;
-    }
-
-    .value-card:nth-child(3) .value-icon {
-      background: #f8d0ca;
+      display: block;
+      margin-bottom: 15px;
+      font-size: 36px;
     }
 
     .value-card h3 {
-      color: #bf728c;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      color: var(--accent);
       font-size: 20px;
     }
 
     .value-card p {
-      color: var(--muted);
+      color: #766868;
+      font-size: 15px;
       line-height: 1.7;
-      font-size: 14px;
     }
 
-    /* =================================
-       PROGRAMAS
-    ================================= */
+    /* =====================================
+       9. PROGRAMAS
+    ===================================== */
 
     .programs-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
     }
 
     .program-card {
-      padding: 30px 25px;
-      border-radius: 25px;
-      background: rgba(255, 255, 255, 0.63);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(12px);
-      transition: transform 0.3s ease;
-    }
-
-    .program-card:hover {
-      transform: translateY(-7px);
-    }
-
-    .program-card .number {
-      display: inline-grid;
-      place-items: center;
-      width: 43px;
-      height: 43px;
-      border-radius: 15px;
-      background: #f8d3df;
-      color: #b65c7b;
-      font-weight: bold;
-      margin-bottom: 20px;
+      padding: 32px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 25px rgba(100, 70, 70, 0.05);
     }
 
     .program-card h3 {
-      color: #bf728c;
-      font-size: 19px;
       margin-bottom: 13px;
+      color: #c77995;
+      font-size: 22px;
     }
 
     .program-card p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
+      color: #766868;
+      line-height: 1.8;
     }
 
-    /* =================================
-       CONTACTO
-    ================================= */
-
-    .contact-section {
-      padding-bottom: 100px;
-    }
+    /* =====================================
+       10. CONTACTO
+    ===================================== */
 
     .contact-card {
+      padding: 45px 30px;
+      border-radius: 28px;
+      background: rgba(246, 166, 197, 0.19);
       text-align: center;
-      padding: 55px 25px;
-      border-radius: 35px;
-      background: linear-gradient(
-        130deg,
-        rgba(246, 166, 197, 0.55),
-        rgba(248, 177, 140, 0.55),
-        rgba(245, 160, 154, 0.55)
-      );
-      box-shadow: 0 15px 40px rgba(190, 120, 135, 0.1);
     }
 
     .contact-card h2 {
-      color: #8f5268;
-      font-size: clamp(29px, 4vw, 42px);
       margin-bottom: 15px;
+      color: var(--dark);
+      font-size: 34px;
     }
 
     .contact-card p {
-      color: #785d64;
+      max-width: 600px;
+      margin: 0 auto 25px;
+      color: #766868;
       line-height: 1.8;
-      margin-bottom: 25px;
     }
 
-    .contact-link {
+    .contact-button {
       display: inline-block;
-      text-decoration: none;
-      color: white;
-      background: #cf7895;
+      padding: 14px 28px;
       border-radius: 30px;
-      padding: 14px 25px;
-      font-weight: bold;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
       transition: transform 0.3s ease;
     }
 
-    .contact-link:hover {
+    .contact-button:hover {
       transform: translateY(-4px);
     }
 
-    /* =================================
-       PIE DE PÁGINA
-    ================================= */
+    /* =====================================
+       11. PIE DE PÁGINA
+    ===================================== */
 
-    .footer {
+    .site-footer {
       position: relative;
       z-index: 1;
+      padding: 35px 20px;
+      background: rgba(217, 130, 158, 0.13);
       text-align: center;
-      padding: 30px 20px;
-      background: rgba(255, 255, 255, 0.38);
-      color: #89757b;
-      font-size: 13px;
+    }
+
+    .site-footer p {
+      color: #766868;
+      font-size: 14px;
       line-height: 1.8;
     }
 
-    /* =================================
-       RESPONSIVE
-    ================================= */
+    /* =====================================
+       12. VENTANA DE FOTOGRAFÍA Y POST-IT
+    ===================================== */
 
-    @media (max-width: 800px) {
+    .memory-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(35, 25, 30, 0.76);
+      backdrop-filter: blur(8px);
+    }
+
+    .memory-modal.active {
+      display: flex;
+    }
+
+    .memory-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      width: min(950px, 100%);
+      animation: memoryAppear 0.35s ease;
+    }
+
+    .memory-expanded-image {
+      display: block;
+      width: 60%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .memory-note {
+      position: relative;
+      width: 40%;
+      padding: 32px 27px;
+      background: #fff1b8;
+      color: #594b3c;
+      border-radius: 4px;
+      box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.2);
+      transform: rotate(2deg);
+    }
+
+    .memory-note::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 90px;
+      height: 25px;
+      background: rgba(246, 166, 197, 0.7);
+      transform: translateX(-50%) rotate(-3deg);
+    }
+
+    .memory-note h3 {
+      margin-bottom: 15px;
+      font-family: Georgia, serif;
+      font-size: 25px;
+    }
+
+    .memory-note p {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .memory-note strong {
+      display: block;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    .memory-close {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      border: 0;
+      border-radius: 50%;
+      background: white;
+      color: #594b3c;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .memory-close:hover {
+      background: #fff1b8;
+    }
+
+    @keyframes memoryAppear {
+      from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =====================================
+       13. DISEÑO RESPONSIVO
+    ===================================== */
+
+    @media (max-width: 850px) {
+      .hero {
+        gap: 35px;
+        width: 90%;
+      }
+
+      .hero-text h1 {
+        font-size: 46px;
+      }
+
+      .main-nav {
+        gap: 20px;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .site-header {
+        padding: 20px 5%;
+      }
+
+      .brand-logo {
+        width: 105px;
+      }
+
+      .main-nav {
+        gap: 15px 20px;
+      }
+
+      .main-nav a {
+        font-size: 13px;
+      }
+
       .hero {
         grid-template-columns: 1fr;
-        gap: 45px;
-        padding-top: 55px;
+        gap: 40px;
+        min-height: auto;
+        padding: 65px 0 80px;
         text-align: center;
       }
 
-      .hero-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .hero p {
-        max-width: 550px;
-      }
-
-      .hero-image-wrap {
-        width: min(520px, 95%);
+      .hero-text {
         margin: auto;
+      }
+
+      .hero-text h1 {
+        font-size: 43px;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 16px;
+      }
+
+      .hero-image {
+        width: 100%;
+        max-width: 480px;
+        justify-self: center;
+      }
+
+      .section {
+        width: 90%;
+        padding: 65px 0;
       }
 
       .values-grid,
@@ -866,95 +902,41 @@
         grid-template-columns: 1fr;
       }
 
-      .section {
-        padding: 65px 0;
+      .about-content {
+        padding: 25px;
       }
 
-      .about-card {
-        padding: 30px 22px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .logo-container {
-        width: 85vw;
+      .memory-content {
+        flex-direction: column;
+        gap: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 15px;
       }
 
-      .blob {
-        filter: blur(48px);
-      }
-
-      .blob-1,
-      .blob-2 {
-        width: 230px;
-        height: 230px;
-      }
-
-      .skip {
-        top: 18px;
-        right: 18px;
-      }
-
-      .hint {
-        bottom: 25px;
-        font-size: 11px;
-      }
-
-      .site-header {
-        padding-top: 17px;
-      }
-
-      .brand-logo {
-        width: min(190px, 55vw);
-      }
-
-      .nav {
-        gap: 12px 18px;
-        padding: 12px 15px;
-        border-radius: 20px;
+      .memory-expanded-image,
+      .memory-note {
         width: 100%;
       }
 
-      .nav a {
-        font-size: 12px;
+      .memory-expanded-image {
+        max-height: 43vh;
       }
 
-      .hero {
-        min-height: auto;
-        padding: 55px 0 65px;
+      .memory-note {
+        padding: 25px;
       }
 
-      .hero h1 {
-        letter-spacing: -1px;
+      .memory-close {
+        top: 0;
+        right: 0;
       }
 
-      .hero p {
-        font-size: 15px;
-      }
-
-      .hero-image-frame {
-        padding: 8px;
-        border-radius: 25px;
-      }
-
-      .hero-image-frame img {
-        border-radius: 19px;
-      }
-
-      .section-heading h2 {
-        font-size: 30px;
-      }
-
-      .home-blob {
-        filter: blur(60px);
-      }
-
-      .contact-card {
-        padding: 40px 20px;
+      .skip-intro {
+        right: 20px;
+        bottom: 20px;
       }
     }
-
-    /* MOVIMIENTO REDUCIDO */
 
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -965,212 +947,221 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-
-      .logo-container {
-        opacity: 1;
-      }
-
-      .hint {
-        opacity: 1;
-      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- =================================
+  <!-- =====================================
        INTRODUCCIÓN
-  ================================= -->
+  ====================================== -->
 
-  <section class="intro" id="intro">
+  <div class="intro" id="intro">
 
-    <div class="blobs">
-      <div class="blob pink blob-1"></div>
-      <div class="blob orange blob-2"></div>
-      <div class="blob coral blob-3"></div>
-      <div class="blob pink blob-4"></div>
-      <div class="blob orange blob-5"></div>
-      <div class="blob coral blob-6"></div>
-      <div class="blob pink blob-7"></div>
-      <div class="blob orange blob-8"></div>
-      <div class="blob coral blob-9"></div>
-      <div class="blob pink blob-10"></div>
-      <div class="blob orange blob-11"></div>
-      <div class="blob coral blob-12"></div>
-    </div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
+    <div class="intro-blob"></div>
 
-    <button class="skip" id="skip">Omitir intro</button>
-
-    <div class="logo-container">
+    <div class="intro-logo">
       <img
-        class="logo"
         src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
         alt="Corazones en Acción"
       >
     </div>
 
-    <div class="hint">
-      Corazones En Accion
-    </div>
+    <button class="skip-intro" id="skipIntro" type="button">
+      Omitir intro
+    </button>
 
-  </section>
+  </div>
 
-  <!-- =================================
+
+  <!-- =====================================
        PÁGINA PRINCIPAL
-  ================================= -->
+  ====================================== -->
 
   <main class="home" id="inicio">
 
-    <!-- MANCHAS DIFUMINADAS DE FONDO -->
+    <!-- Manchas de colores de fondo -->
 
-    <div class="home-blobs" aria-hidden="true">
-      <div class="home-blob pink hb1"></div>
-      <div class="home-blob orange hb2"></div>
-      <div class="home-blob coral hb3"></div>
-      <div class="home-blob pink hb4"></div>
-      <div class="home-blob orange hb5"></div>
-      <div class="home-blob coral hb6"></div>
-      <div class="home-blob pink hb7"></div>
-      <div class="home-blob orange hb8"></div>
-      <div class="home-blob coral hb9"></div>
-      <div class="home-blob pink hb10"></div>
-      <div class="home-blob orange hb11"></div>
-      <div class="home-blob coral hb12"></div>
+    <div class="home-blobs">
+      <div class="home-blob hb1"></div>
+      <div class="home-blob hb2"></div>
+      <div class="home-blob hb3"></div>
+      <div class="home-blob hb4"></div>
+      <div class="home-blob hb5"></div>
+      <div class="home-blob hb6"></div>
+      <div class="home-blob hb7"></div>
+      <div class="home-blob hb8"></div>
+      <div class="home-blob hb9"></div>
+      <div class="home-blob hb10"></div>
+      <div class="home-blob hb11"></div>
+      <div class="home-blob hb12"></div>
     </div>
+
 
     <!-- ENCABEZADO -->
 
     <header class="site-header">
 
-      <a href="#inicio" aria-label="Ir al inicio">
+      <a href="#inicio" class="brand-logo">
         <img
-          class="brand-logo"
           src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
-          alt="Logo de Corazones en Acción"
+          alt="Logo Corazones en Acción"
         >
       </a>
 
-      <nav class="nav" aria-label="Navegación principal">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#valores">Valores</a>
         <a href="#programas">Programas</a>
-        <a href="#contacto" class="nav-cta">Contacto</a>
+        <a href="#contacto">Contacto</a>
       </nav>
 
     </header>
+
 
     <!-- PORTADA -->
 
     <section class="hero">
 
-      <div class="hero-content">
+      <div class="hero-text">
 
-        <span class="hero-label">
-          ♥ Juntos podemos hacer la diferencia
+        <span class="hero-tag">
+          CORAZONES EN ACCIÓN
         </span>
 
         <h1>
-          ¡Iluminemos<br>
-          su futuro!
+          ¡Iluminemos <span>su futuro!</span>
         </h1>
 
         <p>
-          Pequeñas acciones pueden generar grandes cambios.
-          Creemos en el poder de la educación, la empatía y
-          la colaboración para construir un futuro lleno de
-          oportunidades para la niñez.
+          Cada sonrisa cuenta, cada gesto importa y cada pequeño
+          momento puede convertirse en un recuerdo inolvidable.
+          Juntos podemos crear un futuro lleno de esperanza.
         </p>
 
         <a href="#nosotros" class="hero-button">
           Conoce nuestra labor
-          <span>→</span>
         </a>
 
       </div>
 
-      <div class="hero-image-wrap">
 
-        <div class="image-decoration"></div>
-        <div class="image-decoration two"></div>
+      <!-- FOTOGRAFÍA INTERACTIVA -->
 
-        <div class="hero-image-frame">
+      <div class="hero-image">
+
+        <button
+          class="memory-photo"
+          type="button"
+          data-comment="Se sintió increíble estar ese día con los niños. Sus sonrisas y su alegría hicieron que fuera un momento inolvidable."
+          data-author="Nombre de la persona"
+          aria-label="Ver fotografía y testimonio"
+        >
+
           <img
             src="NI%C3%91OYFUNDA.png"
-            alt="Fotografía de una actividad de Corazones en Acción"
+            alt="Un recuerdo especial con los niños"
           >
-        </div>
+
+        </button>
+
+        <span class="photo-hint">
+          ✨ Haz clic en la fotografía para descubrir este recuerdo
+        </span>
 
       </div>
 
     </section>
 
-    <!-- QUIÉNES SOMOS -->
+
+    <!-- =====================================
+         NOSOTROS
+    ====================================== -->
 
     <section class="section" id="nosotros">
 
       <div class="section-heading">
+
         <span>Conócenos</span>
+
         <h2>¿Quiénes somos?</h2>
+
         <p>
-          Trabajamos por una niñez que conozca sus derechos,
-          descubra sus capacidades y tenga oportunidades para
-          construir un mejor futuro.
+          Conoce más sobre nuestra historia, nuestra misión
+          y el propósito que nos mueve.
         </p>
+
       </div>
 
-      <div class="about-card">
+      <div class="about-content">
+
         <p>
-          En Corazones en Acción creemos que cada niña, niño y
-          adolescente merece crecer en un entorno de respeto,
-          aprendizaje, inclusión y bienestar. A través de la
-          educación y la colaboración comunitaria buscamos
-          impulsar cambios positivos en sus vidas.
+          Corazones en Acción busca crear experiencias positivas,
+          compartir momentos especiales y contribuir a un futuro
+          lleno de oportunidades para quienes más lo necesitan.
         </p>
+
       </div>
 
     </section>
 
-    <!-- VALORES -->
+
+    <!-- =====================================
+         VALORES
+    ====================================== -->
 
     <section class="section" id="valores">
 
       <div class="section-heading">
-        <span>Lo que nos mueve</span>
+
+        <span>Lo que nos representa</span>
+
         <h2>Nuestros valores</h2>
+
         <p>
-          Son la base de cada acción y de nuestro compromiso
-          con la niñez.
+          Creemos que las pequeñas acciones pueden generar
+          grandes cambios.
         </p>
+
       </div>
+
 
       <div class="values-grid">
 
         <article class="value-card">
-          <div class="value-icon">💗</div>
-          <h3>Empatía</h3>
+          <span class="value-icon">💗</span>
+          <h3>Amor</h3>
           <p>
-            Escuchar, comprender y acompañar a los demás
-            con respeto y solidaridad.
+            Actuar con cariño, respeto y compromiso hacia los demás.
           </p>
         </article>
 
         <article class="value-card">
-          <div class="value-icon">📚</div>
-          <h3>Educación</h3>
+          <span class="value-icon">🤝</span>
+          <h3>Solidaridad</h3>
           <p>
-            Impulsar el aprendizaje como una herramienta
-            para abrir nuevas oportunidades.
+            Compartir, apoyar y trabajar juntos por un propósito.
           </p>
         </article>
 
         <article class="value-card">
-          <div class="value-icon">🌈</div>
-          <h3>Equidad</h3>
+          <span class="value-icon">🌟</span>
+          <h3>Esperanza</h3>
           <p>
-            Promover oportunidades y un trato justo
-            para todas las niñas y niños.
+            Creer en las posibilidades de construir un mejor futuro.
           </p>
         </article>
 
@@ -1178,45 +1169,42 @@
 
     </section>
 
-    <!-- PROGRAMAS -->
+
+    <!-- =====================================
+         PROGRAMAS
+    ====================================== -->
 
     <section class="section" id="programas">
 
       <div class="section-heading">
-        <span>Conoce nuestras iniciativas</span>
-        <h2>Programas y proyectos</h2>
+
+        <span>Nuestras actividades</span>
+
+        <h2>Lo que hacemos</h2>
+
         <p>
-          Cada iniciativa representa una oportunidad para
-          aprender, compartir y crecer.
+          Cada actividad representa una oportunidad para compartir,
+          aprender y crear recuerdos.
         </p>
+
       </div>
+
 
       <div class="programs-grid">
 
         <article class="program-card">
-          <span class="number">01</span>
-          <h3>Lectura en Acción</h3>
+          <h3>Momentos que iluminan</h3>
           <p>
-            Un espacio para acercar a niñas y niños al
-            maravilloso mundo de la lectura.
+            Espacios para convivir, compartir experiencias
+            y crear recuerdos especiales.
           </p>
         </article>
 
         <article class="program-card">
-          <span class="number">02</span>
-          <h3>Mentes Valientes</h3>
+          <h3>Acciones con corazón</h3>
           <p>
-            Una iniciativa orientada a fortalecer el
-            aprendizaje, la confianza y el desarrollo personal.
-          </p>
-        </article>
-
-        <article class="program-card">
-          <span class="number">03</span>
-          <h3>Héroes de la Nutri-Aventura</h3>
-          <p>
-            Una propuesta para acercar a la niñez al
-            conocimiento de la alimentación y el bienestar.
+            Actividades que buscan fomentar la unión,
+            la empatía y el apoyo a los demás.
           </p>
         </article>
 
@@ -1224,69 +1212,234 @@
 
     </section>
 
-    <!-- CONTACTO -->
 
-    <section class="section contact-section" id="contacto">
+    <!-- =====================================
+         CONTACTO
+    ====================================== -->
+
+    <section class="section" id="contacto">
 
       <div class="contact-card">
-        <h2>¡Súmate a esta aventura!</h2>
+
+        <h2>¡Seamos parte del cambio! 💗</h2>
 
         <p>
-          Cada pequeño gesto puede convertirse en una gran
-          oportunidad para iluminar el futuro de la niñez.
+          Cada persona puede aportar algo especial.
+          Acércate a nosotros y descubre cómo puedes formar
+          parte de Corazones en Acción.
         </p>
 
+        <!-- Sustituir el enlace por el contacto oficial -->
+
         <a
-          class="contact-link"
-          href="mailto:corazonesaccion.mx@hotmail.com"
+          href="#"
+          class="contact-button"
         >
-          Ponte en contacto
+          Contáctanos
         </a>
+
       </div>
 
     </section>
+
 
     <!-- PIE DE PÁGINA -->
 
-    <footer class="footer">
-      <p>© 2026 Corazones en Acción</p>
-      <p>Pequeñas acciones, grandes cambios. ♥</p>
+    <footer class="site-footer">
+
+      <p>
+        © 2026 Corazones en Acción.
+        Todos los derechos reservados.
+      </p>
+
+      <p>
+        Hecho con 💗 para iluminar futuros.
+      </p>
+
     </footer>
 
   </main>
 
-  <!-- =================================
-       ANIMACIÓN Y TRANSICIÓN ORIGINAL
-  ================================= -->
+
+  <!-- =====================================
+       VENTANA DE RECUERDO / POST-IT
+  ====================================== -->
+
+  <div
+    class="memory-modal"
+    id="memoryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Recuerdo y testimonio"
+    aria-hidden="true"
+  >
+
+    <div class="memory-content">
+
+      <button
+        class="memory-close"
+        id="memoryClose"
+        type="button"
+        aria-label="Cerrar ventana"
+      >
+        ×
+      </button>
+
+      <img
+        class="memory-expanded-image"
+        id="memoryExpandedImage"
+        src=""
+        alt=""
+      >
+
+      <div class="memory-note">
+
+        <h3>Un recuerdo especial 💛</h3>
+
+        <p id="memoryComment"></p>
+
+        <strong id="memoryAuthor"></strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
 
   <script>
+
+    /* INTRODUCCIÓN */
+
     const intro = document.getElementById("intro");
-    const skip = document.getElementById("skip");
+    const skipIntro = document.getElementById("skipIntro");
 
-    let introClosed = false;
+    let introFinished = false;
 
-    function closeIntro() {
-      if (introClosed) return;
+    function finishIntro() {
+      if (introFinished) return;
 
-      introClosed = true;
+      introFinished = true;
       intro.classList.add("hide");
-
-      document.body.style.overflow = "auto";
-
-      setTimeout(() => {
-        intro.style.display = "none";
-      }, 1000);
     }
 
-    skip.addEventListener("click", closeIntro);
+    const introDuration = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches ? 2500 : 6000;
 
-    window.addEventListener("load", () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setTimeout(closeIntro, 2500);
-      } else {
-        setTimeout(closeIntro, 6000);
-      }
+    const introTimer = setTimeout(
+      finishIntro,
+      introDuration
+    );
+
+    skipIntro.addEventListener("click", () => {
+      clearTimeout(introTimer);
+      finishIntro();
     });
+
+
+    /* FOTOGRAFÍAS Y TESTIMONIOS */
+
+    const memoryModal = document.getElementById("memoryModal");
+
+    const memoryClose = document.getElementById("memoryClose");
+
+    const expandedImage = document.getElementById(
+      "memoryExpandedImage"
+    );
+
+    const memoryComment = document.getElementById(
+      "memoryComment"
+    );
+
+    const memoryAuthor = document.getElementById(
+      "memoryAuthor"
+    );
+
+    let previousFocus = null;
+
+
+    /* Abrir recuerdo */
+
+    document.querySelectorAll(".memory-photo").forEach(photo => {
+
+      photo.addEventListener("click", () => {
+
+        const image = photo.querySelector("img");
+
+        previousFocus = photo;
+
+        expandedImage.src = image.src;
+        expandedImage.alt = image.alt;
+
+        memoryComment.textContent =
+          photo.dataset.comment || "Un recuerdo para compartir.";
+
+        memoryAuthor.textContent =
+          "— " + (photo.dataset.author || "Anónimo");
+
+        memoryModal.classList.add("active");
+
+        memoryModal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        memoryClose.focus();
+
+      });
+
+    });
+
+
+    /* Cerrar recuerdo */
+
+    function closeMemory() {
+
+      memoryModal.classList.remove("active");
+
+      memoryModal.setAttribute("aria-hidden", "true");
+
+      document.body.style.overflow = "";
+
+      expandedImage.src = "";
+
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+
+    }
+
+    memoryClose.addEventListener("click", closeMemory);
+
+
+    /* Cerrar al hacer clic fuera del contenido */
+
+    memoryModal.addEventListener("click", event => {
+
+      if (event.target === memoryModal) {
+        closeMemory();
+      }
+
+    });
+
+
+    /* Cerrar con ESC */
+
+    document.addEventListener("keydown", event => {
+
+      if (
+        event.key === "Escape" &&
+        memoryModal.classList.contains("active")
+      ) {
+        closeMemory();
+      }
+
+    });
+
   </script>
 
 </body>
