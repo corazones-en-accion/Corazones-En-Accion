@@ -1,12 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f4e6">
+
+  <meta name="theme-color" content="#f8f5e9">
+  <meta name="description" content="Corazones en Acción - Pequeñas acciones, grandes cambios.">
+
   <title>Corazones en Acción</title>
+
   <style>
+
+    /* ==============================
+       CONFIGURACIÓN GENERAL
+    ============================== */
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,10 +25,14 @@
 
     body {
       font-family: Arial, sans-serif;
-      background: #f7f4e6;
+      background: #f8f5e9;
       color: #29251f;
       overflow: hidden;
     }
+
+    /* ==============================
+       PÁGINA PRINCIPAL
+    ============================== */
 
     .home {
       min-height: 100vh;
@@ -31,6 +45,7 @@
     .home h1 {
       font-size: clamp(2rem, 6vw, 4rem);
       margin-bottom: 15px;
+      color: #e87582;
     }
 
     .home p {
@@ -39,6 +54,10 @@
       color: #686052;
     }
 
+    /* ==============================
+       INTRODUCCIÓN
+    ============================== */
+
     .intro {
       position: fixed;
       inset: 0;
@@ -46,182 +65,446 @@
       place-items: center;
       overflow: hidden;
       isolation: isolate;
-      background: #f7f4e6;
-      z-index: 5;
-      animation: intro-out .85s ease 5.1s forwards;
+
+      background: #f8f5e9;
+
+      z-index: 100;
+
+      opacity: 1;
+      visibility: visible;
+
+      transition:
+        opacity 0.9s ease,
+        visibility 0.9s ease;
     }
+
+    .intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* ==============================
+       MANCHAS DE COLORES PASTEL
+    ============================== */
 
     .cloud {
       position: absolute;
-      width: clamp(300px, 48vw, 720px);
+
+      width: clamp(350px, 55vw, 850px);
       aspect-ratio: 1;
-      border-radius: 48% 52% 61% 39% / 43% 45% 55% 57%;
-      filter: blur(clamp(55px, 8vw, 115px));
-      opacity: .76;
+
+      border-radius: 50%;
+
+      filter: blur(clamp(65px, 10vw, 140px));
+
+      opacity: 0.78;
+
       mix-blend-mode: multiply;
+
       z-index: -1;
-      animation: drift 13s ease-in-out infinite alternate;
+
+      pointer-events: none;
+
+      animation: drift 16s ease-in-out infinite alternate;
     }
+
+    /* ROSA PASTEL */
 
     .pink {
-      left: -17%;
-      top: -29%;
-      background: radial-gradient(ellipse, #f3a6cf, transparent 73%);
+      left: -22%;
+      top: -35%;
+
+      background: radial-gradient(
+        ellipse,
+        #f8b9d5 0%,
+        #f8c9dc 35%,
+        transparent 74%
+      );
+
+      animation-duration: 18s;
     }
 
-    .coral {
-      right: -20%;
-      bottom: -31%;
-      background: radial-gradient(ellipse, #f5a08d, transparent 74%);
-      animation-delay: -3s;
-    }
+    /* NARANJA PASTEL */
 
     .orange {
-      left: 24%;
-      bottom: -40%;
-      background: radial-gradient(ellipse, #f7bd91, transparent 74%);
-      animation-delay: -6s;
+      right: -22%;
+      bottom: -38%;
+
+      background: radial-gradient(
+        ellipse,
+        #f9c9a7 0%,
+        #ffdfc7 35%,
+        transparent 74%
+      );
+
+      animation-duration: 20s;
+      animation-delay: -5s;
     }
 
-    .lavender {
-      right: 4%;
-      top: -37%;
-      background: radial-gradient(ellipse, #c9b9df, transparent 74%);
-      animation-delay: -4s;
-    }
+    /* SEGUNDA MANCHA ROSA */
 
-    .yellow {
-      left: -24%;
-      bottom: -34%;
-      background: radial-gradient(ellipse, #f4dfa0, transparent 74%);
+    .pink-two {
+      right: 12%;
+      top: -45%;
+
+      width: clamp(250px, 38vw, 600px);
+
+      background: radial-gradient(
+        ellipse,
+        #f6c5db 0%,
+        #f9d8e5 40%,
+        transparent 74%
+      );
+
+      opacity: 0.55;
+
+      animation-duration: 22s;
       animation-delay: -8s;
     }
 
-    .blue {
-      right: 28%;
-      bottom: -45%;
-      background: radial-gradient(ellipse, #b8d8e9, transparent 74%);
-      animation-delay: -2s;
+    /* ==============================
+       LOGO
+    ============================== */
+
+    .logo-container {
+      position: relative;
+
+      width: min(78vw, 490px);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      animation: logo-in 1.4s cubic-bezier(.2,.8,.2,1) forwards,
+                 float 5s ease-in-out 1.5s infinite;
+
+      opacity: 0;
+      transform: translateY(25px) scale(0.92);
     }
 
     .logo {
       display: block;
-      width: min(76vw, 490px);
-      max-height: 78vh;
+
+      width: 100%;
+      height: auto;
+
       object-fit: contain;
-      opacity: 0;
-      transform: translateY(20px) scale(.94);
-      filter: drop-shadow(0 14px 24px rgba(70,45,35,.07));
-      animation: logo-in 1.2s ease .35s forwards,
-                 float 4.5s ease-in-out 1.7s infinite;
+
+      filter: drop-shadow(
+        0 12px 20px rgba(80, 50, 40, 0.07)
+      );
     }
+
+    /* ==============================
+       TEXTO INFERIOR
+    ============================== */
 
     .hint {
       position: absolute;
-      bottom: 30px;
-      font-size: 10px;
-      letter-spacing: .22em;
+
+      bottom: 35px;
+
+      font-size: 11px;
+
+      letter-spacing: 0.24em;
+
       text-transform: uppercase;
-      color: rgba(50,42,35,.46);
+
+      color: rgba(50, 42, 35, 0.48);
+
       opacity: 0;
-      animation: fade-in .8s ease 1.7s forwards;
+
+      animation: fade-in 1s ease 1.8s forwards;
+
+      text-align: center;
+
+      width: 100%;
+      padding: 0 15px;
     }
+
+    /* ==============================
+       BOTÓN OMITIR
+    ============================== */
 
     .skip {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      border: 1px solid rgba(45,35,25,.18);
+
+      top: 22px;
+      right: 22px;
+
+      border: 1px solid rgba(45, 35, 25, 0.17);
+
       border-radius: 999px;
-      padding: 9px 15px;
-      background: rgba(255,255,255,.35);
+
+      padding: 10px 18px;
+
+      background: rgba(255, 255, 255, 0.4);
+
       color: #51483e;
+
+      font-size: 12px;
+
+      letter-spacing: 0.04em;
+
       cursor: pointer;
-      z-index: 2;
+
+      backdrop-filter: blur(8px);
+
+      transition:
+        background 0.3s ease,
+        transform 0.3s ease;
     }
 
+    .skip:hover {
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateY(-2px);
+    }
+
+    /* ==============================
+       ANIMACIONES
+    ============================== */
+
     @keyframes logo-in {
-      to {
+
+      0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.92);
+      }
+
+      100% {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
+
     }
 
     @keyframes float {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -10px; }
+
+      0%, 100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -12px;
+      }
+
     }
 
     @keyframes drift {
-      0% { transform: translate3d(-4vw,-3vh,0) rotate(-12deg) scale(.9); }
-      100% { transform: translate3d(8vw,9vh,0) rotate(16deg) scale(1.13); }
+
+      0% {
+        transform:
+          translate3d(-5vw, -3vh, 0)
+          rotate(-10deg)
+          scale(0.9);
+      }
+
+      50% {
+        transform:
+          translate3d(5vw, 5vh, 0)
+          rotate(8deg)
+          scale(1.08);
+      }
+
+      100% {
+        transform:
+          translate3d(9vw, 8vh, 0)
+          rotate(15deg)
+          scale(1.15);
+      }
+
     }
 
     @keyframes fade-in {
-      to { opacity: 1; }
+
+      to {
+        opacity: 1;
+      }
+
     }
 
-    @keyframes intro-out {
-      to {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-    }
+    /* ==============================
+       ADAPTACIÓN A CELULARES
+    ============================== */
 
     @media (max-width: 600px) {
-      .logo {
-        width: min(84vw, 420px);
+
+      .logo-container {
+        width: 86vw;
       }
+
+      .cloud {
+        width: 95vw;
+        filter: blur(75px);
+      }
+
+      .pink {
+        left: -40%;
+        top: -25%;
+      }
+
+      .orange {
+        right: -45%;
+        bottom: -25%;
+      }
+
+      .pink-two {
+        right: -25%;
+        top: -35%;
+      }
+
+      .hint {
+        bottom: 25px;
+        font-size: 9px;
+        letter-spacing: 0.16em;
+      }
+
+      .skip {
+        top: 15px;
+        right: 15px;
+      }
+
     }
 
+    /* ==============================
+       MOVIMIENTO REDUCIDO
+    ============================== */
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
+
     }
+
   </style>
+
 </head>
 
 <body>
 
+  <!-- ==========================
+       PÁGINA PRINCIPAL
+  =========================== -->
+
   <main class="home">
+
     <div>
+
       <h1>Corazones en Acción</h1>
-      <p>Un espacio para sumar ideas, crear comunidad y transformar pequeñas acciones en algo grande.</p>
+
+      <p>
+        Un espacio para sumar ideas, crear comunidad
+        y transformar pequeñas acciones en algo grande.
+      </p>
+
     </div>
+
   </main>
 
+
+  <!-- ==========================
+       INTRODUCCIÓN ANIMADA
+  =========================== -->
+
   <section class="intro" id="intro">
+
+    <!-- Manchas de colores -->
+
     <div class="cloud pink"></div>
-    <div class="cloud coral"></div>
+
     <div class="cloud orange"></div>
-    <div class="cloud lavender"></div>
-    <div class="cloud yellow"></div>
-    <div class="cloud blue"></div>
 
-    <button class="skip" id="skip">Omitir intro</button>
+    <div class="cloud pink-two"></div>
 
-    <img class="logo" src="logo-corazones.png" alt="Corazones en Acción">
 
-    <div class="hint">Pequeñas acciones, grandes cambios</div>
+    <!-- Botón para omitir -->
+
+    <button class="skip" id="skip">
+      Omitir intro
+    </button>
+
+
+    <!-- Logo oficial -->
+
+    <div class="logo-container">
+
+      <img
+        class="logo"
+        src="logo-corazones.png"
+        alt="Logo oficial de Corazones en Acción"
+      >
+
+    </div>
+
+
+    <!-- Frase inferior -->
+
+    <div class="hint">
+      Pequeñas acciones, grandes cambios
+    </div>
+
   </section>
 
+
+  <!-- ==========================
+       JAVASCRIPT
+  =========================== -->
+
   <script>
-    const intro = document.getElementById('intro');
+
+    const intro = document.getElementById("intro");
+
+    const skipButton = document.getElementById("skip");
+
+    let introClosed = false;
 
     function closeIntro() {
-      intro.style.animation = 'intro-out .45s ease forwards';
-      document.body.style.overflow = 'auto';
+
+      if (introClosed) return;
+
+      introClosed = true;
+
+      intro.classList.add("hide");
+
+      document.body.style.overflow = "auto";
+
+      setTimeout(() => {
+
+        intro.style.display = "none";
+
+      }, 950);
+
     }
 
-    document.getElementById('skip').addEventListener('click', closeIntro);
+    // Botón para omitir
 
-    window.setTimeout(() => {
-      document.body.style.overflow = 'auto';
-    }, 6000);
+    skipButton.addEventListener("click", closeIntro);
+
+    // Cierre automático después de 6 segundos
+
+    window.addEventListener("load", () => {
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+        closeIntro();
+
+      } else {
+
+        setTimeout(closeIntro, 6000);
+
+      }
+
+    });
+
   </script>
 
 </body>
+
 </html>
