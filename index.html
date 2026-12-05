@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,1279 +6,446 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Corazones en Acción | Iluminemos su futuro</title>
 <meta name="description" content="Corazones en Acción: un espacio para compartir esperanza, sonrisas y momentos especiales.">
+<link rel="icon" type="image/png" href="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png">
 
 <style>
 :root {
-  --cream: #f8f5e9;
-  --pink: #f6a6c5;
-  --orange: #f8b18c;
-  --coral: #f5a09a;
-  --accent: #d9829e;
-  --dark: #594b4b;
-  --white: #fff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: var(--cream);
-  color: var(--dark);
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-}
-
-/* ================================
-   INTRODUCCIÓN
-================================ */
-
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--cream);
-  transition: opacity 1s ease, visibility 1s ease;
-}
-
-.intro.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.intro-logo {
-  position: relative;
-  z-index: 2;
-  width: min(280px, 65vw);
-  animation: logoFloat 4s ease-in-out infinite;
-}
-
-.intro-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.skip-intro {
-  position: absolute;
-  z-index: 3;
-  bottom: 35px;
-  right: 35px;
-  padding: 11px 22px;
-  border: 1px solid rgba(217,130,158,.5);
-  border-radius: 30px;
-  background: rgba(255,255,255,.7);
-  color: var(--dark);
-  cursor: pointer;
-}
-
-.skip-intro:hover {
-  background: white;
-}
-
-@keyframes logoFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-}
-
-.intro-blob {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  filter: blur(65px);
-  opacity: .42;
-  animation: blobFloat 9s ease-in-out infinite alternate;
-}
-
-.intro-blob:nth-child(1) { background: var(--pink); top: 8%; left: 8%; }
-.intro-blob:nth-child(2) { background: var(--orange); top: 12%; right: 12%; animation-delay: 1s; }
-.intro-blob:nth-child(3) { background: var(--coral); bottom: 10%; left: 18%; animation-delay: 2s; }
-.intro-blob:nth-child(4) { background: var(--pink); bottom: 12%; right: 10%; animation-delay: 3s; }
-.intro-blob:nth-child(5) { background: var(--orange); top: 45%; left: 35%; animation-delay: 1.5s; }
-.intro-blob:nth-child(6) { background: var(--coral); top: 25%; left: 65%; animation-delay: 2.5s; }
-.intro-blob:nth-child(7) { background: var(--pink); bottom: 35%; right: 35%; animation-delay: 1s; }
-.intro-blob:nth-child(8) { background: var(--orange); top: 5%; left: 45%; animation-delay: 3s; }
-.intro-blob:nth-child(9) { background: var(--coral); bottom: 5%; left: 48%; animation-delay: 2s; }
-.intro-blob:nth-child(10) { background: var(--pink); top: 55%; right: 5%; animation-delay: 4s; }
-.intro-blob:nth-child(11) { background: var(--orange); top: 65%; left: 5%; animation-delay: 2.5s; }
-.intro-blob:nth-child(12) { background: var(--coral); top: 30%; right: 40%; animation-delay: 1.5s; }
-
-@keyframes blobFloat {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(25px,-30px) scale(1.15); }
-}
-
-/* ================================
-   FONDO PRINCIPAL
-================================ */
-
-.home {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  overflow: hidden;
-  background: transparent;
-}
-
-.home-blobs {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.home-blob {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  filter: blur(85px);
-  opacity: .32;
-  animation: homeBlobFloat 12s ease-in-out infinite;
-}
-
-.hb1 { background: var(--pink); top: 3%; left: -100px; }
-.hb2 { background: var(--orange); top: 15%; right: -100px; animation-delay: 2s; }
-.hb3 { background: var(--coral); top: 35%; left: 25%; animation-delay: 4s; }
-.hb4 { background: var(--pink); top: 55%; right: 10%; animation-delay: 1s; }
-.hb5 { background: var(--orange); top: 75%; left: -80px; animation-delay: 3s; }
-.hb6 { background: var(--coral); top: 90%; right: 20%; animation-delay: 2s; }
-.hb7 { background: var(--pink); top: 25%; left: 70%; animation-delay: 5s; }
-.hb8 { background: var(--orange); top: 48%; left: 5%; animation-delay: 2s; }
-.hb9 { background: var(--coral); top: 68%; left: 45%; animation-delay: 4s; }
-.hb10 { background: var(--pink); top: 105%; left: 70%; animation-delay: 3s; }
-.hb11 { background: var(--orange); top: 120%; left: 10%; animation-delay: 1s; }
-.hb12 { background: var(--coral); top: 140%; right: -50px; animation-delay: 5s; }
-
-@keyframes homeBlobFloat {
-  0% { transform: translate(0,0) scale(1); }
-  25% { transform: translate(28px,-22px) scale(1.12); }
-  50% { transform: translate(5px,-42px) scale(1.2); }
-  75% { transform: translate(-25px,-18px) scale(1.1); }
-  100% { transform: translate(0,0) scale(1); }
-}
-
-/* ================================
-   ANIMACIÓN DE FOTOGRAFÍAS
-================================ */
-
-.photo-float {
-  animation: photoFloat 6s ease-in-out infinite;
-}
-
-.photo-float:nth-child(even) {
-  animation-delay: 1.5s;
-}
-
-@keyframes photoFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
-}
-
-/* ================================
-   ENCABEZADO
-================================ */
-
-.site-header {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  padding: 22px 7% 18px;
-  text-align: center;
-}
-
-.brand-logo {
-  display: block;
-  width: 175px;
-  margin: 0 auto 15px;
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity .45s ease, transform .45s ease;
-}
-
-.site-header.logo-hidden .brand-logo {
-  opacity: 0;
-  transform: translateY(-18px) scale(.92);
-  pointer-events: none;
-}
-
-.brand-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.main-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 32px;
-}
-
-.main-nav a {
-  position: relative;
-  color: var(--dark);
-  font-size: 15px;
-  font-weight: 600;
-  transition: color .3s ease;
-}
-
-.main-nav a::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  transition: width .3s ease;
-}
-
-.main-nav a:hover {
-  color: var(--accent);
-}
-
-.main-nav a:hover::after {
-  width: 100%;
-}
-
-/* ================================
-   BOTONES FLOTANTES
-================================ */
-
-.floating-actions {
-  position: fixed;
-  right: 26px;
-  bottom: 26px;
-  z-index: 9000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(18px);
-  transition: opacity .4s ease, visibility .4s ease, transform .4s ease;
-}
-
-.floating-actions.visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.floating-action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 62px;
-  height: 62px;
-  padding: 9px;
-  border: 2px solid rgba(255,255,255,.9);
-  border-radius: 50%;
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 8px 24px rgba(89,75,75,.2);
-  cursor: pointer;
-  transition: box-shadow .25s ease, background .25s ease;
-  animation: actionFloat 4s ease-in-out infinite;
-}
-
-.floating-action:hover {
-  box-shadow: 0 12px 28px rgba(89,75,75,.28);
-  background: #fff;
-}
-
-.floating-action.instagram {
-  background: linear-gradient(135deg,#f6a6c5,#f8b18c);
-  animation-delay: 1.1s;
-}
-
-.floating-action img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.floating-action.instagram svg {
-  width: 29px;
-  height: 29px;
-  fill: none;
-  stroke: white;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@keyframes actionFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-/* ================================
-   PORTADA
-================================ */
-
-.hero {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-  width: min(1180px,86%);
-  min-height: 650px;
-  margin: 0 auto;
-  padding: 65px 0 100px;
-}
-
-.hero-text {
-  max-width: 550px;
-}
-
-.hero-tag {
-  display: inline-block;
-  margin-bottom: 20px;
-  padding: 9px 18px;
-  border-radius: 30px;
-  background: rgba(246,166,197,.25);
-  color: #b66e87;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.hero-text h1 {
-  margin-bottom: 22px;
-  color: var(--dark);
-  font-size: clamp(42px,5.5vw,72px);
-  line-height: 1.08;
-  font-weight: 800;
-}
-
-.hero-text h1 span {
-  color: var(--accent);
-}
-
-.hero-text p {
-  max-width: 470px;
-  margin-bottom: 30px;
-  color: #766868;
-  font-size: 18px;
-  line-height: 1.8;
-}
-
-.hero-button {
-  display: inline-block;
-  padding: 15px 28px;
-  border-radius: 30px;
-  background: var(--accent);
-  color: white;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(217,130,158,.25);
-  transition: transform .3s ease, background .3s ease;
-}
-
-.hero-button:hover {
-  transform: translateY(-4px);
-  background: #c97090;
-}
-
-.hero-image {
-  width: 100%;
-  max-width: 540px;
-  justify-self: end;
-}
-
-.memory-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 25px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.memory-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 25px;
-  box-shadow: 0 18px 40px rgba(80,50,50,.17);
-  transition: transform .3s ease;
-}
-
-.memory-photo:hover img {
-  transform: scale(1.025);
-}
-
-.photo-hint {
-  display: inline-block;
-  margin-top: 13px;
-  color: #b66e87;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* ================================
-   SECCIONES
-================================ */
-
-.section {
-  position: relative;
-  z-index: 1;
-  width: min(1100px,86%);
-  margin: 0 auto;
-  padding: 95px 0;
-}
-
-.section-heading {
-  margin-bottom: 45px;
-  text-align: center;
-}
-
-.section-heading span {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.section-heading h2 {
-  color: var(--dark);
-  font-size: clamp(30px,4vw,44px);
-}
-
-.section-heading p {
-  max-width: 650px;
-  margin: 15px auto 0;
-  color: #766868;
-  line-height: 1.8;
-}
-
-/* ================================
-   NOSOTROS
-================================ */
-
-.about-content {
-  max-width: 900px;
-  margin: auto;
-  padding: 38px;
-  border: 1px solid rgba(217,130,158,.15);
-  border-radius: 25px;
-  background: rgba(255,255,255,.65);
-  text-align: center;
-  box-shadow: 0 12px 35px rgba(100,70,70,.05);
-}
-
-.about-content p {
-  color: #766868;
-  font-size: 17px;
-  line-height: 1.9;
-}
-
-.about-details {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 24px;
-  margin-top: 25px;
-}
-
-.about-detail {
-  padding: 30px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.76);
-  box-shadow: 0 10px 25px rgba(100,70,70,.05);
-}
-
-.about-detail h3 {
-  margin-bottom: 14px;
-  color: var(--accent);
-  font-size: 22px;
-}
-
-.about-detail p {
-  color: #766868;
-  line-height: 1.8;
-}
-
-.objective-card {
-  margin-top: 25px;
-  padding: 35px;
-  border-radius: 24px;
-  background: linear-gradient(135deg,rgba(246,166,197,.25),rgba(248,177,140,.25));
-  text-align: center;
-}
-
-.objective-card h3 {
-  margin-bottom: 12px;
-  color: var(--dark);
-  font-size: 23px;
-}
-
-.objective-card p {
-  color: #766868;
-  line-height: 1.8;
-}
-
-/* ================================
-   VALORES
-================================ */
-
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-}
-
-.value-card {
-  padding: 30px 22px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.72);
-  text-align: center;
-  box-shadow: 0 10px 25px rgba(100,70,70,.05);
-  transition: transform .3s ease;
-}
-
-.value-card:hover {
-  transform: translateY(-7px);
-}
-
-.value-icon {
-  display: block;
-  margin-bottom: 15px;
-  font-size: 36px;
-}
-
-.value-card h3 {
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 20px;
-}
-
-.value-card p {
-  color: #766868;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* ================================
-   ACTIVIDADES
-================================ */
-
-.programs-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 28px;
-}
-
-.program-card {
-  padding: 30px;
-  border: 1px solid rgba(217,130,158,.13);
-  border-radius: 24px;
-  background: rgba(255,255,255,.76);
-  box-shadow: 0 10px 25px rgba(100,70,70,.05);
-}
-
-.program-card h3 {
-  margin-bottom: 12px;
-  color: #c77995;
-  font-size: 24px;
-}
-
-.program-tag {
-  display: inline-block;
-  margin-bottom: 16px;
-  padding: 7px 13px;
-  border-radius: 20px;
-  background: rgba(246,166,197,.22);
-  color: #b66e87;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.activity-photos {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 14px;
-  margin: 20px 0;
-}
-
-.activity-photo {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 17px;
-  box-shadow: 0 8px 22px rgba(80,50,50,.12);
-}
-
-.activity-photos img:nth-child(2) {
-  animation-delay: 1.8s;
-}
-
-.justification {
-  margin-top: 22px;
-  padding: 23px;
-  border-radius: 18px;
-  background: #fff1e8;
-}
-
-.justification h4 {
-  margin-bottom: 14px;
-  color: #b66e87;
-  font-size: 18px;
-}
-
-.justification p {
-  margin-bottom: 13px;
-  color: #766868;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.justification p:last-child {
-  margin-bottom: 0;
-}
-
-.justification .final-message {
-  color: var(--dark);
-  font-weight: 600;
-}
-
-/* ================================
-   FUNDADORA INTERACTIVA
-================================ */
-
-.team-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: 0;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 30px;
-  border: 1px solid rgba(217,130,158,.16);
-  border-radius: 28px;
-  background: rgba(255,255,255,.76);
-  box-shadow: 0 14px 38px rgba(100,70,70,.08);
-  transition: grid-template-columns .65s ease;
-}
-
-.team-card.is-open {
-  grid-template-columns: minmax(250px,.85fr) minmax(0,1.15fr);
-  gap: 35px;
-}
-
-.team-photo-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  text-align: center;
-}
-
-.team-photo-button {
-  display: block;
-  width: min(100%,390px);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  text-align: center;
-}
-
-.team-photo-wrap {
-  position: relative;
-  display: block;
-  width: 100%;
-  animation: photoFloat 6s ease-in-out infinite;
-}
-
-.team-photo-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 14px -12px -12px 14px;
-  z-index: -1;
-  border-radius: 25px;
-  background: linear-gradient(135deg,var(--pink),var(--orange));
-  opacity: .65;
-}
-
-.team-photo {
-  display: block;
-  width: 100%;
-  max-height: 480px;
-  border-radius: 23px;
-  object-fit: cover;
-  box-shadow: 0 15px 35px rgba(80,50,50,.15);
-}
-
-.team-name {
-  display: block;
-  margin-top: 24px;
-  color: var(--dark);
-  font-size: 27px;
-  font-weight: 800;
-}
-
-.team-role {
-  display: block;
-  margin-top: 7px;
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.team-hint {
-  display: inline-block;
-  margin-top: 15px;
-  color: #b66e87;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.team-info {
-  min-width: 0;
-  max-width: 0;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateX(35px);
-  transition:
-    max-width .65s ease,
-    max-height .65s ease,
-    opacity .5s ease,
-    transform .65s ease;
-}
-
-.team-card.is-open .team-info {
-  max-width: 650px;
-  max-height: 1200px;
-  opacity: 1;
-  transform: translateX(0);
-  transition-delay: .15s;
-}
-
-.team-info-inner {
-  min-width: 0;
-}
-
-.team-info .team-label {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 8px 15px;
-  border-radius: 30px;
-  background: rgba(246,166,197,.25);
-  color: #b66e87;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.team-info h3 {
-  margin-bottom: 8px;
-  color: var(--dark);
-  font-size: clamp(27px,3vw,38px);
-}
-
-.team-description {
-  color: #766868;
-  font-size: 16px;
-  line-height: 1.85;
-}
-
-.founder-quote {
-  position: relative;
-  margin-top: 25px;
-  padding: 26px 25px 24px;
-  border-left: 4px solid var(--accent);
-  border-radius: 5px 18px 18px 5px;
-  background: #fff1e8;
-  color: #685454;
-  box-shadow: 0 9px 24px rgba(100,70,70,.06);
-}
-
-.founder-quote::before {
-  content: "“";
-  display: block;
-  margin-bottom: -8px;
-  color: var(--accent);
-  font-family: Georgia,serif;
-  font-size: 48px;
-  line-height: 1;
-}
-
-.founder-quote p {
-  font-family: Georgia,serif;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.founder-quote cite {
-  display: block;
-  margin-top: 16px;
-  color: #b66e87;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.team-close-hint {
-  display: block;
-  margin-top: 18px;
-  color: #b66e87;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* ================================
-   GALERÍA
-================================ */
-
-.gallery-empty {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 45px 30px;
-  border: 2px dashed rgba(217,130,158,.35);
-  border-radius: 25px;
-  background: rgba(255,255,255,.58);
-  text-align: center;
-}
-
-.gallery-empty-icon {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 44px;
-}
-
-.gallery-empty h3 {
-  margin-bottom: 10px;
-  color: var(--accent);
-  font-size: 23px;
-}
-
-.gallery-empty p {
-  color: #766868;
-  line-height: 1.8;
-}
-
-/* ================================
-   CONTACTO
-================================ */
-
-.contact-card {
-  padding: 45px 30px;
-  border-radius: 28px;
-  background: rgba(246,166,197,.19);
-  text-align: center;
-}
-
-.contact-card h2 {
-  margin-bottom: 15px;
-  color: var(--dark);
-  font-size: 34px;
-}
-
-.contact-card p {
-  max-width: 600px;
-  margin: 0 auto 25px;
-  color: #766868;
-  line-height: 1.8;
-}
-
-.contact-button {
-  display: inline-block;
-  padding: 14px 28px;
-  border-radius: 30px;
-  background: var(--accent);
-  color: white;
-  font-weight: 700;
-  transition: transform .3s ease;
-}
-
-.contact-button:hover {
-  transform: translateY(-4px);
-}
-
-/* ================================
-   PIE DE PÁGINA
-================================ */
-
-.site-footer {
-  position: relative;
-  z-index: 1;
-  padding: 35px 20px;
-  background: rgba(217,130,158,.13);
-  text-align: center;
-}
-
-.site-footer p {
-  color: #766868;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ================================
-   VENTANA DE FOTOGRAFÍA
-================================ */
-
-.memory-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background: rgba(35,25,30,.76);
-  backdrop-filter: blur(8px);
-}
-
-.memory-modal.active {
-  display: flex;
-}
-
-.memory-content {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 300px;
-  align-items: center;
-  gap: 30px;
-  width: min(1450px,96vw);
-  height: 90vh;
-  animation: memoryAppear .35s ease;
-}
-
-.memory-expanded-image {
-  display: block;
-  width: 100%;
-  height: 88vh;
-  max-height: 88vh;
-  object-fit: contain;
-  border-radius: 18px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.4);
-}
-
-.memory-note {
-  position: relative;
-  width: 100%;
-  padding: 35px 28px;
-  background: #fff1b8;
-  color: #594b3c;
-  border-radius: 4px;
-  box-shadow: 4px 8px 20px rgba(0,0,0,.2);
-  transform: rotate(2deg);
-}
-
-.memory-note::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  width: 90px;
-  height: 25px;
-  background: rgba(246,166,197,.7);
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.memory-note h3 {
-  margin-bottom: 15px;
-  font-family: Georgia,serif;
-  font-size: 25px;
-}
-
-.memory-note p {
-  font-family: Georgia,serif;
-  font-size: 17px;
-  line-height: 1.7;
-}
-
-.memory-note strong {
-  display: block;
-  margin-top: 22px;
-  font-size: 14px;
-}
-
-.memory-close {
-  position: absolute;
-  top: -18px;
-  right: -18px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  border: 0;
-  border-radius: 50%;
-  background: white;
-  color: #594b3c;
-  font-size: 26px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
-}
-
-.memory-close:hover {
-  background: #fff1b8;
-}
-
-@keyframes memoryAppear {
-  from { opacity: 0; transform: translateY(15px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* ================================
-   RESPONSIVE
-================================ */
-
-@media(max-width:850px) {
-  .hero {
-    gap: 35px;
-    width: 90%;
+  --cream:#f8f5e9;
+  --pink:#f6a6c5;
+  --orange:#f8b18c;
+  --coral:#f5a09a;
+  --accent:#d9829e;
+  --dark:#594b4b;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+/* INTRODUCCIÓN */
+.intro{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--cream);
+  transition:opacity 1s ease,visibility 1s ease;
+}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-logo{position:relative;z-index:2;width:min(280px,65vw);animation:logoFloat 4s ease-in-out infinite}
+.intro-logo img{display:block;width:100%;height:auto;object-fit:contain}
+.skip-intro{
+  position:absolute;z-index:3;bottom:35px;right:35px;
+  padding:11px 22px;border:1px solid rgba(217,130,158,.5);
+  border-radius:30px;background:rgba(255,255,255,.7);
+  color:var(--dark);cursor:pointer
+}
+.skip-intro:hover{background:white}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+/* MANCHAS DEL FONDO DE INTRO */
+.intro-blob,.home-blob{
+  position:absolute;border-radius:50%;
+  filter:blur(75px);pointer-events:none;
+}
+.intro-blob{width:240px;height:240px;opacity:.48;animation:blobFloat 10s ease-in-out infinite alternate}
+.intro-blob:nth-child(1){background:var(--pink);top:8%;left:8%}
+.intro-blob:nth-child(2){background:var(--orange);top:12%;right:12%;animation-delay:1s}
+.intro-blob:nth-child(3){background:var(--coral);bottom:10%;left:18%;animation-delay:2s}
+.intro-blob:nth-child(4){background:var(--pink);bottom:12%;right:10%;animation-delay:3s}
+.intro-blob:nth-child(5){background:var(--orange);top:45%;left:35%;animation-delay:1.5s}
+.intro-blob:nth-child(6){background:var(--coral);top:25%;left:65%;animation-delay:2.5s}
+.intro-blob:nth-child(7){background:var(--pink);bottom:35%;right:35%;animation-delay:1s}
+.intro-blob:nth-child(8){background:var(--orange);top:5%;left:45%;animation-delay:3s}
+.intro-blob:nth-child(9){background:var(--coral);bottom:5%;left:48%;animation-delay:2s}
+.intro-blob:nth-child(10){background:var(--pink);top:55%;right:5%;animation-delay:4s}
+.intro-blob:nth-child(11){background:var(--orange);top:65%;left:5%;animation-delay:2.5s}
+.intro-blob:nth-child(12){background:var(--coral);top:30%;right:40%;animation-delay:1.5s}
+@keyframes blobFloat{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(35px,-35px) scale(1.2)}
+}
+
+/* PÁGINA Y FONDO ANIMADO */
+.home{
+  position:relative;isolation:isolate;min-height:100vh;
+  overflow:clip;background:transparent;
+}
+.home-blobs{
+  position:fixed;inset:0;width:100%;height:100vh;
+  z-index:-1;overflow:hidden;pointer-events:none;
+}
+.home-blob{
+  width:clamp(220px,28vw,440px);
+  height:clamp(220px,28vw,440px);
+  opacity:.48;
+  animation:homeBlobFloat 16s ease-in-out infinite;
+}
+.hb1{background:var(--pink);top:-12%;left:-9%}
+.hb2{background:var(--orange);top:5%;right:-10%;animation-delay:2s}
+.hb3{background:var(--coral);top:28%;left:25%;animation-delay:4s}
+.hb4{background:var(--pink);top:42%;right:5%;animation-delay:1s}
+.hb5{background:var(--orange);top:62%;left:-10%;animation-delay:3s}
+.hb6{background:var(--coral);top:80%;right:15%;animation-delay:2s}
+.hb7{background:var(--pink);top:18%;left:70%;animation-delay:5s}
+.hb8{background:var(--orange);top:48%;left:4%;animation-delay:2s}
+.hb9{background:var(--coral);top:68%;left:45%;animation-delay:4s}
+.hb10{background:var(--pink);top:90%;left:70%;animation-delay:3s}
+.hb11{background:var(--orange);top:35%;left:80%;animation-delay:1s}
+.hb12{background:var(--coral);top:10%;left:38%;animation-delay:5s}
+.hb13{background:var(--pink);top:75%;left:25%;animation-delay:2s}
+.hb14{background:var(--orange);top:55%;right:35%;animation-delay:4s}
+@keyframes homeBlobFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(35px,-28px) scale(1.12)}
+  50%{transform:translate(-12px,-48px) scale(1.18)}
+  75%{transform:translate(-30px,-12px) scale(1.08)}
+}
+
+/* FOTOGRAFÍAS FLOTANTES */
+.photo-float{animation:photoFloat 6s ease-in-out infinite}
+.photo-float:nth-child(even){animation-delay:1.5s}
+@keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+/* ENCABEZADO */
+.site-header{
+  position:relative;z-index:5;width:100%;
+  padding:22px 5% 18px;text-align:center
+}
+.brand-logo{display:block;width:175px;margin:0 auto 15px;transition:opacity .45s ease,transform .45s ease}
+.site-header.logo-hidden .brand-logo{opacity:0;transform:translateY(-18px) scale(.92);pointer-events:none}
+.brand-logo img{display:block;width:100%;height:auto;object-fit:contain}
+.main-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:32px}
+.main-nav a{position:relative;color:var(--dark);font-size:15px;font-weight:600;transition:color .3s}
+.main-nav a::after{
+  content:"";position:absolute;bottom:-6px;left:0;width:0;height:2px;
+  background:var(--accent);transition:width .3s
+}
+.main-nav a:hover{color:var(--accent)}
+.main-nav a:hover::after{width:100%}
+
+/* ACCESOS FLOTANTES */
+.floating-actions{
+  position:fixed;right:26px;bottom:26px;z-index:9000;
+  display:flex;flex-direction:column;align-items:center;gap:15px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(18px);
+  transition:opacity .4s,visibility .4s,transform .4s
+}
+.floating-actions.visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.floating-action{
+  display:flex;align-items:center;justify-content:center;
+  width:62px;height:62px;padding:9px;
+  border:2px solid rgba(255,255,255,.9);border-radius:50%;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 8px 24px rgba(89,75,75,.2);
+  cursor:pointer;transition:box-shadow .25s,background .25s;
+  animation:actionFloat 4s ease-in-out infinite
+}
+.floating-action:hover{box-shadow:0 12px 28px rgba(89,75,75,.28);background:#fff}
+.floating-action.instagram{background:linear-gradient(135deg,#f6a6c5,#f8b18c);animation-delay:1.1s}
+.floating-action img{display:block;width:100%;height:100%;object-fit:contain}
+.floating-action.instagram svg{width:29px;height:29px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes actionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* PORTADA */
+.hero{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:clamp(35px,6vw,100px);
+  width:min(1500px,92%);min-height:650px;
+  margin:0 auto;padding:65px 0 100px
+}
+.hero-text{max-width:650px}
+.hero-tag{
+  display:inline-block;margin-bottom:20px;padding:9px 18px;
+  border-radius:30px;background:rgba(246,166,197,.3);
+  color:#b66e87;font-size:13px;font-weight:700;letter-spacing:1px
+}
+.hero-text h1{margin-bottom:22px;color:var(--dark);font-size:clamp(42px,5.5vw,78px);line-height:1.08;font-weight:800}
+.hero-text h1 span{color:var(--accent)}
+.hero-text p{max-width:550px;margin-bottom:30px;color:#766868;font-size:18px;line-height:1.8}
+.hero-button{
+  display:inline-block;padding:15px 28px;border-radius:30px;
+  background:var(--accent);color:white;font-weight:700;
+  box-shadow:0 8px 20px rgba(217,130,158,.25);
+  transition:transform .3s,background .3s
+}
+.hero-button:hover{transform:translateY(-4px);background:#c97090}
+.hero-image{width:100%;max-width:680px;justify-self:end}
+.memory-photo{
+  position:relative;display:block;width:100%;padding:0;
+  border:0;border-radius:22px;background:transparent;cursor:pointer;
+  text-align:inherit
+}
+.memory-photo img{
+  display:block;width:100%;height:auto;border-radius:22px;
+  box-shadow:0 18px 40px rgba(80,50,50,.17);
+  transition:transform .3s ease
+}
+.memory-photo:hover img{transform:scale(1.025)}
+.photo-hint{display:inline-block;margin-top:13px;color:#b66e87;font-size:14px;font-weight:600}
+
+/* SECCIONES GENERALES */
+.section{
+  position:relative;z-index:1;
+  width:min(1500px,92%);margin:0 auto;padding:100px 0
+}
+.section-heading{margin-bottom:48px;text-align:center}
+.section-heading span{
+  display:block;margin-bottom:12px;color:var(--accent);
+  font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase
+}
+.section-heading h2{color:var(--dark);font-size:clamp(30px,4vw,48px)}
+.section-heading p{max-width:750px;margin:15px auto 0;color:#766868;line-height:1.8}
+
+/* NOSOTROS */
+.about-content{
+  width:100%;margin:auto;padding:42px;
+  border:1px solid rgba(217,130,158,.15);border-radius:25px;
+  background:rgba(255,255,255,.68);text-align:center;
+  box-shadow:0 12px 35px rgba(100,70,70,.05)
+}
+.about-content p{color:#766868;font-size:18px;line-height:1.9}
+.about-details{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:28px}
+.about-detail{
+  padding:35px;border-radius:22px;background:rgba(255,255,255,.78);
+  box-shadow:0 10px 25px rgba(100,70,70,.05)
+}
+.about-detail h3{margin-bottom:14px;color:var(--accent);font-size:24px}
+.about-detail p{color:#766868;line-height:1.8;font-size:16px}
+.objective-card{
+  margin-top:28px;padding:40px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(246,166,197,.3),rgba(248,177,140,.3));
+  text-align:center
+}
+.objective-card h3{margin-bottom:12px;color:var(--dark);font-size:25px}
+.objective-card p{color:#766868;line-height:1.8;font-size:16px}
+
+/* VALORES */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.value-card{
+  padding:38px 28px;border-radius:22px;background:rgba(255,255,255,.76);
+  text-align:center;box-shadow:0 10px 25px rgba(100,70,70,.05);
+  transition:transform .3s
+}
+.value-card:hover{transform:translateY(-7px)}
+.value-icon{display:block;margin-bottom:15px;font-size:40px}
+.value-card h3{margin-bottom:12px;color:var(--accent);font-size:22px}
+.value-card p{color:#766868;font-size:16px;line-height:1.7}
+
+/* ACTIVIDADES */
+.programs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.program-card{
+  min-width:0;padding:clamp(22px,3vw,40px);
+  border:1px solid rgba(217,130,158,.16);border-radius:26px;
+  background:rgba(255,255,255,.8);
+  box-shadow:0 12px 30px rgba(100,70,70,.06)
+}
+.program-card h3{margin-bottom:15px;color:#c77995;font-size:clamp(22px,2.2vw,28px)}
+.program-card>p{color:#766868;font-size:16px;line-height:1.8}
+.program-tag{
+  display:inline-block;margin-bottom:16px;padding:7px 13px;
+  border-radius:20px;background:rgba(246,166,197,.25);
+  color:#b66e87;font-size:12px;font-weight:700
+}
+.activity-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px 0}
+.activity-photo-button{
+  display:block;width:100%;padding:0;border:0;border-radius:17px;
+  background:transparent;cursor:pointer;overflow:visible
+}
+.activity-photo{
+  display:block;width:100%;height:clamp(190px,20vw,310px);
+  object-fit:cover;border-radius:17px;
+  box-shadow:0 8px 22px rgba(80,50,50,.12);
+  transition:box-shadow .3s,filter .3s
+}
+.activity-photo-button:hover .activity-photo{
+  box-shadow:0 15px 30px rgba(80,50,50,.2);filter:saturate(1.08)
+}
+.activity-photo-button:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:19px}
+.activity-hint{display:block;margin:-5px 0 20px;color:#b66e87;font-size:13px;font-weight:600}
+.justification{margin-top:22px;padding:26px;border-radius:18px;background:#fff1e8}
+.justification h4{margin-bottom:14px;color:#b66e87;font-size:19px}
+.justification p{margin-bottom:13px;color:#766868;font-size:15px;line-height:1.8}
+.justification p:last-child{margin-bottom:0}
+.justification .final-message{color:var(--dark);font-weight:600}
+
+/* FUNDADORA INTERACTIVA */
+.team-card{
+  display:grid;grid-template-columns:1fr;align-items:center;
+  max-width:1200px;margin:0 auto;padding:35px;
+  border:1px solid rgba(217,130,158,.16);border-radius:28px;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 14px 38px rgba(100,70,70,.08);
+  transition:grid-template-columns .65s ease,gap .65s ease
+}
+.team-card.is-open{grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);gap:40px}
+.team-photo-area{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.team-photo-button{display:block;width:min(100%,430px);padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
+.team-photo-wrap{position:relative;display:block;width:100%;animation:photoFloat 6s ease-in-out infinite}
+.team-photo-wrap::before{
+  content:"";position:absolute;inset:14px -12px -12px 14px;z-index:-1;
+  border-radius:25px;background:linear-gradient(135deg,var(--pink),var(--orange));opacity:.65
+}
+.team-photo{display:block;width:100%;max-height:500px;border-radius:23px;object-fit:cover;box-shadow:0 15px 35px rgba(80,50,50,.15)}
+.team-name{display:block;margin-top:24px;color:var(--dark);font-size:27px;font-weight:800}
+.team-role{display:block;margin-top:7px;color:var(--accent);font-size:15px;font-weight:700}
+.team-hint{display:inline-block;margin-top:15px;color:#b66e87;font-size:13px;font-weight:600}
+.team-info{
+  min-width:0;max-width:0;max-height:0;overflow:hidden;
+  opacity:0;transform:translateX(35px);
+  transition:max-width .65s,max-height .65s,opacity .5s,transform .65s
+}
+.team-card.is-open .team-info{max-width:750px;max-height:1200px;opacity:1;transform:translateX(0);transition-delay:.15s}
+.team-info-inner{min-width:0}
+.team-info .team-label{
+  display:inline-block;margin-bottom:12px;padding:8px 15px;border-radius:30px;
+  background:rgba(246,166,197,.25);color:#b66e87;font-size:12px;
+  font-weight:800;letter-spacing:1px;text-transform:uppercase
+}
+.team-info h3{margin-bottom:8px;color:var(--dark);font-size:clamp(27px,3vw,38px)}
+.team-description{color:#766868;font-size:16px;line-height:1.85}
+.founder-quote{
+  position:relative;margin-top:25px;padding:26px 25px 24px;
+  border-left:4px solid var(--accent);border-radius:5px 18px 18px 5px;
+  background:#fff1e8;color:#685454;box-shadow:0 9px 24px rgba(100,70,70,.06)
+}
+.founder-quote::before{content:"“";display:block;margin-bottom:-8px;color:var(--accent);font-family:Georgia,serif;font-size:48px;line-height:1}
+.founder-quote p{font-family:Georgia,serif;font-size:15px;line-height:1.8}
+.founder-quote cite{display:block;margin-top:16px;color:#b66e87;font-size:14px;font-style:normal;font-weight:700}
+.team-close-hint{display:block;margin-top:18px;color:#b66e87;font-size:13px;font-weight:600}
+
+/* GALERÍA */
+.gallery-empty{
+  width:100%;margin:0 auto;padding:55px 35px;
+  border:2px dashed rgba(217,130,158,.35);border-radius:25px;
+  background:rgba(255,255,255,.65);text-align:center
+}
+.gallery-empty-icon{display:block;margin-bottom:12px;font-size:44px}
+.gallery-empty h3{margin-bottom:10px;color:var(--accent);font-size:23px}
+.gallery-empty p{color:#766868;line-height:1.8}
+
+/* CONTACTO */
+.contact-card{
+  padding:55px 35px;border-radius:28px;
+  background:rgba(246,166,197,.23);text-align:center
+}
+.contact-card h2{margin-bottom:15px;color:var(--dark);font-size:clamp(27px,4vw,38px)}
+.contact-card p{max-width:700px;margin:0 auto 25px;color:#766868;line-height:1.8}
+.contact-button{
+  display:inline-block;padding:14px 28px;border-radius:30px;
+  background:var(--accent);color:white;font-weight:700;transition:transform .3s
+}
+.contact-button:hover{transform:translateY(-4px)}
+
+/* PIE DE PÁGINA */
+.site-footer{position:relative;z-index:1;padding:35px 20px;background:rgba(217,130,158,.17);text-align:center}
+.site-footer p{color:#766868;font-size:14px;line-height:1.8}
+
+/* MODAL DE FOTOGRAFÍA Y POST-IT */
+.memory-modal{
+  position:fixed;inset:0;z-index:9999;display:none;
+  align-items:center;justify-content:center;padding:25px;
+  background:rgba(35,25,30,.78);backdrop-filter:blur(9px)
+}
+.memory-modal.active{display:flex}
+.memory-content{
+  position:relative;display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  align-items:center;gap:35px;
+  width:min(1500px,96vw);height:90vh;
+  animation:memoryAppear .35s ease
+}
+.memory-expanded-image{
+  display:block;width:100%;height:88vh;max-height:88vh;
+  object-fit:contain;border-radius:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4)
+}
+.memory-note{
+  position:relative;width:100%;padding:38px 30px;
+  background:#fff1b8;color:#594b3c;border-radius:4px;
+  box-shadow:4px 8px 20px rgba(0,0,0,.2);transform:rotate(2deg)
+}
+.memory-note::before{
+  content:"";position:absolute;top:-12px;left:50%;
+  width:90px;height:25px;background:rgba(246,166,197,.7);
+  transform:translateX(-50%) rotate(-3deg)
+}
+.memory-note h3{margin-bottom:15px;font-family:Georgia,serif;font-size:25px}
+.memory-note p{font-family:Georgia,serif;font-size:17px;line-height:1.7}
+.memory-note strong{display:block;margin-top:22px;font-size:14px}
+.memory-close{
+  position:absolute;top:-18px;right:-18px;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  width:43px;height:43px;border:0;border-radius:50%;
+  background:white;color:#594b3c;font-size:26px;cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.15)
+}
+.memory-close:hover{background:#fff1b8}
+@keyframes memoryAppear{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{gap:35px;width:92%}
+  .hero-text h1{font-size:clamp(40px,6vw,55px)}
+  .main-nav{gap:20px}
+  .team-card.is-open{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:25px}
+  .founder-quote{padding:20px}
+}
+@media(max-width:650px){
+  .site-header{padding:20px 5%}
+  .brand-logo{width:135px}
+  .floating-actions{right:15px;bottom:18px;gap:11px}
+  .floating-action{width:52px;height:52px;padding:8px}
+  .floating-action.instagram svg{width:25px;height:25px}
+  .main-nav{gap:15px 20px}
+  .main-nav a{font-size:13px}
+  .hero{grid-template-columns:1fr;gap:40px;min-height:auto;padding:65px 0 80px;text-align:center}
+  .hero-text{margin:auto}
+  .hero-text h1{font-size:43px}
+  .hero-text p{margin-left:auto;margin-right:auto;font-size:16px}
+  .hero-image{width:100%;max-width:480px;justify-self:center}
+  .section{width:92%;padding:70px 0}
+  .values-grid,.programs-grid,.about-details{grid-template-columns:1fr}
+  .about-content{padding:25px}
+  .about-detail,.objective-card{padding:27px}
+  .program-card{padding:23px}
+  .activity-photo{height:clamp(145px,42vw,230px)}
+  .team-card,.team-card.is-open{grid-template-columns:1fr;gap:25px;padding:22px}
+  .team-photo-button{width:min(100%,360px)}
+  .team-info,.team-card.is-open .team-info{
+    max-width:100%;max-height:0;opacity:0;
+    transform:translateY(20px);overflow:hidden
   }
-
-  .hero-text h1 {
-    font-size: 46px;
+  .team-card.is-open .team-info{max-height:1500px;opacity:1;transform:translateY(0)}
+  .team-info-inner{text-align:left}
+  .team-info .team-label{display:table;margin-left:auto;margin-right:auto}
+  .team-info h3,.team-description{text-align:center}
+  .founder-quote{text-align:left}
+  .gallery-empty{padding:35px 22px}
+  .memory-modal{padding:15px;overflow-y:auto}
+  .memory-content{
+    display:flex;flex-direction:column;justify-content:center;
+    gap:20px;width:100%;height:auto;min-height:94vh;
+    padding:25px 8px
   }
-
-  .main-nav {
-    gap: 20px;
-  }
-
-  .values-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .team-card.is-open {
-    grid-template-columns: minmax(220px,.8fr) minmax(0,1.2fr);
-    gap: 25px;
-  }
-
-  .founder-quote {
-    padding: 20px;
-  }
+  .memory-expanded-image{width:100%;height:auto;max-height:55vh;object-fit:contain}
+  .memory-note{width:min(100%,450px);padding:25px;transform:rotate(1deg)}
+  .memory-close{top:0;right:0}
+  .skip-intro{right:20px;bottom:20px}
 }
-
-@media(max-width:650px) {
-  .site-header {
-    padding: 20px 5%;
-  }
-
-  .brand-logo {
-    width: 135px;
-  }
-
-  .floating-actions {
-    right: 15px;
-    bottom: 18px;
-    gap: 11px;
-  }
-
-  .floating-action {
-    width: 52px;
-    height: 52px;
-    padding: 8px;
-  }
-
-  .floating-action.instagram svg {
-    width: 25px;
-    height: 25px;
-  }
-
-  .main-nav {
-    gap: 15px 20px;
-  }
-
-  .main-nav a {
-    font-size: 13px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    min-height: auto;
-    padding: 65px 0 80px;
-    text-align: center;
-  }
-
-  .hero-text {
-    margin: auto;
-  }
-
-  .hero-text h1 {
-    font-size: 43px;
-  }
-
-  .hero-text p {
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 16px;
-  }
-
-  .hero-image {
-    width: 100%;
-    max-width: 480px;
-    justify-self: center;
-  }
-
-  .section {
-    width: 90%;
-    padding: 65px 0;
-  }
-
-  .values-grid,
-  .programs-grid,
-  .about-details {
-    grid-template-columns: 1fr;
-  }
-
-  .about-content {
-    padding: 25px;
-  }
-
-  .program-card {
-    padding: 23px;
-  }
-
-  .activity-photo {
-    height: 160px;
-  }
-
-  .team-card,
-  .team-card.is-open {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 22px;
-  }
-
-  .team-photo-button {
-    width: min(100%,360px);
-  }
-
-  .team-info,
-  .team-card.is-open .team-info {
-    max-width: 100%;
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(20px);
-    overflow: hidden;
-  }
-
-  .team-card.is-open .team-info {
-    max-height: 1500px;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .team-info-inner {
-    text-align: left;
-  }
-
-  .team-info .team-label {
-    display: table;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .team-info h3 {
-    text-align: center;
-  }
-
-  .team-description {
-    text-align: center;
-  }
-
-  .founder-quote {
-    text-align: left;
-  }
-
-  .gallery-empty {
-    padding: 35px 22px;
-  }
-
-  .memory-modal {
-    padding: 15px;
-    overflow-y: auto;
-  }
-
-  .memory-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    height: auto;
-    min-height: 94vh;
-    max-height: none;
-    overflow: visible;
-    padding: 18px 8px;
-  }
-
-  .memory-expanded-image {
-    width: 100%;
-    height: auto;
-    max-height: 58vh;
-    object-fit: contain;
-  }
-
-  .memory-note {
-    width: min(100%,450px);
-    padding: 25px;
-    transform: rotate(1deg);
-  }
-
-  .memory-close {
-    top: 0;
-    right: 0;
-  }
-
-  .skip-intro {
-    right: 20px;
-    bottom: 20px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important
   }
 }
 </style>
@@ -1287,59 +455,38 @@ button {
 
 <!-- INTRODUCCIÓN -->
 <div class="intro" id="intro">
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
-  <div class="intro-blob"></div>
+  <div class="intro-blob"></div><div class="intro-blob"></div>
+  <div class="intro-blob"></div><div class="intro-blob"></div>
+  <div class="intro-blob"></div><div class="intro-blob"></div>
+  <div class="intro-blob"></div><div class="intro-blob"></div>
+  <div class="intro-blob"></div><div class="intro-blob"></div>
+  <div class="intro-blob"></div><div class="intro-blob"></div>
 
   <div class="intro-logo">
-    <img
-      src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
-      alt="Corazones en Acción"
-    >
+    <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="Corazones en Acción">
   </div>
-
-  <button class="skip-intro" id="skipIntro" type="button">
-    Omitir intro
-  </button>
+  <button class="skip-intro" id="skipIntro" type="button">Omitir intro</button>
 </div>
 
 <!-- PÁGINA PRINCIPAL -->
 <main class="home" id="inicio">
 
-  <!-- MANCHAS DE COLORES -->
-  <div class="home-blobs">
-    <div class="home-blob hb1"></div>
-    <div class="home-blob hb2"></div>
-    <div class="home-blob hb3"></div>
-    <div class="home-blob hb4"></div>
-    <div class="home-blob hb5"></div>
-    <div class="home-blob hb6"></div>
-    <div class="home-blob hb7"></div>
-    <div class="home-blob hb8"></div>
-    <div class="home-blob hb9"></div>
-    <div class="home-blob hb10"></div>
-    <div class="home-blob hb11"></div>
-    <div class="home-blob hb12"></div>
+  <!-- FONDO DE MANCHAS -->
+  <div class="home-blobs" aria-hidden="true">
+    <div class="home-blob hb1"></div><div class="home-blob hb2"></div>
+    <div class="home-blob hb3"></div><div class="home-blob hb4"></div>
+    <div class="home-blob hb5"></div><div class="home-blob hb6"></div>
+    <div class="home-blob hb7"></div><div class="home-blob hb8"></div>
+    <div class="home-blob hb9"></div><div class="home-blob hb10"></div>
+    <div class="home-blob hb11"></div><div class="home-blob hb12"></div>
+    <div class="home-blob hb13"></div><div class="home-blob hb14"></div>
   </div>
 
   <!-- ENCABEZADO -->
   <header class="site-header">
     <a href="#inicio" class="brand-logo">
-      <img
-        src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
-        alt="Logo Corazones en Acción"
-      >
+      <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="Logo Corazones en Acción">
     </a>
-
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#nosotros">Nosotros</a>
@@ -1355,37 +502,23 @@ button {
   <section class="hero">
     <div class="hero-text">
       <span class="hero-tag">CORAZONES EN ACCIÓN</span>
-
       <h1>¡Iluminemos <span>su futuro!</span></h1>
-
       <p>
         Cada sonrisa cuenta, cada gesto importa y cada pequeño
         momento puede convertirse en un recuerdo inolvidable.
         Juntos podemos crear un futuro lleno de esperanza.
       </p>
-
-      <a href="#nosotros" class="hero-button">
-        Conoce nuestra labor
-      </a>
+      <a href="#nosotros" class="hero-button">Conoce nuestra labor</a>
     </div>
 
     <div class="hero-image">
-      <button
-        class="memory-photo photo-float"
-        type="button"
+      <button class="memory-photo photo-float" type="button"
         data-comment="Se sintió increíble estar ese día con los niños. Sus sonrisas y su alegría hicieron que fuera un momento inolvidable."
         data-author="Nombre de la persona"
-        aria-label="Ver fotografía y testimonio"
-      >
-        <img
-          src="NI%C3%91OYFUNDA.png"
-          alt="Un recuerdo especial con los niños"
-        >
+        aria-label="Ver fotografía y testimonio">
+        <img src="NI%C3%91OYFUNDA.png" alt="Un recuerdo especial con los niños">
       </button>
-
-      <span class="photo-hint">
-        ✨ Haz clic en la fotografía para descubrir este recuerdo
-      </span>
+      <span class="photo-hint">✨ Haz clic en la fotografía para descubrir este recuerdo</span>
     </div>
   </section>
 
@@ -1394,10 +527,7 @@ button {
     <div class="section-heading">
       <span>Conócenos</span>
       <h2>¿Quiénes somos?</h2>
-      <p>
-        Conoce más sobre nuestra historia, nuestra misión
-        y el propósito que nos mueve.
-      </p>
+      <p>Conoce más sobre nuestra historia, nuestra misión y el propósito que nos mueve.</p>
     </div>
 
     <div class="about-content">
@@ -1417,7 +547,6 @@ button {
           a través de la educación y la colaboración comunitaria.
         </p>
       </article>
-
       <article class="about-detail">
         <h3>🌟 Nuestra visión</h3>
         <p>
@@ -1444,37 +573,24 @@ button {
     <div class="section-heading">
       <span>Lo que nos representa</span>
       <h2>Nuestros valores</h2>
-      <p>
-        Los principios que guían nuestras acciones y nuestro compromiso.
-      </p>
+      <p>Los principios que guían nuestras acciones y nuestro compromiso.</p>
     </div>
 
     <div class="values-grid">
       <article class="value-card">
         <span class="value-icon">⚖️</span>
         <h3>Equidad</h3>
-        <p>
-          Promover oportunidades y condiciones justas para todas
-          las niñas, niños y adolescentes.
-        </p>
+        <p>Promover oportunidades y condiciones justas para todas las niñas, niños y adolescentes.</p>
       </article>
-
       <article class="value-card">
         <span class="value-icon">📚</span>
         <h3>Educación</h3>
-        <p>
-          Impulsar el aprendizaje como una herramienta para el
-          desarrollo y la transformación social.
-        </p>
+        <p>Impulsar el aprendizaje como una herramienta para el desarrollo y la transformación social.</p>
       </article>
-
       <article class="value-card">
         <span class="value-icon">💗</span>
         <h3>Empatía</h3>
-        <p>
-          Comprender, escuchar y reconocer las necesidades
-          y experiencias de los demás.
-        </p>
+        <p>Comprender, escuchar y reconocer las necesidades y experiencias de los demás.</p>
       </article>
     </div>
   </section>
@@ -1484,10 +600,7 @@ button {
     <div class="section-heading">
       <span>Nuestras actividades</span>
       <h2>Lo que hacemos</h2>
-      <p>
-        Conoce algunas de las actividades que hemos realizado
-        para compartir, aprender y generar un impacto positivo.
-      </p>
+      <p>Conoce algunas de las actividades que hemos realizado para compartir, aprender y generar un impacto positivo.</p>
     </div>
 
     <div class="programs-grid">
@@ -1495,9 +608,7 @@ button {
       <!-- LECTURA EN ACCIÓN -->
       <article class="program-card">
         <span class="program-tag">Actividad realizada</span>
-
         <h3>📚 Lectura en Acción</h3>
-
         <p>
           Una iniciativa enfocada en combatir el rezago lector
           y promover una educación de calidad para niñas,
@@ -1505,43 +616,42 @@ button {
         </p>
 
         <div class="activity-photos">
-          <img
-            class="activity-photo photo-float"
-            src="Lectura1.png"
-            alt="Actividad Lectura en Acción, fotografía 1"
-            loading="lazy"
-          >
+          <button class="memory-photo activity-photo-button photo-float"
+            type="button"
+            data-comment="TESTIMONIO PROVISIONAL 1: aquí colocaremos el testimonio real de una persona del equipo sobre esta fotografía."
+            data-author="Nombre de integrante del equipo"
+            aria-label="Ampliar fotografía 1 de Lectura en Acción y ver testimonio">
+            <img class="activity-photo" src="Lectura1.png" alt="Actividad Lectura en Acción, fotografía 1" loading="lazy">
+          </button>
 
-          <img
-            class="activity-photo photo-float"
-            src="Lectura2.png"
-            alt="Actividad Lectura en Acción, fotografía 2"
-            loading="lazy"
-          >
+          <button class="memory-photo activity-photo-button photo-float"
+            type="button"
+            data-comment="TESTIMONIO PROVISIONAL 2: aquí colocaremos el testimonio real de una persona del equipo sobre esta fotografía."
+            data-author="Nombre de integrante del equipo"
+            aria-label="Ampliar fotografía 2 de Lectura en Acción y ver testimonio">
+            <img class="activity-photo" src="Lectura2.png" alt="Actividad Lectura en Acción, fotografía 2" loading="lazy">
+          </button>
         </div>
+        <span class="activity-hint">✨ Haz clic en cada fotografía para descubrir su testimonio</span>
 
         <div class="justification">
           <h4>¿Por qué nace esta iniciativa?</h4>
-
           <p>
             En 2024, 24.2 millones de personas en México presentan
             rezago educativo, es decir, no completaron el nivel
             educativo que corresponde a su edad.
           </p>
-
           <p>
             El rezago educativo afectó tanto a zonas urbanas
             (15.1 millones) como rurales (9.2 millones),
             con desigualdades claras entre regiones.
           </p>
-
           <p>
             El rezago es especialmente alto en grupos vulnerables,
             como comunidades indígenas, donde una proporción
             significativa enfrenta barreras de acceso escolar
             y analfabetismo.
           </p>
-
           <p class="final-message">
             📌 Estas cifras muestran que millones de niñas, niños,
             adolescentes y jóvenes enfrentan barreras para acceder
@@ -1555,24 +665,26 @@ button {
       <!-- RUTA SOLIDARIA -->
       <article class="program-card">
         <span class="program-tag">Actividad realizada</span>
-
         <h3>🤝 Ruta Solidaria</h3>
 
         <div class="activity-photos">
-          <img
-            class="activity-photo photo-float"
-            src="RutaS1.png"
-            alt="Actividad Ruta Solidaria, fotografía 1"
-            loading="lazy"
-          >
+          <button class="memory-photo activity-photo-button photo-float"
+            type="button"
+            data-comment="TESTIMONIO PROVISIONAL 3: aquí colocaremos el testimonio real de una persona del equipo sobre esta fotografía."
+            data-author="Nombre de integrante del equipo"
+            aria-label="Ampliar fotografía 1 de Ruta Solidaria y ver testimonio">
+            <img class="activity-photo" src="RutaS1.png" alt="Actividad Ruta Solidaria, fotografía 1" loading="lazy">
+          </button>
 
-          <img
-            class="activity-photo photo-float"
-            src="RutaS2.png"
-            alt="Actividad Ruta Solidaria, fotografía 2"
-            loading="lazy"
-          >
+          <button class="memory-photo activity-photo-button photo-float"
+            type="button"
+            data-comment="TESTIMONIO PROVISIONAL 4: aquí colocaremos el testimonio real de una persona del equipo sobre esta fotografía."
+            data-author="Nombre de integrante del equipo"
+            aria-label="Ampliar fotografía 2 de Ruta Solidaria y ver testimonio">
+            <img class="activity-photo" src="RutaS2.png" alt="Actividad Ruta Solidaria, fotografía 2" loading="lazy">
+          </button>
         </div>
+        <span class="activity-hint">✨ Haz clic en cada fotografía para descubrir su testimonio</span>
       </article>
 
     </div>
@@ -1583,55 +695,32 @@ button {
     <div class="section-heading">
       <span>Las personas detrás de esta labor</span>
       <h2>Nuestro equipo</h2>
-      <p>
-        Conoce a quienes impulsan este proyecto y trabajan
-        para transformar realidades.
-      </p>
+      <p>Conoce a quienes impulsan este proyecto y trabajan para transformar realidades.</p>
     </div>
 
     <article class="team-card" id="founderCard">
-
       <div class="team-photo-area">
-        <button
-          class="team-photo-button"
-          id="founderToggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="founderInfo"
-        >
+        <button class="team-photo-button" id="founderToggle" type="button"
+          aria-expanded="false" aria-controls="founderInfo">
           <span class="team-photo-wrap">
-            <img
-              class="team-photo"
-              src="FUNDADORA.png"
-              alt="Rebeca Yaverino, fundadora de Corazones en Acción"
-              loading="lazy"
-            >
+            <img class="team-photo" src="FUNDADORA.png"
+              alt="Rebeca Yaverino, fundadora de Corazones en Acción" loading="lazy">
           </span>
-
           <span class="team-name">Rebeca Yaverino</span>
-
-          <span class="team-role">
-            Fundadora de Corazones en Acción
-          </span>
-
-          <span class="team-hint" id="founderHint">
-            ✨ Haz clic para conocer más sobre ella
-          </span>
+          <span class="team-role">Fundadora de Corazones en Acción</span>
+          <span class="team-hint" id="founderHint">✨ Haz clic para conocer más sobre ella</span>
         </button>
       </div>
 
       <div class="team-info" id="founderInfo" aria-hidden="true">
         <div class="team-info-inner">
           <span class="team-label">Nuestra fundadora</span>
-
           <h3>Rebeca Yaverino</h3>
-
           <p class="team-description">
             A través de su compromiso y del deseo de hacer algo
             por los demás, nació un proyecto que reúne voluntades,
             suma esfuerzos y busca transformar realidades.
           </p>
-
           <blockquote class="founder-quote">
             <p>
               Ayer tuvimos el honor de recibir, a través de
@@ -1644,16 +733,11 @@ button {
               convertido en un proyecto que reúne voluntades,
               suma esfuerzos y busca transformar realidades.
             </p>
-
             <cite>Rebeca Yaverino</cite>
           </blockquote>
-
-          <span class="team-close-hint">
-            ↑ Haz clic en la fotografía para regresar
-          </span>
+          <span class="team-close-hint">↑ Haz clic en la fotografía para regresar</span>
         </div>
       </div>
-
     </article>
   </section>
 
@@ -1662,17 +746,11 @@ button {
     <div class="section-heading">
       <span>Recuerdos que nos inspiran</span>
       <h2>Galería</h2>
-      <p>
-        Fotografías y videos de nuestras actividades,
-        eventos y momentos especiales.
-      </p>
+      <p>Fotografías y videos de nuestras actividades, eventos y momentos especiales.</p>
     </div>
-
     <div class="gallery-empty">
       <span class="gallery-empty-icon">📸💗</span>
-
       <h3>Muy pronto compartiremos nuestros recuerdos</h3>
-
       <p>
         Estamos preparando este espacio para reunir fotografías
         y videos de los momentos que dan vida a Corazones en Acción.
@@ -1684,16 +762,12 @@ button {
   <section class="section" id="contacto">
     <div class="contact-card">
       <h2>¡Seamos parte del cambio! 💗</h2>
-
       <p>
         Cada persona puede aportar algo especial.
         Acércate a nosotros y descubre cómo puedes formar
         parte de Corazones en Acción.
       </p>
-
-      <a href="mailto:corazonesaccion.mx@hotmail.com" class="contact-button">
-        Contáctanos
-      </a>
+      <a href="mailto:corazonesaccion.mx@hotmail.com" class="contact-button">Contáctanos</a>
     </div>
   </section>
 
@@ -1702,249 +776,132 @@ button {
     <p>© 2026 Corazones en Acción. Todos los derechos reservados.</p>
     <p>Hecho con 💗 para iluminar futuros.</p>
   </footer>
-
 </main>
 
 <!-- ACCESOS FLOTANTES -->
 <div class="floating-actions" id="floatingActions" aria-label="Accesos rápidos">
-
-  <button
-    class="floating-action back-to-top"
-    id="backToTop"
-    type="button"
-    aria-label="Volver al inicio"
-    title="Volver al inicio"
-  >
-    <img
-      src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
-      alt=""
-    >
+  <button class="floating-action back-to-top" id="backToTop" type="button"
+    aria-label="Volver al inicio" title="Volver al inicio">
+    <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="">
   </button>
-
-  <a
-    class="floating-action instagram"
+  <a class="floating-action instagram"
     href="https://www.instagram.com/corazones.accion/"
-    target="_blank"
-    rel="noopener noreferrer"
+    target="_blank" rel="noopener noreferrer"
     aria-label="Visitar Instagram de Corazones en Acción"
-    title="Instagram de Corazones en Acción"
-  >
+    title="Instagram de Corazones en Acción">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="5"></rect>
       <circle cx="12" cy="12" r="4"></circle>
       <circle cx="17.5" cy="6.5" r="1"></circle>
     </svg>
   </a>
-
 </div>
 
 <!-- VENTANA DE RECUERDO / POST-IT -->
-<div
-  class="memory-modal"
-  id="memoryModal"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Recuerdo y testimonio"
-  aria-hidden="true"
->
+<div class="memory-modal" id="memoryModal" role="dialog"
+  aria-modal="true" aria-label="Recuerdo y testimonio" aria-hidden="true">
   <div class="memory-content">
-
-    <button
-      class="memory-close"
-      id="memoryClose"
-      type="button"
-      aria-label="Cerrar ventana"
-    >
-      ×
-    </button>
-
-    <img
-      class="memory-expanded-image"
-      id="memoryExpandedImage"
-      src=""
-      alt=""
-    >
-
+    <button class="memory-close" id="memoryClose" type="button" aria-label="Cerrar ventana">×</button>
+    <img class="memory-expanded-image" id="memoryExpandedImage" src="" alt="">
     <div class="memory-note">
       <h3>Un recuerdo especial 💛</h3>
       <p id="memoryComment"></p>
       <strong id="memoryAuthor"></strong>
     </div>
-
   </div>
 </div>
 
-<!-- JAVASCRIPT -->
 <script>
-
-/* ================================
-   INTRODUCCIÓN
-================================ */
-
+/* INTRODUCCIÓN */
 const intro = document.getElementById("intro");
 const skipIntro = document.getElementById("skipIntro");
-
 let introFinished = false;
 
-function finishIntro() {
-  if (introFinished) return;
-
-  introFinished = true;
+function finishIntro(){
+  if(introFinished)return;
+  introFinished=true;
   intro.classList.add("hide");
 }
 
-const introDuration = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches ? 2500 : 6000;
-
-const introTimer = setTimeout(finishIntro, introDuration);
-
-skipIntro.addEventListener("click", () => {
+const introDuration=window.matchMedia("(prefers-reduced-motion: reduce)").matches?2500:6000;
+const introTimer=setTimeout(finishIntro,introDuration);
+skipIntro.addEventListener("click",()=>{
   clearTimeout(introTimer);
   finishIntro();
 });
 
+/* FOTOGRAFÍAS Y TESTIMONIOS */
+const memoryModal=document.getElementById("memoryModal");
+const memoryClose=document.getElementById("memoryClose");
+const expandedImage=document.getElementById("memoryExpandedImage");
+const memoryComment=document.getElementById("memoryComment");
+const memoryAuthor=document.getElementById("memoryAuthor");
+let previousFocus=null;
 
-/* ================================
-   FOTOGRAFÍAS Y TESTIMONIOS
-================================ */
-
-const memoryModal = document.getElementById("memoryModal");
-const memoryClose = document.getElementById("memoryClose");
-const expandedImage = document.getElementById("memoryExpandedImage");
-const memoryComment = document.getElementById("memoryComment");
-const memoryAuthor = document.getElementById("memoryAuthor");
-
-let previousFocus = null;
-
-document.querySelectorAll(".memory-photo").forEach(photo => {
-
-  photo.addEventListener("click", () => {
-
-    const image = photo.querySelector("img");
-
-    previousFocus = photo;
-
-    expandedImage.src = image.src;
-    expandedImage.alt = image.alt;
-
-    memoryComment.textContent =
-      photo.dataset.comment || "Un recuerdo para compartir.";
-
-    memoryAuthor.textContent =
-      "— " + (photo.dataset.author || "Anónimo");
-
+document.querySelectorAll(".memory-photo").forEach(photo=>{
+  photo.addEventListener("click",()=>{
+    const image=photo.querySelector("img");
+    previousFocus=photo;
+    expandedImage.src=image.src;
+    expandedImage.alt=image.alt;
+    memoryComment.textContent=photo.dataset.comment||"Un recuerdo para compartir.";
+    memoryAuthor.textContent="— "+(photo.dataset.author||"Anónimo");
     memoryModal.classList.add("active");
-    memoryModal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
+    memoryModal.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
     memoryClose.focus();
-
   });
-
 });
 
-function closeMemory() {
-
+function closeMemory(){
   memoryModal.classList.remove("active");
-
-  memoryModal.setAttribute("aria-hidden", "true");
-
-  document.body.style.overflow = "";
-
-  expandedImage.src = "";
-
-  if (previousFocus) {
-    previousFocus.focus();
-  }
-
+  memoryModal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  expandedImage.src="";
+  if(previousFocus)previousFocus.focus();
 }
-
-memoryClose.addEventListener("click", closeMemory);
-
-memoryModal.addEventListener("click", event => {
-
-  if (event.target === memoryModal) {
-    closeMemory();
-  }
-
+memoryClose.addEventListener("click",closeMemory);
+memoryModal.addEventListener("click",event=>{
+  if(event.target===memoryModal)closeMemory();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&memoryModal.classList.contains("active"))closeMemory();
 });
 
-document.addEventListener("keydown", event => {
+/* FUNDADORA INTERACTIVA */
+const founderCard=document.getElementById("founderCard");
+const founderToggle=document.getElementById("founderToggle");
+const founderInfo=document.getElementById("founderInfo");
+const founderHint=document.getElementById("founderHint");
 
-  if (
-    event.key === "Escape" &&
-    memoryModal.classList.contains("active")
-  ) {
-    closeMemory();
-  }
-
+founderToggle.addEventListener("click",()=>{
+  const isOpen=founderCard.classList.toggle("is-open");
+  founderToggle.setAttribute("aria-expanded",String(isOpen));
+  founderInfo.setAttribute("aria-hidden",String(!isOpen));
+  founderHint.textContent=isOpen
+    ?"✨ Haz clic nuevamente para regresar"
+    :"✨ Haz clic para conocer más sobre ella";
 });
 
+/* LOGO FLOTANTE Y BOTÓN INSTAGRAM */
+const siteHeader=document.querySelector(".site-header");
+const floatingActions=document.getElementById("floatingActions");
+const backToTop=document.getElementById("backToTop");
 
-/* ================================
-   FUNDADORA INTERACTIVA
-================================ */
-
-const founderCard = document.getElementById("founderCard");
-const founderToggle = document.getElementById("founderToggle");
-const founderInfo = document.getElementById("founderInfo");
-const founderHint = document.getElementById("founderHint");
-
-founderToggle.addEventListener("click", () => {
-
-  const isOpen = founderCard.classList.toggle("is-open");
-
-  founderToggle.setAttribute("aria-expanded", String(isOpen));
-
-  founderInfo.setAttribute("aria-hidden", String(!isOpen));
-
-  founderHint.textContent = isOpen
-    ? "✨ Haz clic nuevamente para regresar"
-    : "✨ Haz clic para conocer más sobre ella";
-
-});
-
-
-/* ================================
-   LOGO FLOTANTE Y BOTÓN INSTAGRAM
-================================ */
-
-const siteHeader = document.querySelector(".site-header");
-const floatingActions = document.getElementById("floatingActions");
-const backToTop = document.getElementById("backToTop");
-
-function updateFloatingActions() {
-
-  const shouldShow = window.scrollY > 220;
-
-  floatingActions.classList.toggle("visible", shouldShow);
-
-  siteHeader.classList.toggle("logo-hidden", shouldShow);
-
+function updateFloatingActions(){
+  const shouldShow=window.scrollY>220;
+  floatingActions.classList.toggle("visible",shouldShow);
+  siteHeader.classList.toggle("logo-hidden",shouldShow);
 }
-
-window.addEventListener(
-  "scroll",
-  updateFloatingActions,
-  { passive: true }
-);
-
+window.addEventListener("scroll",updateFloatingActions,{passive:true});
 updateFloatingActions();
 
-backToTop.addEventListener("click", () => {
-
+backToTop.addEventListener("click",()=>{
   window.scrollTo({
-    top: 0,
-    behavior: window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches ? "auto" : "smooth"
+    top:0,
+    behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
   });
-
 });
-
 </script>
-
 </body>
 </html>
