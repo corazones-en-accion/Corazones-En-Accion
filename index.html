@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4e6">
+  <title>Corazones en Acción</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f4e6;
+      color: #29251f;
+      overflow: hidden;
+    }
+
+    .home {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .home h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      margin-bottom: 15px;
+    }
+
+    .home p {
+      max-width: 560px;
+      line-height: 1.7;
+      color: #686052;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #f7f4e6;
+      z-index: 5;
+      animation: intro-out .85s ease 5.1s forwards;
+    }
+
+    .cloud {
+      position: absolute;
+      width: clamp(300px, 48vw, 720px);
+      aspect-ratio: 1;
+      border-radius: 48% 52% 61% 39% / 43% 45% 55% 57%;
+      filter: blur(clamp(55px, 8vw, 115px));
+      opacity: .76;
+      mix-blend-mode: multiply;
+      z-index: -1;
+      animation: drift 13s ease-in-out infinite alternate;
+    }
+
+    .pink {
+      left: -17%;
+      top: -29%;
+      background: radial-gradient(ellipse, #f3a6cf, transparent 73%);
+    }
+
+    .coral {
+      right: -20%;
+      bottom: -31%;
+      background: radial-gradient(ellipse, #f5a08d, transparent 74%);
+      animation-delay: -3s;
+    }
+
+    .orange {
+      left: 24%;
+      bottom: -40%;
+      background: radial-gradient(ellipse, #f7bd91, transparent 74%);
+      animation-delay: -6s;
+    }
+
+    .lavender {
+      right: 4%;
+      top: -37%;
+      background: radial-gradient(ellipse, #c9b9df, transparent 74%);
+      animation-delay: -4s;
+    }
+
+    .yellow {
+      left: -24%;
+      bottom: -34%;
+      background: radial-gradient(ellipse, #f4dfa0, transparent 74%);
+      animation-delay: -8s;
+    }
+
+    .blue {
+      right: 28%;
+      bottom: -45%;
+      background: radial-gradient(ellipse, #b8d8e9, transparent 74%);
+      animation-delay: -2s;
+    }
+
+    .logo {
+      display: block;
+      width: min(76vw, 490px);
+      max-height: 78vh;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateY(20px) scale(.94);
+      filter: drop-shadow(0 14px 24px rgba(70,45,35,.07));
+      animation: logo-in 1.2s ease .35s forwards,
+                 float 4.5s ease-in-out 1.7s infinite;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 30px;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(50,42,35,.46);
+      opacity: 0;
+      animation: fade-in .8s ease 1.7s forwards;
+    }
+
+    .skip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      border: 1px solid rgba(45,35,25,.18);
+      border-radius: 999px;
+      padding: 9px 15px;
+      background: rgba(255,255,255,.35);
+      color: #51483e;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    @keyframes logo-in {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(-4vw,-3vh,0) rotate(-12deg) scale(.9); }
+      100% { transform: translate3d(8vw,9vh,0) rotate(16deg) scale(1.13); }
+    }
+
+    @keyframes fade-in {
+      to { opacity: 1; }
+    }
+
+    @keyframes intro-out {
+      to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        width: min(84vw, 420px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="home">
+    <div>
+      <h1>Corazones en Acción</h1>
+      <p>Un espacio para sumar ideas, crear comunidad y transformar pequeñas acciones en algo grande.</p>
+    </div>
+  </main>
+
+  <section class="intro" id="intro">
+    <div class="cloud pink"></div>
+    <div class="cloud coral"></div>
+    <div class="cloud orange"></div>
+    <div class="cloud lavender"></div>
+    <div class="cloud yellow"></div>
+    <div class="cloud blue"></div>
+
+    <button class="skip" id="skip">Omitir intro</button>
+
+    <img class="logo" src="logo-corazones.png" alt="Corazones en Acción">
+
+    <div class="hint">Pequeñas acciones, grandes cambios</div>
+  </section>
+
+  <script>
+    const intro = document.getElementById('intro');
+
+    function closeIntro() {
+      intro.style.animation = 'intro-out .45s ease forwards';
+      document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('skip').addEventListener('click', closeIntro);
+
+    window.setTimeout(() => {
+      document.body.style.overflow = 'auto';
+    }, 6000);
+  </script>
+
+</body>
+</html>
