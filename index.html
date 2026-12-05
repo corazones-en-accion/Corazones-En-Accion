@@ -1,81 +1,39 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#f8f5e9">
-  <meta name="description" content="Corazones en Acción - Pequeñas acciones, grandes cambios.">
-
   <title>Corazones en Acción</title>
 
   <style>
-
-    /* ==============================
-       CONFIGURACIÓN GENERAL
-    ============================== */
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       font-family: Arial, sans-serif;
       background: #f8f5e9;
-      color: #29251f;
       overflow: hidden;
     }
 
-    /* ==============================
-       PÁGINA PRINCIPAL
-    ============================== */
-
-    .home {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 30px;
-      text-align: center;
-    }
-
-    .home h1 {
-      font-size: clamp(2rem, 6vw, 4rem);
-      margin-bottom: 15px;
-      color: #e87582;
-    }
-
-    .home p {
-      max-width: 560px;
-      line-height: 1.7;
-      color: #686052;
-    }
-
-    /* ==============================
-       INTRODUCCIÓN
-    ============================== */
+    /* INTRODUCCIÓN */
 
     .intro {
       position: fixed;
       inset: 0;
-      display: grid;
-      place-items: center;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       overflow: hidden;
       isolation: isolate;
-
       background: #f8f5e9;
-
-      z-index: 100;
-
       opacity: 1;
       visibility: visible;
-
-      transition:
-        opacity 0.9s ease,
-        visibility 0.9s ease;
+      transition: opacity 1s ease, visibility 1s ease;
     }
 
     .intro.hide {
@@ -84,367 +42,364 @@
       pointer-events: none;
     }
 
-    /* ==============================
-       MANCHAS DE COLORES PASTEL
-    ============================== */
+    /* MANCHAS DIFUMINADAS */
 
-    .cloud {
+    .blobs {
       position: absolute;
-
-      width: clamp(350px, 55vw, 850px);
-      aspect-ratio: 1;
-
-      border-radius: 50%;
-
-      filter: blur(clamp(65px, 10vw, 140px));
-
-      opacity: 0.78;
-
-      mix-blend-mode: multiply;
-
-      z-index: -1;
-
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
       pointer-events: none;
-
-      animation: drift 16s ease-in-out infinite alternate;
     }
 
-    /* ROSA PASTEL */
-
-    .pink {
-      left: -22%;
-      top: -35%;
-
-      background: radial-gradient(
-        ellipse,
-        #f8b9d5 0%,
-        #f8c9dc 35%,
-        transparent 74%
-      );
-
-      animation-duration: 18s;
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.65;
+      mix-blend-mode: multiply;
+      animation: drift 15s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
-    /* NARANJA PASTEL */
+    .blob.pink {
+      background: #f6a6c5;
+    }
 
-    .orange {
-      right: -22%;
-      bottom: -38%;
+    .blob.orange {
+      background: #f8b18c;
+    }
 
-      background: radial-gradient(
-        ellipse,
-        #f9c9a7 0%,
-        #ffdfc7 35%,
-        transparent 74%
-      );
+    .blob.coral {
+      background: #f5a09a;
+    }
 
-      animation-duration: 20s;
+    /* Manchas grandes */
+
+    .blob-1 {
+      width: 340px;
+      height: 340px;
+      top: -130px;
+      left: -100px;
+      animation-duration: 19s;
+    }
+
+    .blob-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -120px;
+      right: -80px;
+      animation-duration: 22s;
       animation-delay: -5s;
     }
 
-    /* SEGUNDA MANCHA ROSA */
-
-    .pink-two {
-      right: 12%;
-      top: -45%;
-
-      width: clamp(250px, 38vw, 600px);
-
-      background: radial-gradient(
-        ellipse,
-        #f6c5db 0%,
-        #f9d8e5 40%,
-        transparent 74%
-      );
-
-      opacity: 0.55;
-
-      animation-duration: 22s;
+    .blob-3 {
+      width: 260px;
+      height: 260px;
+      top: 35%;
+      right: -130px;
+      animation-duration: 18s;
       animation-delay: -8s;
     }
 
-    /* ==============================
-       LOGO
-    ============================== */
+    .blob-4 {
+      width: 250px;
+      height: 250px;
+      bottom: -100px;
+      left: 10%;
+      animation-duration: 24s;
+      animation-delay: -3s;
+    }
+
+    /* Manchas medianas */
+
+    .blob-5 {
+      width: 190px;
+      height: 190px;
+      top: 12%;
+      right: 22%;
+      animation-duration: 17s;
+      animation-delay: -7s;
+    }
+
+    .blob-6 {
+      width: 170px;
+      height: 170px;
+      top: 60%;
+      left: 5%;
+      animation-duration: 21s;
+      animation-delay: -4s;
+    }
+
+    .blob-7 {
+      width: 210px;
+      height: 210px;
+      top: -70px;
+      left: 48%;
+      animation-duration: 20s;
+      animation-delay: -9s;
+    }
+
+    .blob-8 {
+      width: 160px;
+      height: 160px;
+      bottom: 10%;
+      right: 25%;
+      animation-duration: 16s;
+      animation-delay: -2s;
+    }
+
+    /* Manchas pequeñas */
+
+    .blob-9 {
+      width: 120px;
+      height: 120px;
+      top: 25%;
+      left: 25%;
+      animation-duration: 14s;
+      animation-delay: -6s;
+    }
+
+    .blob-10 {
+      width: 110px;
+      height: 110px;
+      bottom: 25%;
+      right: 8%;
+      animation-duration: 18s;
+      animation-delay: -10s;
+    }
+
+    .blob-11 {
+      width: 140px;
+      height: 140px;
+      top: 75%;
+      left: 45%;
+      animation-duration: 20s;
+      animation-delay: -12s;
+    }
+
+    .blob-12 {
+      width: 100px;
+      height: 100px;
+      top: 15%;
+      left: 70%;
+      animation-duration: 15s;
+      animation-delay: -3s;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(25px, -30px) scale(1.12);
+      }
+
+      100% {
+        transform: translate(-20px, 25px) scale(0.95);
+      }
+    }
+
+    /* LOGO CENTRAL */
 
     .logo-container {
       position: relative;
-
+      z-index: 2;
       width: min(78vw, 490px);
-
       display: flex;
       justify-content: center;
       align-items: center;
-
-      animation: logo-in 1.4s cubic-bezier(.2,.8,.2,1) forwards,
-                 float 5s ease-in-out 1.5s infinite;
-
       opacity: 0;
-      transform: translateY(25px) scale(0.92);
+      animation:
+        logo-in 1.5s ease forwards,
+        float 5s ease-in-out 1.5s infinite;
     }
 
     .logo {
       display: block;
-
       width: 100%;
       height: auto;
-
       object-fit: contain;
-
-      filter: drop-shadow(
-        0 12px 20px rgba(80, 50, 40, 0.07)
-      );
     }
 
-    /* ==============================
-       TEXTO INFERIOR
-    ============================== */
+    @keyframes logo-in {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    /* TEXTO INFERIOR */
 
     .hint {
       position: absolute;
-
+      z-index: 2;
       bottom: 35px;
-
-      font-size: 11px;
-
-      letter-spacing: 0.24em;
-
-      text-transform: uppercase;
-
-      color: rgba(50, 42, 35, 0.48);
-
-      opacity: 0;
-
-      animation: fade-in 1s ease 1.8s forwards;
-
+      left: 0;
+      right: 0;
       text-align: center;
-
-      width: 100%;
-      padding: 0 15px;
+      color: #8e8178;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      opacity: 0;
+      animation: fade-in 1.5s ease 1.2s forwards;
     }
 
-    /* ==============================
-       BOTÓN OMITIR
-    ============================== */
+    @keyframes fade-in {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* BOTÓN OMITIR */
 
     .skip {
       position: absolute;
-
-      top: 22px;
-      right: 22px;
-
-      border: 1px solid rgba(45, 35, 25, 0.17);
-
-      border-radius: 999px;
-
+      z-index: 3;
+      top: 25px;
+      right: 25px;
       padding: 10px 18px;
-
-      background: rgba(255, 255, 255, 0.4);
-
-      color: #51483e;
-
+      border: 1px solid rgba(130, 110, 100, 0.3);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.35);
+      color: #776d66;
       font-size: 12px;
-
-      letter-spacing: 0.04em;
-
       cursor: pointer;
-
-      backdrop-filter: blur(8px);
-
-      transition:
-        background 0.3s ease,
-        transform 0.3s ease;
+      transition: background 0.3s ease;
     }
 
     .skip:hover {
       background: rgba(255, 255, 255, 0.75);
-      transform: translateY(-2px);
     }
 
-    /* ==============================
-       ANIMACIONES
-    ============================== */
+    /* PÁGINA PRINCIPAL */
 
-    @keyframes logo-in {
-
-      0% {
-        opacity: 0;
-        transform: translateY(25px) scale(0.92);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-
+    .home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      background: #f8f5e9;
     }
 
-    @keyframes float {
-
-      0%, 100% {
-        translate: 0 0;
-      }
-
-      50% {
-        translate: 0 -12px;
-      }
-
+    .home h1 {
+      color: #d9829e;
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 15px;
     }
 
-    @keyframes drift {
-
-      0% {
-        transform:
-          translate3d(-5vw, -3vh, 0)
-          rotate(-10deg)
-          scale(0.9);
-      }
-
-      50% {
-        transform:
-          translate3d(5vw, 5vh, 0)
-          rotate(8deg)
-          scale(1.08);
-      }
-
-      100% {
-        transform:
-          translate3d(9vw, 8vh, 0)
-          rotate(15deg)
-          scale(1.15);
-      }
-
+    .home p {
+      color: #81766e;
+      font-size: 17px;
+      max-width: 550px;
+      line-height: 1.7;
     }
 
-    @keyframes fade-in {
-
-      to {
-        opacity: 1;
-      }
-
-    }
-
-    /* ==============================
-       ADAPTACIÓN A CELULARES
-    ============================== */
+    /* RESPONSIVE */
 
     @media (max-width: 600px) {
-
       .logo-container {
-        width: 86vw;
+        width: 85vw;
       }
 
-      .cloud {
-        width: 95vw;
-        filter: blur(75px);
+      .blob {
+        filter: blur(48px);
       }
 
-      .pink {
-        left: -40%;
-        top: -25%;
+      .blob-1,
+      .blob-2 {
+        width: 230px;
+        height: 230px;
       }
 
-      .orange {
-        right: -45%;
-        bottom: -25%;
-      }
-
-      .pink-two {
-        right: -25%;
-        top: -35%;
+      .skip {
+        top: 18px;
+        right: 18px;
       }
 
       .hint {
         bottom: 25px;
-        font-size: 9px;
-        letter-spacing: 0.16em;
+        font-size: 11px;
       }
-
-      .skip {
-        top: 15px;
-        right: 15px;
-      }
-
     }
 
-    /* ==============================
-       MOVIMIENTO REDUCIDO
-    ============================== */
+    /* RESPETAR MOVIMIENTO REDUCIDO */
 
     @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      .blob,
+      .logo-container,
+      .hint {
+        animation: none;
       }
 
+      .logo-container {
+        opacity: 1;
+      }
+
+      .hint {
+        opacity: 1;
+      }
     }
-
   </style>
-
 </head>
 
 <body>
 
-  <!-- ==========================
-       PÁGINA PRINCIPAL
-  =========================== -->
-
-  <main class="home">
-
-    <div>
-
-      <h1>Corazones en Acción</h1>
-
-      <p>
-        Un espacio para sumar ideas, crear comunidad
-        y transformar pequeñas acciones en algo grande.
-      </p>
-
-    </div>
-
-  </main>
-
-
-  <!-- ==========================
-       INTRODUCCIÓN ANIMADA
-  =========================== -->
+  <!-- INTRO -->
 
   <section class="intro" id="intro">
 
-    <!-- Manchas de colores -->
+    <!-- MANCHAS DEL FONDO -->
 
-    <div class="cloud pink"></div>
-
-    <div class="cloud orange"></div>
-
-    <div class="cloud pink-two"></div>
-
-
-    <!-- Botón para omitir -->
-
-    <button class="skip" id="skip">
-      Omitir intro
-    </button>
-
-
-    <!-- Logo oficial -->
-
-    <div class="logo-container">
-
-      <img
-        class="logo"
-        src="logo-corazones.png"
-        alt="Logo oficial de Corazones en Acción"
-      >
-
+    <div class="blobs">
+      <div class="blob pink blob-1"></div>
+      <div class="blob orange blob-2"></div>
+      <div class="blob coral blob-3"></div>
+      <div class="blob pink blob-4"></div>
+      <div class="blob orange blob-5"></div>
+      <div class="blob coral blob-6"></div>
+      <div class="blob pink blob-7"></div>
+      <div class="blob orange blob-8"></div>
+      <div class="blob coral blob-9"></div>
+      <div class="blob pink blob-10"></div>
+      <div class="blob orange blob-11"></div>
+      <div class="blob coral blob-12"></div>
     </div>
 
+    <!-- BOTÓN OMITIR -->
 
-    <!-- Frase inferior -->
+    <button class="skip" id="skip">Omitir intro</button>
+
+    <!-- LOGO -->
+
+    <div class="logo-container">
+      <img
+        class="logo"
+        src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
+        alt="Corazones en Acción"
+      >
+    </div>
+
+    <!-- FRASE INFERIOR -->
 
     <div class="hint">
       Pequeñas acciones, grandes cambios
@@ -452,59 +407,48 @@
 
   </section>
 
+  <!-- PÁGINA PRINCIPAL -->
 
-  <!-- ==========================
-       JAVASCRIPT
-  =========================== -->
+  <main class="home">
+    <h1>Corazones en Acción</h1>
+
+    <p>
+      Pequeñas acciones pueden generar grandes cambios.
+      Conoce nuestro proyecto y descubre cómo puedes formar parte.
+    </p>
+  </main>
+
+  <!-- ANIMACIÓN Y TRANSICIÓN -->
 
   <script>
-
     const intro = document.getElementById("intro");
-
-    const skipButton = document.getElementById("skip");
+    const skip = document.getElementById("skip");
 
     let introClosed = false;
 
     function closeIntro() {
-
       if (introClosed) return;
 
       introClosed = true;
-
       intro.classList.add("hide");
 
       document.body.style.overflow = "auto";
 
       setTimeout(() => {
-
         intro.style.display = "none";
-
-      }, 950);
-
+      }, 1000);
     }
 
-    // Botón para omitir
-
-    skipButton.addEventListener("click", closeIntro);
-
-    // Cierre automático después de 6 segundos
+    skip.addEventListener("click", closeIntro);
 
     window.addEventListener("load", () => {
-
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
-        closeIntro();
-
+        setTimeout(closeIntro, 2500);
       } else {
-
         setTimeout(closeIntro, 6000);
-
       }
-
     });
-
   </script>
 
 </body>
-
 </html>
