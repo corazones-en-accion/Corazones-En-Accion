@@ -617,6 +617,218 @@ button {
 }
 
 /* ================================
+   OBJETIVOS DE DESARROLLO SOSTENIBLE
+================================ */
+
+.ods-section {
+  width: min(1450px,94%);
+}
+
+.ods-intro {
+  max-width: 800px;
+  margin: -18px auto 38px;
+  color: #766868;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.ods-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-auto-flow: row dense;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.ods-card {
+  --ods-color: #777;
+  position: relative;
+  min-width: 0;
+  min-height: 205px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--ods-color);
+  color: white;
+  box-shadow: 0 9px 22px rgba(70,50,50,.12);
+  transition:
+    grid-column .45s ease,
+    grid-row .45s ease,
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.ods-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(70,50,50,.18);
+}
+
+.ods-card.is-open {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 440px;
+  transform: none;
+  z-index: 2;
+}
+
+.ods-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 205px;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ods-number {
+  display: block;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.ods-name {
+  display: block;
+  max-width: 220px;
+  margin-top: 15px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ods-click {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 20px;
+  background: rgba(255,255,255,.13);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  transition: background .25s ease;
+}
+
+.ods-trigger:hover .ods-click {
+  background: rgba(255,255,255,.25);
+}
+
+.ods-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .5s ease, opacity .35s ease;
+}
+
+.ods-details-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ods-card.is-open .ods-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ods-card.is-open .ods-details-inner {
+  padding: 0 20px 22px;
+}
+
+.ods-card.is-open .ods-trigger {
+  min-height: 145px;
+  padding-bottom: 12px;
+}
+
+.ods-card.is-open .ods-number {
+  font-size: 34px;
+}
+
+.ods-card.is-open .ods-name {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.ods-card.is-open .ods-click {
+  margin-top: 8px;
+}
+
+.ods-divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 17px;
+  background: rgba(255,255,255,.45);
+}
+
+.ods-details h4 {
+  margin: 14px 0 7px;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+.ods-details p {
+  color: rgba(255,255,255,.96);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ods-photo {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  margin-top: 17px;
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+.ods-no-photo {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+  color: rgba(255,255,255,.9);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ods-card:focus-within {
+  outline: 3px solid rgba(89,75,75,.35);
+  outline-offset: 4px;
+}
+
+/* Colores oficiales de los 17 ODS */
+
+.ods-1  { --ods-color: #E5243B; }
+.ods-2  { --ods-color: #DDA63A; }
+.ods-3  { --ods-color: #4C9F38; }
+.ods-4  { --ods-color: #C5192D; }
+.ods-5  { --ods-color: #FF3A21; }
+.ods-6  { --ods-color: #26BDE2; }
+.ods-7  { --ods-color: #FCC30B; }
+.ods-8  { --ods-color: #A21942; }
+.ods-9  { --ods-color: #FD6925; }
+.ods-10 { --ods-color: #DD1367; }
+.ods-11 { --ods-color: #FD9D24; }
+.ods-12 { --ods-color: #BF8B2E; }
+.ods-13 { --ods-color: #3F7E44; }
+.ods-14 { --ods-color: #0A97D9; }
+.ods-15 { --ods-color: #56C02B; }
+.ods-16 { --ods-color: #00689D; }
+.ods-17 { --ods-color: #19486A; }
+
+/* ================================
    ACTIVIDADES
 ================================ */
 
@@ -1111,6 +1323,32 @@ button {
     grid-template-columns: repeat(2,1fr);
   }
 
+  .ods-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .ods-card {
+    min-height: 185px;
+  }
+
+  .ods-trigger {
+    min-height: 185px;
+    padding: 16px;
+  }
+
+  .ods-number {
+    font-size: 36px;
+  }
+
+  .ods-name {
+    font-size: 16px;
+  }
+
+  .ods-card.is-open {
+    min-height: 430px;
+  }
+
   .team-card.is-open {
     grid-template-columns: minmax(220px,.8fr) minmax(0,1.2fr);
     gap: 25px;
@@ -1217,6 +1455,64 @@ button {
 
   .activity-photo {
     height: 160px !important;
+  }
+
+  /* ODS EN CELULARES */
+
+  .ods-section {
+    width: 92%;
+  }
+
+  .ods-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .ods-card {
+    min-height: 165px;
+    border-radius: 14px;
+  }
+
+  .ods-trigger {
+    min-height: 165px;
+    padding: 14px;
+  }
+
+  .ods-number {
+    font-size: 34px;
+  }
+
+  .ods-name {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .ods-click {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .ods-card.is-open {
+    grid-column: span 2;
+    grid-row: span 1;
+    min-height: 0;
+  }
+
+  .ods-card.is-open .ods-trigger {
+    min-height: 130px;
+    padding: 15px;
+  }
+
+  .ods-card.is-open .ods-details-inner {
+    padding: 0 15px 18px;
+  }
+
+  .ods-details p {
+    font-size: 13px;
+  }
+
+  .ods-photo {
+    max-height: 210px;
   }
 
   .team-card,
@@ -1387,6 +1683,7 @@ button {
       <a href="#inicio">Inicio</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#valores">Valores</a>
+      <a href="#ods">ODS</a>
       <a href="#programas">Actividades</a>
       <a href="#equipo">Equipo</a>
       <a href="#galeria">Galería</a>
@@ -1529,6 +1826,556 @@ button {
           y experiencias de los demás.
         </p>
       </article>
+    </div>
+  </section>
+
+  <!-- OBJETIVOS DE DESARROLLO SOSTENIBLE -->
+  <section class="section ods-section" id="ods">
+    <div class="section-heading">
+      <span>Un compromiso con el futuro</span>
+      <h2>Objetivos de Desarrollo Sostenible</h2>
+      <p>
+        Los 17 objetivos mundiales buscan construir un futuro más
+        justo, inclusivo y sostenible. Conoce cada uno y descubre
+        cómo se relaciona con el propósito de Corazones en Acción.
+      </p>
+    </div>
+
+    <p class="ods-intro">
+      Selecciona cualquiera de los objetivos para ampliar su
+      información. Cada cuadro se abrirá dentro de esta misma
+      sección para que puedas conocerlo mejor.
+    </p>
+
+    <div class="ods-grid" id="odsGrid">
+
+      <!-- ODS 1 -->
+      <article class="ods-card ods-1">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">01</span>
+          <span class="ods-name">Fin de la pobreza</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca poner fin a la pobreza en todas sus formas,
+              garantizando que las personas tengan acceso a recursos,
+              servicios básicos y oportunidades para vivir dignamente.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              La protección de los derechos de las infancias también
+              implica reconocer las desigualdades que pueden limitar
+              su desarrollo. Nuestro propósito busca contribuir a una
+              sociedad con mejores oportunidades para todas las niñas
+              y los niños.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 2 -->
+      <article class="ods-card ods-2">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">02</span>
+          <span class="ods-name">Hambre cero</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca acabar con el hambre, lograr la seguridad
+              alimentaria, mejorar la nutrición y promover una
+              agricultura sostenible.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              Una infancia con bienestar necesita condiciones
+              que permitan un desarrollo integral. Este objetivo
+              nos recuerda la importancia de atender las necesidades
+              fundamentales de niñas y niños.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 3 -->
+      <article class="ods-card ods-3">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">03</span>
+          <span class="ods-name">Salud y bienestar</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca garantizar una vida sana y promover el bienestar
+              para todas las personas, en todas las edades.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              El bienestar integral de las infancias es parte
+              fundamental de nuestro propósito. Reconocemos que
+              crecer en un entorno seguro y con oportunidades
+              favorece su desarrollo físico, emocional y social.
+            </p>
+            <img
+              class="ods-photo photo-float"
+              src="3.png"
+              alt="Fotografía relacionada con el objetivo de salud y bienestar"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 4 -->
+      <article class="ods-card ods-4">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">04</span>
+          <span class="ods-name">Educación de calidad</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca garantizar una educación inclusiva, equitativa
+              y de calidad, además de promover oportunidades de
+              aprendizaje durante toda la vida.
+            </p>
+            <h4>¿Cómo contribuimos?</h4>
+            <p>
+              A través de nuestra iniciativa Lectura en Acción,
+              buscamos combatir el rezago lector y promover el
+              acercamiento a la lectura. Nuestra misión también
+              reconoce la educación como una herramienta para que
+              las infancias conozcan y ejerzan sus derechos.
+            </p>
+            <img
+              class="ods-photo photo-float"
+              src="4.png"
+              alt="Fotografía relacionada con el objetivo de educación de calidad"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 5 -->
+      <article class="ods-card ods-5">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">05</span>
+          <span class="ods-name">Igualdad de género</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca lograr la igualdad entre los géneros y empoderar
+              a todas las mujeres y las niñas, eliminando la
+              discriminación y la violencia.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              La igualdad de oportunidades desde la infancia es
+              esencial para construir una sociedad más justa.
+              Este objetivo se relaciona con nuestro compromiso
+              de promover los derechos humanos de todas las infancias.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 6 -->
+      <article class="ods-card ods-6">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">06</span>
+          <span class="ods-name">Agua limpia y saneamiento</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca garantizar la disponibilidad de agua, su gestión
+              sostenible y el saneamiento para todas las personas.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              El acceso al agua limpia y a condiciones adecuadas
+              de higiene es parte de los entornos seguros y saludables
+              que toda niña y todo niño merece.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 7 -->
+      <article class="ods-card ods-7">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">07</span>
+          <span class="ods-name">Energía asequible y no contaminante</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca garantizar el acceso a una energía asequible,
+              segura, sostenible y moderna para todas las personas.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              Este objetivo nos invita a reflexionar sobre el mundo
+              que heredarán las próximas generaciones y la importancia
+              de construir comunidades con mejores condiciones de vida.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 8 -->
+      <article class="ods-card ods-8">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">08</span>
+          <span class="ods-name">Trabajo decente y crecimiento económico</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca promover el crecimiento económico inclusivo
+              y sostenible, el empleo pleno y productivo y el
+              trabajo decente para todas las personas.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              La educación y el desarrollo de habilidades durante
+              la infancia pueden abrir oportunidades para el futuro.
+              Por eso, acompañar el desarrollo de niñas y niños
+              también significa contribuir a una sociedad con
+              mayores posibilidades.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 9 -->
+      <article class="ods-card ods-9">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">09</span>
+          <span class="ods-name">Industria, innovación e infraestructura</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca construir infraestructuras resilientes,
+              promover una industrialización inclusiva y sostenible
+              y fomentar la innovación.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              La innovación y la creatividad pueden ayudar a encontrar
+              nuevas formas de atender los desafíos sociales y crear
+              espacios de aprendizaje y participación para las infancias.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 10 -->
+      <article class="ods-card ods-10">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">10</span>
+          <span class="ods-name">Reducción de las desigualdades</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca reducir las desigualdades dentro de los países
+              y entre ellos, promoviendo la inclusión social,
+              económica y política de todas las personas.
+            </p>
+            <h4>¿Cómo contribuimos?</h4>
+            <p>
+              La equidad y la inclusión son principios que guían
+              nuestra labor. Nuestra misión busca que las niñas
+              y los niños conozcan, ejerzan y disfruten plenamente
+              sus derechos humanos, con igualdad de oportunidades
+              para desarrollarse y participar en la sociedad.
+            </p>
+            <img
+              class="ods-photo photo-float"
+              src="10.png"
+              alt="Fotografía relacionada con la reducción de las desigualdades"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 11 -->
+      <article class="ods-card ods-11">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">11</span>
+          <span class="ods-name">Ciudades y comunidades sostenibles</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca lograr que las ciudades y los asentamientos
+              humanos sean inclusivos, seguros, resilientes
+              y sostenibles.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              Las infancias necesitan comunidades donde puedan
+              sentirse seguras, participar y desarrollarse.
+              La colaboración comunitaria es una parte importante
+              de nuestra misión.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 12 -->
+      <article class="ods-card ods-12">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">12</span>
+          <span class="ods-name">Producción y consumo responsables</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca garantizar modalidades de consumo y producción
+              sostenibles, haciendo un uso responsable de los recursos.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              Este objetivo nos recuerda la importancia de formar
+              generaciones conscientes de su entorno y de las
+              decisiones que pueden tomar para cuidar el planeta.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 13 -->
+      <article class="ods-card ods-13">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">13</span>
+          <span class="ods-name">Acción por el clima</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca adoptar medidas urgentes para combatir el cambio
+              climático y sus efectos.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              El futuro de las infancias también depende del entorno
+              en el que crecerán. Este objetivo nos invita a reconocer
+              la importancia de cuidar el planeta para las próximas
+              generaciones.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 14 -->
+      <article class="ods-card ods-14">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">14</span>
+          <span class="ods-name">Vida submarina</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca conservar y utilizar sosteniblemente los océanos,
+              los mares y los recursos marinos.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              Proteger los ecosistemas es también pensar en el bienestar
+              de las generaciones futuras y en el mundo que recibirán
+              las niñas y los niños.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 15 -->
+      <article class="ods-card ods-15">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">15</span>
+          <span class="ods-name">Vida de ecosistemas terrestres</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca proteger, restablecer y promover el uso sostenible
+              de los ecosistemas terrestres, gestionar los bosques,
+              combatir la desertificación y detener la pérdida
+              de biodiversidad.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              Un entorno natural saludable es parte del futuro
+              que merecen las próximas generaciones. Este objetivo
+              nos invita a reconocer la importancia de proteger
+              nuestro planeta.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 16 -->
+      <article class="ods-card ods-16">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">16</span>
+          <span class="ods-name">Paz, justicia e instituciones sólidas</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca promover sociedades pacíficas e inclusivas,
+              facilitar el acceso a la justicia y construir
+              instituciones eficaces y responsables.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              La promoción y el ejercicio de los derechos humanos
+              de niñas y niños son fundamentales para construir
+              sociedades donde puedan vivir, expresarse y participar
+              con libertad y seguridad.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ODS 17 -->
+      <article class="ods-card ods-17">
+        <button class="ods-trigger" type="button" aria-expanded="false">
+          <span class="ods-number">17</span>
+          <span class="ods-name">Alianzas para lograr los objetivos</span>
+          <span class="ods-click">Conocer objetivo ↓</span>
+        </button>
+        <div class="ods-details">
+          <div class="ods-details-inner">
+            <div class="ods-divider"></div>
+            <h4>¿Qué significa?</h4>
+            <p>
+              Busca fortalecer los medios de implementación y
+              revitalizar las alianzas mundiales para el desarrollo
+              sostenible.
+            </p>
+            <h4>¿Cómo se relaciona con nuestra labor?</h4>
+            <p>
+              La colaboración comunitaria es parte de nuestra misión.
+              Creemos que reunir voluntades, sumar esfuerzos y trabajar
+              en conjunto permite impulsar acciones en favor de las
+              infancias.
+            </p>
+            <div class="ods-no-photo">
+              Este objetivo forma parte del marco de referencia
+              de nuestro compromiso social.
+            </div>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -1968,6 +2815,52 @@ document.addEventListener("keydown", event => {
   ) {
     closeMemory();
   }
+
+});
+
+
+/* ================================
+   OBJETIVOS DE DESARROLLO SOSTENIBLE
+================================ */
+
+const odsCards = document.querySelectorAll(".ods-card");
+
+odsCards.forEach(card => {
+
+  const trigger = card.querySelector(".ods-trigger");
+
+  trigger.addEventListener("click", () => {
+
+    const wasOpen = card.classList.contains("is-open");
+
+    // Cerrar todos los objetivos antes de abrir el seleccionado.
+    odsCards.forEach(otherCard => {
+
+      otherCard.classList.remove("is-open");
+
+      const otherTrigger = otherCard.querySelector(".ods-trigger");
+
+      otherTrigger.setAttribute("aria-expanded", "false");
+
+      const otherLabel = otherTrigger.querySelector(".ods-click");
+
+      otherLabel.textContent = "Conocer objetivo ↓";
+
+    });
+
+    // Si el objetivo seleccionado estaba cerrado, abrirlo.
+    if (!wasOpen) {
+
+      card.classList.add("is-open");
+
+      trigger.setAttribute("aria-expanded", "true");
+
+      trigger.querySelector(".ods-click").textContent =
+        "Cerrar objetivo ↑";
+
+    }
+
+  });
 
 });
 
