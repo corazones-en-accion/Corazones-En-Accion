@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -223,7 +222,7 @@
     }
 
     /* =====================================
-       3. PÁGINA PRINCIPAL
+       3. PÁGINA PRINCIPAL Y FONDO
     ===================================== */
 
     .home {
@@ -231,37 +230,37 @@
       isolation: isolate;
       min-height: 100vh;
       overflow: hidden;
-      background: var(--cream);
+      background: transparent;
     }
 
     .home-blobs {
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       overflow: hidden;
       pointer-events: none;
     }
 
     .home-blob {
       position: absolute;
-      width: 300px;
-      height: 300px;
+      width: 380px;
+      height: 380px;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.32;
+      filter: blur(100px);
+      opacity: 0.42;
       animation: homeBlobFloat 12s ease-in-out infinite alternate;
     }
 
     .hb1 {
       background: var(--pink);
       top: 3%;
-      left: -100px;
+      left: -120px;
     }
 
     .hb2 {
       background: var(--orange);
       top: 15%;
-      right: -100px;
+      right: -130px;
       animation-delay: 2s;
     }
 
@@ -282,7 +281,7 @@
     .hb5 {
       background: var(--orange);
       top: 75%;
-      left: -80px;
+      left: -100px;
       animation-delay: 3s;
     }
 
@@ -331,7 +330,7 @@
     .hb12 {
       background: var(--coral);
       top: 140%;
-      right: -50px;
+      right: -100px;
       animation-delay: 5s;
     }
 
@@ -341,7 +340,7 @@
       }
 
       to {
-        transform: translate(35px, -40px) scale(1.2);
+        transform: translate(45px, -35px) scale(1.18);
       }
     }
 
@@ -359,8 +358,11 @@
 
     .brand-logo {
       display: block;
-      width: 125px;
+      width: 175px;
       margin: 0 auto 15px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .brand-logo img {
@@ -368,6 +370,12 @@
       width: 100%;
       height: auto;
       object-fit: contain;
+    }
+
+    .site-header.logo-hidden .brand-logo {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.92);
+      pointer-events: none;
     }
 
     .main-nav {
@@ -406,7 +414,90 @@
     }
 
     /* =====================================
-       5. PORTADA PRINCIPAL
+       5. BOTONES FLOTANTES
+    ===================================== */
+
+    .floating-actions {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease,
+        transform 0.4s ease;
+    }
+
+    .floating-actions.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .floating-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      padding: 9px;
+      border: 2px solid rgba(255,255,255,0.9);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 8px 24px rgba(89,75,75,0.2);
+      cursor: pointer;
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+      animation: actionFloat 4s ease-in-out infinite;
+    }
+
+    .floating-action:hover {
+      box-shadow: 0 12px 28px rgba(89,75,75,0.28);
+      background: #fff;
+    }
+
+    .floating-action.instagram {
+      background: linear-gradient(135deg, #f6a6c5, #f8b18c);
+      animation-delay: 1.1s;
+    }
+
+    .floating-action img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .floating-action.instagram svg {
+      width: 29px;
+      height: 29px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes actionFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    /* =====================================
+       6. PORTADA PRINCIPAL
     ===================================== */
 
     .hero {
@@ -526,7 +617,7 @@
     }
 
     /* =====================================
-       6. SECCIONES GENERALES
+       7. SECCIONES GENERALES
     ===================================== */
 
     .section {
@@ -565,7 +656,7 @@
     }
 
     /* =====================================
-       7. NOSOTROS
+       8. NOSOTROS
     ===================================== */
 
     .about-content {
@@ -586,7 +677,7 @@
     }
 
     /* =====================================
-       8. VALORES
+       9. VALORES
     ===================================== */
 
     .values-grid {
@@ -627,7 +718,7 @@
     }
 
     /* =====================================
-       9. PROGRAMAS
+       10. PROGRAMAS
     ===================================== */
 
     .programs-grid {
@@ -655,7 +746,7 @@
     }
 
     /* =====================================
-       10. CONTACTO
+       11. CONTACTO
     ===================================== */
 
     .contact-card {
@@ -693,7 +784,7 @@
     }
 
     /* =====================================
-       11. PIE DE PÁGINA
+       12. PIE DE PÁGINA
     ===================================== */
 
     .site-footer {
@@ -711,7 +802,7 @@
     }
 
     /* =====================================
-       12. VENTANA DE FOTOGRAFÍA Y POST-IT
+       13. VENTANA DE FOTOGRAFÍA Y POST-IT
     ===================================== */
 
     .memory-modal {
@@ -721,9 +812,9 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 25px;
-      background: rgba(35, 25, 30, 0.76);
-      backdrop-filter: blur(8px);
+      padding: 3vh 3vw;
+      background: rgba(35, 25, 30, 0.82);
+      backdrop-filter: blur(10px);
     }
 
     .memory-modal.active {
@@ -732,27 +823,29 @@
 
     .memory-content {
       position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
       align-items: center;
-      justify-content: center;
-      gap: 25px;
-      width: min(950px, 100%);
-      animation: memoryAppear 0.35s ease;
+      gap: 30px;
+      width: min(1450px, 96vw);
+      height: 90vh;
+      animation: memoryAppear 0.4s ease;
     }
 
     .memory-expanded-image {
       display: block;
-      width: 60%;
-      max-height: 75vh;
+      width: 100%;
+      height: 88vh;
+      max-height: 88vh;
       object-fit: contain;
       border-radius: 18px;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
     }
 
     .memory-note {
       position: relative;
-      width: 40%;
-      padding: 32px 27px;
+      width: 100%;
+      padding: 35px 28px;
       background: #fff1b8;
       color: #594b3c;
       border-radius: 4px;
@@ -791,19 +884,19 @@
 
     .memory-close {
       position: absolute;
-      top: -18px;
-      right: -18px;
-      z-index: 2;
+      top: -12px;
+      right: -12px;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 43px;
-      height: 43px;
+      width: 48px;
+      height: 48px;
       border: 0;
       border-radius: 50%;
       background: white;
       color: #594b3c;
-      font-size: 26px;
+      font-size: 28px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
@@ -825,7 +918,7 @@
     }
 
     /* =====================================
-       13. DISEÑO RESPONSIVO
+       14. DISEÑO RESPONSIVO
     ===================================== */
 
     @media (max-width: 850px) {
@@ -847,13 +940,66 @@
       }
     }
 
+    @media (max-width: 750px) {
+      .memory-modal {
+        padding: 15px;
+        overflow-y: auto;
+      }
+
+      .memory-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        height: auto;
+        min-height: 94vh;
+        padding: 18px 8px;
+      }
+
+      .memory-expanded-image {
+        width: 100%;
+        height: auto;
+        max-height: 58vh;
+        object-fit: contain;
+      }
+
+      .memory-note {
+        width: min(100%, 450px);
+        padding: 25px;
+        transform: rotate(1deg);
+      }
+
+      .memory-close {
+        top: 0;
+        right: 0;
+      }
+    }
+
     @media (max-width: 650px) {
       .site-header {
         padding: 20px 5%;
       }
 
       .brand-logo {
-        width: 105px;
+        width: 135px;
+      }
+
+      .floating-actions {
+        right: 15px;
+        bottom: 18px;
+        gap: 11px;
+      }
+
+      .floating-action {
+        width: 52px;
+        height: 52px;
+        padding: 8px;
+      }
+
+      .floating-action.instagram svg {
+        width: 25px;
+        height: 25px;
       }
 
       .main-nav {
@@ -904,32 +1050,6 @@
 
       .about-content {
         padding: 25px;
-      }
-
-      .memory-content {
-        flex-direction: column;
-        gap: 20px;
-        max-height: 90vh;
-        overflow-y: auto;
-        padding: 15px;
-      }
-
-      .memory-expanded-image,
-      .memory-note {
-        width: 100%;
-      }
-
-      .memory-expanded-image {
-        max-height: 43vh;
-      }
-
-      .memory-note {
-        padding: 25px;
-      }
-
-      .memory-close {
-        top: 0;
-        right: 0;
       }
 
       .skip-intro {
@@ -1262,6 +1382,48 @@
 
 
   <!-- =====================================
+       ACCESOS FLOTANTES
+  ====================================== -->
+
+  <div class="floating-actions" id="floatingActions" aria-label="Accesos rápidos">
+
+    <!-- LOGO: VOLVER AL INICIO -->
+
+    <button
+      class="floating-action back-to-top"
+      id="backToTop"
+      type="button"
+      aria-label="Volver al inicio"
+      title="Volver al inicio"
+    >
+      <img
+        src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png"
+        alt=""
+      >
+    </button>
+
+
+    <!-- INSTAGRAM -->
+
+    <a
+      class="floating-action instagram"
+      href="https://www.instagram.com/corazones.accion/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visitar Instagram de Corazones en Acción"
+      title="Instagram de Corazones en Acción"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+        <circle cx="12" cy="12" r="4"></circle>
+        <circle cx="17.5" cy="6.5" r="1"></circle>
+      </svg>
+    </a>
+
+  </div>
+
+
+  <!-- =====================================
        VENTANA DE RECUERDO / POST-IT
   ====================================== -->
 
@@ -1345,7 +1507,6 @@
     /* FOTOGRAFÍAS Y TESTIMONIOS */
 
     const memoryModal = document.getElementById("memoryModal");
-
     const memoryClose = document.getElementById("memoryClose");
 
     const expandedImage = document.getElementById(
@@ -1437,6 +1598,45 @@
       ) {
         closeMemory();
       }
+
+    });
+
+
+    /* LOGO FLOTANTE Y BOTÓN DE INSTAGRAM */
+
+    const siteHeader = document.querySelector(".site-header");
+    const floatingActions = document.getElementById("floatingActions");
+    const backToTop = document.getElementById("backToTop");
+
+    function updateFloatingActions() {
+
+      const shouldShow = window.scrollY > 220;
+
+      floatingActions.classList.toggle("visible", shouldShow);
+
+      siteHeader.classList.toggle("logo-hidden", shouldShow);
+
+    }
+
+    window.addEventListener(
+      "scroll",
+      updateFloatingActions,
+      { passive: true }
+    );
+
+    updateFloatingActions();
+
+
+    /* Regresar suavemente al inicio */
+
+    backToTop.addEventListener("click", () => {
+
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
+      });
 
     });
 
