@@ -566,6 +566,33 @@ button{font:inherit}
 .justification p:last-child{margin-bottom:0}
 .justification .final-message{color:var(--dark);font-weight:600}
 
+/* ACTIVIDADES INTERACTIVAS */
+.activities-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;align-items:start}
+.activity-card{min-width:0;overflow:hidden;border:1px solid rgba(217,130,158,.17);border-radius:25px;background:rgba(255,255,255,.82);box-shadow:0 12px 30px rgba(100,70,70,.07);transition:box-shadow .35s ease,transform .35s ease}
+.activity-card:hover{box-shadow:0 17px 38px rgba(100,70,70,.12);transform:translateY(-3px)}
+.activity-card.is-expanded{grid-column:1/-1;box-shadow:0 18px 45px rgba(100,70,70,.12)}
+.activity-trigger{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.activity-cover{display:block;height:245px;overflow:hidden;background:linear-gradient(135deg,rgba(246,166,197,.35),rgba(248,177,140,.35))}
+.activity-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s ease}
+.activity-trigger:hover .activity-cover img{transform:scale(1.045)}
+.activity-card-title{display:flex;align-items:center;gap:12px;padding:22px 25px;color:#b66e87;font-size:23px;font-weight:800}
+.activity-expand-icon{margin-left:auto;font-size:28px;font-weight:400;transition:transform .35s ease}
+.activity-card.is-expanded .activity-expand-icon{transform:rotate(45deg)}
+.activity-details{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s ease,opacity .4s ease}
+.activity-card.is-expanded .activity-details{grid-template-rows:1fr;opacity:1}
+.activity-details-inner{min-height:0;overflow:hidden;padding:0 30px;color:#766868;font-size:16px;line-height:1.9}
+.activity-card.is-expanded .activity-details-inner{padding:0 30px 30px}
+.activity-details-inner h3{margin:5px 0 16px;color:#b66e87;font-size:25px;line-height:1.4}
+.activity-details-inner h4{margin:20px 0 8px;color:#b66e87;font-size:18px}
+.activity-details-inner p{margin:0 0 13px}
+.activity-details-inner ul{margin:0 0 17px 22px}
+.activity-details-inner li{padding-left:4px;margin:3px 0}
+.activity-purpose{padding:16px 19px;border-left:4px solid var(--accent);border-radius:5px 15px 15px 5px;background:#fff1e8;color:var(--dark);font-weight:700}
+.activity-pending{padding:15px 18px;border-radius:14px;background:#fff1e8;color:#8b7070}
+.activity-detail-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:22px}
+.activity-detail-photos img{width:100%;height:250px;object-fit:cover;border-radius:17px;box-shadow:0 8px 22px rgba(80,50,50,.1)}
+@media(max-width:650px){.activities-showcase{grid-template-columns:1fr;gap:19px}.activity-cover{height:210px}.activity-card-title{padding:18px;font-size:20px}.activity-details-inner,.activity-card.is-expanded .activity-details-inner{padding-left:20px;padding-right:20px}.activity-detail-photos{grid-template-columns:1fr}.activity-detail-photos img{height:220px}.activity-card.is-expanded{grid-column:auto}}
+
 /* EQUIPO: FUNDADORA Y VOLUNTARIAS */
 .team-grid{
   display:grid;
@@ -680,7 +707,7 @@ button{font:inherit}
 .memory-content{
   position:relative;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 300px;
+  grid-template-columns:minmax(0,1fr);
   align-items:center;
   gap:30px;
   width:min(1450px,96vw);
@@ -697,6 +724,7 @@ button{font:inherit}
   box-shadow:0 20px 60px rgba(0,0,0,.4)
 }
 .memory-note{
+  display:none;
   position:relative;
   width:100%;
   padding:35px 28px;
@@ -1612,62 +1640,90 @@ button{font:inherit}
     <div class="section-heading">
       <span>Nuestras actividades</span>
       <h2>Lo que hacemos</h2>
-      <p>Conoce algunas de las actividades que hemos realizado para compartir, aprender y generar un impacto positivo.</p>
+      <p>Conoce los programas e iniciativas con los que buscamos acompañar, aprender y generar un impacto positivo.</p>
     </div>
 
-    <div class="programs-grid">
-
-      <article class="program-card">
-        <span class="program-tag">Actividad realizada</span>
-        <h3>📚 Lectura en Acción</h3>
-        <p>Una iniciativa enfocada en combatir el rezago lector y promover una educación de calidad para niñas, niños, adolescentes y jóvenes.</p>
-
-        <div class="activity-photos">
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Lectura en Acción">
-            <img class="activity-photo" src="Lectura1.png" alt="Actividad Lectura en Acción, fotografía 1" loading="lazy">
-          </button>
-
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Lectura en Acción">
-            <img class="activity-photo" src="Lectura2.png" alt="Actividad Lectura en Acción, fotografía 2" loading="lazy">
-          </button>
-        </div>
-
-        <div class="justification">
-          <h4>¿Por qué nace esta iniciativa?</h4>
-          <p>En 2024, 24.2 millones de personas en México presentan rezago educativo, es decir, no completaron el nivel educativo que corresponde a su edad.</p>
-          <p>El rezago educativo afectó tanto a zonas urbanas (15.1 millones) como rurales (9.2 millones), con desigualdades claras entre regiones.</p>
-          <p>El rezago es especialmente alto en grupos vulnerables, como comunidades indígenas, donde una proporción significativa enfrenta barreras de acceso escolar y analfabetismo.</p>
-          <p class="final-message">📌 Estas cifras muestran que millones de niñas, niños, adolescentes y jóvenes enfrentan barreras para acceder y permanecer en el sistema educativo, lo cual limita sus oportunidades de desarrollo personal, profesional, social y ciudadano.</p>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <span class="program-tag">Actividad realizada</span>
-        <h3>🤝 Ruta Solidaria</h3>
-
-        <div class="activity-photos">
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Ruta Solidaria">
-            <img class="activity-photo" src="RutaS1.png" alt="Actividad Ruta Solidaria, fotografía 1" loading="lazy">
-          </button>
-
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Ruta Solidaria">
-            <img class="activity-photo" src="RutaS2.png" alt="Actividad Ruta Solidaria, fotografía 2" loading="lazy">
-          </button>
+    <div class="activities-showcase">
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="Lectura1.png" alt="Niñas y niños participando en Lectura en Acción" loading="lazy"></span>
+          <span class="activity-card-title"><span>📚</span> Lectura en Acción <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true">
+          <div class="activity-details-inner">
+            <h3>Educación que transforma oportunidades.</h3>
+            <p>Lectura en Acción es un programa orientado a combatir el rezago lector y promover el acceso a una educación de calidad entre niñas, niños y adolescentes.</p>
+            <p>Reconocemos que la lectura es una herramienta fundamental para el desarrollo cognitivo, la comunicación, el pensamiento crítico y la participación social.</p>
+            <p>A través de actividades educativas, dinámicas de comprensión lectora, acercamiento a los libros y espacios de aprendizaje, buscamos despertar el interés por la lectura y fortalecer las habilidades educativas desde edades tempranas.</p>
+            <h4>Objetivos</h4>
+            <ul>
+              <li>Fomentar el hábito de la lectura.</li>
+              <li>Fortalecer la comprensión lectora.</li>
+              <li>Reducir las barreras educativas.</li>
+              <li>Promover el acceso equitativo a oportunidades de aprendizaje.</li>
+              <li>Crear espacios de acompañamiento educativo.</li>
+            </ul>
+            <p><strong>Población beneficiaria:</strong> niñas, niños y adolescentes.</p>
+            <p><strong>Primera comunidad de intervención:</strong> Rincón de los Pastores, donde se han realizado actividades con aproximadamente 15 niñas y niños de entre 5 y 13 años.</p>
+            <p class="activity-purpose">Nuestro propósito: que el acceso a la educación y a los libros no dependa del lugar donde una niña o un niño nace.</p>
+            <div class="activity-detail-photos">
+              <img src="Lectura1.png" alt="Actividad Lectura en Acción" loading="lazy">
+              <img src="Lectura2.png" alt="Actividad Lectura en Acción" loading="lazy">
+            </div>
+          </div>
         </div>
       </article>
 
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="RutaS1.png" alt="Actividad Ruta Solidaria" loading="lazy"></span>
+          <span class="activity-card-title"><span>🤝</span> Ruta Solidaria <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true"><div class="activity-details-inner">
+          <p class="activity-pending">Aquí incorporaremos la descripción, los objetivos y la población beneficiaria de Ruta Solidaria.</p>
+          <div class="activity-detail-photos"><img src="RutaS1.png" alt="Ruta Solidaria" loading="lazy"><img src="RutaS2.png" alt="Ruta Solidaria" loading="lazy"></div>
+        </div></div>
+      </article>
+
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="MentesValientes.png" alt="Actividad Mentes Valientes" loading="lazy"></span>
+          <span class="activity-card-title"><span>🌟</span> Mentes Valientes <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true"><div class="activity-details-inner"><p class="activity-pending">Aquí incorporaremos la descripción, los objetivos y la población beneficiaria de Mentes Valientes.</p></div></div>
+      </article>
+
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="SemillasDelDesierto.png" alt="Actividad Semillas del Desierto" loading="lazy"></span>
+          <span class="activity-card-title"><span>🌱</span> Semillas del Desierto <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true"><div class="activity-details-inner"><p class="activity-pending">Aquí incorporaremos la descripción, los objetivos y la población beneficiaria de Semillas del Desierto.</p></div></div>
+      </article>
+
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="Risoterapia.png" alt="Actividad de risoterapia" loading="lazy"></span>
+          <span class="activity-card-title"><span>😊</span> Risoterapia <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true"><div class="activity-details-inner"><p class="activity-pending">Aquí incorporaremos la descripción, los objetivos y la población beneficiaria de Risoterapia.</p></div></div>
+      </article>
+
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="AcompanamientoHospitalario.png" alt="Acompañamiento hospitalario" loading="lazy"></span>
+          <span class="activity-card-title"><span>💗</span> Acompañamiento Hospitalario <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true"><div class="activity-details-inner"><p class="activity-pending">Aquí incorporaremos la descripción, los objetivos y la población beneficiaria del Acompañamiento Hospitalario.</p></div></div>
+      </article>
+
+      <article class="activity-card" data-activity-card>
+        <button class="activity-trigger" type="button" aria-expanded="false">
+          <span class="activity-cover"><img src="BotiquinSolidario.png" alt="Iniciativa Botiquín Solidario" loading="lazy"></span>
+          <span class="activity-card-title"><span>🩹</span> Botiquín Solidario <span class="activity-expand-icon">＋</span></span>
+        </button>
+        <div class="activity-details" aria-hidden="true"><div class="activity-details-inner"><p class="activity-pending">Aquí incorporaremos la descripción, los objetivos y la población beneficiaria de Botiquín Solidario.</p></div></div>
+      </article>
     </div>
   </section>
 
@@ -1831,7 +1887,7 @@ button{font:inherit}
 </div>
 
 <!-- VENTANA DE FOTOGRAFÍA / POST-IT -->
-<div class="memory-modal" id="memoryModal" role="dialog" aria-modal="true" aria-label="Recuerdo y testimonio" aria-hidden="true">
+<div class="memory-modal" id="memoryModal" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" aria-hidden="true">
   <div class="memory-content">
     <button class="memory-close" id="memoryClose" type="button" aria-label="Cerrar ventana">×</button>
     <img class="memory-expanded-image" id="memoryExpandedImage" src="" alt="">
@@ -1941,6 +1997,26 @@ odsCards.forEach(card=>{
   closeButton.addEventListener("click",()=>{
     card.classList.remove("is-expanded");
     trigger.setAttribute("aria-expanded","false");
+  });
+});
+
+/* ACTIVIDADES: EXPANSIÓN SUAVE DE UNA TARJETA A LA VEZ */
+const activityCards=document.querySelectorAll("[data-activity-card]");
+activityCards.forEach(card=>{
+  const trigger=card.querySelector(".activity-trigger");
+  const details=card.querySelector(".activity-details");
+  trigger.addEventListener("click",()=>{
+    const shouldOpen=!card.classList.contains("is-expanded");
+    activityCards.forEach(other=>{
+      other.classList.remove("is-expanded");
+      other.querySelector(".activity-trigger").setAttribute("aria-expanded","false");
+      other.querySelector(".activity-details").setAttribute("aria-hidden","true");
+    });
+    if(shouldOpen){
+      card.classList.add("is-expanded");
+      trigger.setAttribute("aria-expanded","true");
+      details.setAttribute("aria-hidden","false");
+    }
   });
 });
 
