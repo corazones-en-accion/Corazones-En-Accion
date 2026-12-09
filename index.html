@@ -689,17 +689,19 @@ button{font:inherit}
 .gallery-stage{
   position:relative;
   width:100%;
-  min-height:1320px;
+  min-height:1750px;
   margin:25px auto 0;
-  overflow:hidden;
+  overflow:visible;
   isolation:isolate;
 }
 .gallery-center-note{
   position:absolute;
-  z-index:1;
+  z-index:20;
   left:50%;
   top:50%;
   width:min(390px,38%);
+  background:rgba(255,255,255,.94);
+  pointer-events:none;
   transform:translate(-50%,-50%);
   padding:34px 28px;
   border:1px solid rgba(217,130,158,.22);
@@ -713,10 +715,14 @@ button{font:inherit}
 .gallery-center-note h3{margin:12px 0 8px;color:var(--accent);font-size:25px}
 .gallery-center-note p{margin-bottom:10px;color:var(--dark);font-size:17px}
 .gallery-center-note small{color:#927b7b;font-size:13px;line-height:1.6}
-.gallery-floating-photos{position:absolute;inset:0;z-index:2}
+.gallery-floating-photos{position:absolute;inset:0;z-index:2;overflow:visible;pointer-events:none}
 .gallery-photo-button{
   position:absolute;
   display:block;
+  pointer-events:auto;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
   width:clamp(125px,15vw,205px);
   aspect-ratio:4/3;
   padding:7px;
@@ -729,6 +735,14 @@ button{font:inherit}
   transition:box-shadow .3s ease,filter .3s ease;
 }
 .gallery-photo-button:hover{z-index:5;box-shadow:0 20px 42px rgba(85,60,60,.24);filter:saturate(1.08)}
+.gallery-photo-button.is-dragging{
+  z-index:30!important;
+  cursor:grabbing;
+  animation:none!important;
+  transition:none!important;
+  box-shadow:0 25px 55px rgba(85,60,60,.30);
+  touch-action:none;
+}
 .gallery-photo-button img{display:block;width:100%;height:100%;border-radius:11px;object-fit:cover}
 @keyframes galleryDrift{
   0%,100%{transform:translate3d(0,0,0) rotate(var(--tilt,0deg))}
@@ -753,7 +767,7 @@ button{font:inherit}
 .gallery-lightbox-nav.next{right:22px}
 .gallery-lightbox-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:white;font-size:14px}
 @media(max-width:700px){
-  .gallery-stage{min-height:3200px}
+  .gallery-stage{min-height:3400px}
   .gallery-center-note{top:50%;width:min(300px,70%);padding:24px 18px}
   .gallery-photo-button{width:clamp(105px,31vw,150px);padding:5px;border-radius:13px}
   .gallery-photo-button img{border-radius:9px}
@@ -2697,7 +2711,64 @@ backToTop.addEventListener("click",()=>{
     img.loading = "lazy";
     img.onerror = () => { button.remove(); };
     button.appendChild(img);
-    button.addEventListener("click", () => openGalleryPhoto(index));
+    let pressTimer = null;
+    let dragStarted = false;
+    let pointerStart = null;
+    let originalPosition = null;
+
+    button.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      dragStarted = false;
+      pointerStart = {x:event.clientX, y:event.clientY};
+      originalPosition = {left:button.offsetLeft, top:button.offsetTop};
+      pressTimer = window.setTimeout(() => {
+        dragStarted = true;
+        button.classList.add("is-dragging");
+        button.style.left = `${originalPosition.left}px`;
+        button.style.top = `${originalPosition.top}px`;
+        button.style.setProperty("--tilt", "0deg");
+        button.setPointerCapture?.(event.pointerId);
+      }, 360);
+    });
+
+    button.addEventListener("pointermove", event => {
+      if (!pointerStart) return;
+      const dx = event.clientX - pointerStart.x;
+      const dy = event.clientY - pointerStart.y;
+      if (!dragStarted && Math.hypot(dx,dy) > 12) {
+        window.clearTimeout(pressTimer);
+        pressTimer = null;
+      }
+      if (dragStarted) {
+        const bounds = holder.getBoundingClientRect();
+        const maxLeft = Math.max(0, bounds.width - button.offsetWidth);
+        const maxTop = Math.max(0, bounds.height - button.offsetHeight);
+        button.style.left = `${Math.min(maxLeft,Math.max(0,originalPosition.left + dx))}px`;
+        button.style.top = `${Math.min(maxTop,Math.max(0,originalPosition.top + dy))}px`;
+      }
+    });
+
+    function finishPhotoPointer(){
+      window.clearTimeout(pressTimer);
+      pressTimer = null;
+      pointerStart = null;
+      if (dragStarted) {
+        button.classList.remove("is-dragging");
+        button.dataset.justDragged = "true";
+        window.setTimeout(() => { delete button.dataset.justDragged; }, 250);
+      }
+    }
+    button.addEventListener("pointerup", finishPhotoPointer);
+    button.addEventListener("pointercancel", finishPhotoPointer);
+    button.addEventListener("click", event => {
+      if (button.dataset.justDragged === "true" || dragStarted) {
+        event.preventDefault();
+        event.stopPropagation();
+        dragStarted = false;
+        return;
+      }
+      openGalleryPhoto(index);
+    });
     holder.appendChild(button);
     photoButtons.push({button,name});
   });
