@@ -2154,11 +2154,11 @@ button{font:inherit}
   const mapElement=document.getElementById("interventionMap");
   if(!mapElement || typeof L === "undefined") return;
   const places={
-    "rincon":{name:"Rincón de los Pastores",activity:"Lectura en Acción",coords:[25.43,-100.93]},
-    "sanantonio":{name:"San Antonio de las Alazanas",activity:"Ruta Solidaria",coords:[25.25,-100.65]},
-    "hospital-general":{name:"Hospital General de Saltillo",activity:"Apoyo y colaboración comunitaria",coords:[25.43,-100.99]},
-    "materno":{name:"Hospital Materno Infantil",activity:"Risoterapia y acompañamiento hospitalario",coords:[25.42,-100.98]},
-    "museo":{name:"Museo del Desierto",activity:"Semillas del Desierto",coords:[25.44,-100.96]},
+    "rincon":{name:"Rincón de los Pastores",activity:"Lectura en Acción",coords:[25.39069,-101.04364]},
+    "sanantonio":{name:"San Antonio de las Alazanas",activity:"Ruta Solidaria",coords:[25.27134,-100.57870]},
+    "hospital-general":{name:"Hospital General de Saltillo",activity:"Apoyo y colaboración comunitaria",coords:[25.41183,-100.95851]},
+    "materno":{name:"Hospital Materno Infantil",activity:"Risoterapia y acompañamiento hospitalario",address:"Calle Timbre 14, 25022, Saltillo, Coahuila",coords:[25.41300,-100.96600]},
+    "museo":{name:"Museo del Desierto",activity:"Semillas del Desierto",coords:[25.41347,-100.96407]},
     "casa-hogar":{name:"Casa Hogar de los Pequeños San José",activity:"Mentes Valientes",coords:[25.41,-100.95]},
     "migrante":{name:"Casa del Migrante de Saltillo",activity:"Jornadas de acompañamiento comunitario",coords:[25.40,-100.97]}
   };
@@ -2166,7 +2166,7 @@ button{font:inherit}
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   const markers={};
   Object.entries(places).forEach(([id,place])=>{
-    const marker=L.marker(place.coords).addTo(map).bindPopup('<strong>'+place.name+'</strong><br>'+place.activity+'<br><small>Ubicación aproximada</small>');
+    const marker=L.marker(place.coords).addTo(map).bindPopup('<strong>'+place.name+'</strong><br>'+place.activity+(place.address?'<br>'+place.address:'')+'<br><small>Ubicación aproximada</small>');
     markers[id]=marker;
     marker.on('click',()=>selectPlace(id,false));
   });
