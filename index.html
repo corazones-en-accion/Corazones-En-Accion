@@ -1281,7 +1281,26 @@ button{font:inherit}
   .hero-text h1{font-size:38px}
   .hero-text p{font-size:16px}
 }
+
+/* MAPA DE INTERVENCIONES */
+.intervention-section{width:min(1450px,92%)}
+.intervention-intro{max-width:850px;margin:-18px auto 34px;text-align:center;color:#766868;font-size:17px;line-height:1.8}
+.intervention-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:24px;align-items:stretch}
+.intervention-map-wrap{min-height:500px;overflow:hidden;border:1px solid rgba(217,130,158,.2);border-radius:25px;background:#f4eee5;box-shadow:0 14px 35px rgba(100,70,70,.08)}
+#interventionMap{width:100%;height:100%;min-height:500px;z-index:1}
+.intervention-list{display:flex;flex-direction:column;gap:11px}
+.intervention-place{display:flex;align-items:center;gap:13px;width:100%;padding:15px 16px;border:1px solid rgba(217,130,158,.18);border-radius:17px;background:rgba(255,255,255,.84);text-align:left;cursor:pointer;transition:.25s ease}
+.intervention-place:hover,.intervention-place.active{transform:translateX(3px);border-color:#d9829e;background:#fff4f7;box-shadow:0 8px 20px rgba(100,70,70,.07)}
+.intervention-pin{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:50%;background:#fce5ed;font-size:19px}
+.intervention-place strong{display:block;color:#594b4b;font-size:14px;line-height:1.4}
+.intervention-place small{display:block;margin-top:4px;color:#947d7d;font-size:12px;line-height:1.4}
+.intervention-map-note{margin:16px 4px 0;color:#8b7a7a;font-size:12px;line-height:1.65}
+.leaflet-popup-content-wrapper{border-radius:14px}.leaflet-popup-content{font-family:inherit;color:#594b4b;line-height:1.55}
+@media(max-width:850px){.intervention-layout{grid-template-columns:1fr}.intervention-map-wrap,#interventionMap{min-height:390px}}
+@media(max-width:560px){.intervention-map-wrap,#interventionMap{min-height:330px}.intervention-place{padding:13px}}
+
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 
 <body>
@@ -1343,6 +1362,7 @@ button{font:inherit}
       <a href="#ods">ODS</a>
       <a href="#programas">Programas</a>
       <a href="#impacto">Impacto</a>
+      <a href="#intervenciones">Intervenciones</a>
       <a href="#equipo">Equipo</a>
       <a href="#galeria">Galería</a>
       <a href="#contacto">Contacto</a>
@@ -1929,6 +1949,32 @@ button{font:inherit}
     </div>
   </section>
 
+
+  <!-- MAPA DE INTERVENCIONES -->
+  <section class="section intervention-section" id="intervenciones">
+    <div class="section-heading">
+      <span>Un recorrido de solidaridad</span>
+      <h2>Donde los corazones han llegado</h2>
+      <p>Cada punto representa un espacio donde la empatía se convirtió en acción.</p>
+    </div>
+    <p class="intervention-intro">Conoce algunas de las comunidades e instituciones en las que Corazones en Acción ha realizado actividades, jornadas y acciones de acompañamiento.</p>
+    <div class="intervention-layout">
+      <div class="intervention-map-wrap"><div id="interventionMap" role="application" aria-label="Mapa de lugares de intervención de Corazones en Acción"></div></div>
+      <div>
+        <div class="intervention-list" id="interventionPlaces" aria-label="Lugares de intervención">
+          <button class="intervention-place" type="button" data-place="rincon"><span class="intervention-pin">📚</span><span><strong>Rincón de los Pastores</strong><small>Lectura en Acción · Comunidad</small></span></button>
+          <button class="intervention-place" type="button" data-place="sanantonio"><span class="intervention-pin">🤝</span><span><strong>San Antonio de las Alazanas</strong><small>Ruta Solidaria · Comunidad</small></span></button>
+          <button class="intervention-place" type="button" data-place="hospital-general"><span class="intervention-pin">🏥</span><span><strong>Hospital General de Saltillo</strong><small>Apoyo y colaboración comunitaria</small></span></button>
+          <button class="intervention-place" type="button" data-place="materno"><span class="intervention-pin">❤️</span><span><strong>Hospital Materno Infantil</strong><small>Risoterapia y acompañamiento hospitalario</small></span></button>
+          <button class="intervention-place" type="button" data-place="museo"><span class="intervention-pin">🌱</span><span><strong>Museo del Desierto</strong><small>Semillas del Desierto</small></span></button>
+          <button class="intervention-place" type="button" data-place="casa-hogar"><span class="intervention-pin">🧠</span><span><strong>Casa Hogar de los Pequeños San José</strong><small>Mentes Valientes</small></span></button>
+          <button class="intervention-place" type="button" data-place="migrante"><span class="intervention-pin">🫶</span><span><strong>Casa del Migrante de Saltillo</strong><small>Jornadas de acompañamiento comunitario</small></span></button>
+        </div>
+        <p class="intervention-map-note">Las ubicaciones son referencias geográficas aproximadas de las comunidades e instituciones mencionadas; los pines no indican necesariamente el punto exacto de cada jornada.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- NUESTRO EQUIPO -->
   <section class="section" id="equipo">
     <div class="section-heading">
@@ -2101,6 +2147,39 @@ button{font:inherit}
   </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* MAPA INTERACTIVO DE INTERVENCIONES */
+(function(){
+  const mapElement=document.getElementById("interventionMap");
+  if(!mapElement || typeof L === "undefined") return;
+  const places={
+    "rincon":{name:"Rincón de los Pastores",activity:"Lectura en Acción",coords:[25.43,-100.93]},
+    "sanantonio":{name:"San Antonio de las Alazanas",activity:"Ruta Solidaria",coords:[25.25,-100.65]},
+    "hospital-general":{name:"Hospital General de Saltillo",activity:"Apoyo y colaboración comunitaria",coords:[25.43,-100.99]},
+    "materno":{name:"Hospital Materno Infantil",activity:"Risoterapia y acompañamiento hospitalario",coords:[25.42,-100.98]},
+    "museo":{name:"Museo del Desierto",activity:"Semillas del Desierto",coords:[25.44,-100.96]},
+    "casa-hogar":{name:"Casa Hogar de los Pequeños San José",activity:"Mentes Valientes",coords:[25.41,-100.95]},
+    "migrante":{name:"Casa del Migrante de Saltillo",activity:"Jornadas de acompañamiento comunitario",coords:[25.40,-100.97]}
+  };
+  const map=L.map(mapElement,{scrollWheelZoom:false}).setView([25.39,-100.82],10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  const markers={};
+  Object.entries(places).forEach(([id,place])=>{
+    const marker=L.marker(place.coords).addTo(map).bindPopup('<strong>'+place.name+'</strong><br>'+place.activity+'<br><small>Ubicación aproximada</small>');
+    markers[id]=marker;
+    marker.on('click',()=>selectPlace(id,false));
+  });
+  function selectPlace(id,openPopup=true){
+    const place=places[id];if(!place)return;
+    document.querySelectorAll('.intervention-place').forEach(button=>button.classList.toggle('active',button.dataset.place===id));
+    map.flyTo(place.coords, id==='sanantonio'||id==='rincon'?12:14,{duration:.7});
+    if(openPopup) markers[id].openPopup();
+  }
+  document.querySelectorAll('.intervention-place').forEach(button=>button.addEventListener('click',()=>selectPlace(button.dataset.place,true)));
+  setTimeout(()=>map.invalidateSize(),250);
+})();
+</script>
 <script>
 /* INTRODUCCIÓN */
 const intro=document.getElementById("intro");
