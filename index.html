@@ -685,6 +685,85 @@ button{font:inherit}
 .gallery-empty h3{margin-bottom:10px;color:var(--accent);font-size:23px}
 .gallery-empty p{color:#766868;line-height:1.8}
 
+/* GALERÍA FLOTANTE: fotografías distribuidas alrededor del espacio central */
+.gallery-stage{
+  position:relative;
+  width:100%;
+  min-height:1320px;
+  margin:25px auto 0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.gallery-center-note{
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:50%;
+  width:min(390px,38%);
+  transform:translate(-50%,-50%);
+  padding:34px 28px;
+  border:1px solid rgba(217,130,158,.22);
+  border-radius:28px;
+  background:rgba(255,255,255,.70);
+  box-shadow:0 15px 45px rgba(100,70,70,.08);
+  text-align:center;
+  backdrop-filter:blur(5px);
+}
+.gallery-center-note>span{font-size:38px}
+.gallery-center-note h3{margin:12px 0 8px;color:var(--accent);font-size:25px}
+.gallery-center-note p{margin-bottom:10px;color:var(--dark);font-size:17px}
+.gallery-center-note small{color:#927b7b;font-size:13px;line-height:1.6}
+.gallery-floating-photos{position:absolute;inset:0;z-index:2}
+.gallery-photo-button{
+  position:absolute;
+  display:block;
+  width:clamp(125px,15vw,205px);
+  aspect-ratio:4/3;
+  padding:7px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:17px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 13px 32px rgba(85,60,60,.16);
+  cursor:zoom-in;
+  animation:galleryDrift var(--float-duration,7s) ease-in-out var(--float-delay,0s) infinite;
+  transition:box-shadow .3s ease,filter .3s ease;
+}
+.gallery-photo-button:hover{z-index:5;box-shadow:0 20px 42px rgba(85,60,60,.24);filter:saturate(1.08)}
+.gallery-photo-button img{display:block;width:100%;height:100%;border-radius:11px;object-fit:cover}
+@keyframes galleryDrift{
+  0%,100%{transform:translate3d(0,0,0) rotate(var(--tilt,0deg))}
+  50%{transform:translate3d(0,-15px,0) rotate(calc(var(--tilt,0deg) + 2deg))}
+}
+.gallery-lightbox{
+  position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;
+  padding:55px 80px;background:rgba(35,25,30,.88);backdrop-filter:blur(9px)
+}
+.gallery-lightbox.active{display:flex}
+.gallery-lightbox>img{
+  display:block;max-width:min(88vw,1150px);max-height:84vh;width:auto;height:auto;
+  object-fit:contain;border-radius:15px;box-shadow:0 20px 70px rgba(0,0,0,.35)
+}
+.gallery-lightbox-close,.gallery-lightbox-nav{
+  position:absolute;display:grid;place-items:center;border:0;border-radius:50%;
+  background:rgba(255,255,255,.92);color:var(--dark);cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,.18)
+}
+.gallery-lightbox-close{top:22px;right:25px;width:48px;height:48px;font-size:34px;line-height:1}
+.gallery-lightbox-nav{top:50%;width:48px;height:48px;transform:translateY(-50%);font-size:38px}
+.gallery-lightbox-nav.prev{left:22px}
+.gallery-lightbox-nav.next{right:22px}
+.gallery-lightbox-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:white;font-size:14px}
+@media(max-width:700px){
+  .gallery-stage{min-height:3200px}
+  .gallery-center-note{top:50%;width:min(300px,70%);padding:24px 18px}
+  .gallery-photo-button{width:clamp(105px,31vw,150px);padding:5px;border-radius:13px}
+  .gallery-photo-button img{border-radius:9px}
+  .gallery-lightbox{padding:55px 14px}
+  .gallery-lightbox>img{max-width:94vw;max-height:78vh}
+  .gallery-lightbox-nav{width:38px;height:38px;font-size:30px}
+  .gallery-lightbox-nav.prev{left:8px}
+  .gallery-lightbox-nav.next{right:8px}
+}
+
 /* CONTACTO */
 .contact-card{
   padding:45px 30px;
@@ -2147,6 +2226,30 @@ button{font:inherit}
         </div>
       </article>
 
+      <article class="team-card" data-team-card>
+        <div class="team-photo-area">
+          <button class="team-photo-button" type="button" aria-expanded="false">
+            <span class="team-photo-wrap">
+              <img class="team-photo" src="DANIELA.jpg" alt="Daniela Ávila, integrante de Corazones en Acción" loading="lazy">
+            </span>
+            <span class="team-name">Daniela Ávila</span>
+            <span class="team-role">Voluntaria</span>
+            <span class="team-hint">✨ Haz clic para conocer su experiencia</span>
+          </button>
+        </div>
+        <div class="team-info" aria-hidden="true">
+          <div class="team-info-inner">
+            <span class="team-label">Su experiencia</span>
+            <h3>Daniela Ávila</h3>
+            <blockquote class="founder-quote">
+              <p>Pertenecer al equipo de Corazones en Acción ha sido una experiencia única y profundamente gratificante. A través de las distintas actividades que hemos realizado, como las sesiones de risoterapia con niñas y niños que enfrentan enfermedades oncológicas en el Hospital Materno Infantil, las visitas al Museo del Desierto y el programa Lectura en Acción, en el que acompañábamos a los pequeños en su aprendizaje de la lectura y la escritura, he tenido la oportunidad de acercarme a realidades que muchas veces pasan desapercibidas. Estas experiencias me han permitido mirar el mundo desde la perspectiva de la infancia, comprender sus necesidades y reconocer que, más allá de la actividad que realicemos, lo verdaderamente importante es el impacto que podemos generar en la vida de los demás, incluso a través de los actos más pequeños.</p>
+              <cite>Daniela Ávila</cite>
+            </blockquote>
+            <span class="team-close-hint">↑ Haz clic nuevamente en la fotografía para regresar</span>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -2235,10 +2338,22 @@ button{font:inherit}
       <p>Fotografías y videos de nuestras actividades, eventos y momentos especiales.</p>
     </div>
 
-    <div class="gallery-empty">
-      <span class="gallery-empty-icon">📸💗</span>
-      <h3>Muy pronto compartiremos nuestros recuerdos</h3>
-      <p>Estamos preparando este espacio para reunir fotografías y videos de los momentos que dan vida a Corazones en Acción.</p>
+    <div class="gallery-stage" id="galleryStage" aria-label="Galería de fotografías de Corazones en Acción">
+      <div class="gallery-center-note">
+        <span>💗</span>
+        <h3>Momentos que dejan huella</h3>
+        <p>Pequeñas acciones, grandes recuerdos.</p>
+        <small>Haz clic en cualquier fotografía para verla más grande.</small>
+      </div>
+      <div class="gallery-floating-photos" id="galleryFloatingPhotos"></div>
+    </div>
+
+    <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotografía de la galería" aria-hidden="true">
+      <button class="gallery-lightbox-close" id="galleryLightboxClose" type="button" aria-label="Cerrar fotografía">×</button>
+      <button class="gallery-lightbox-nav prev" id="galleryPrev" type="button" aria-label="Fotografía anterior">‹</button>
+      <img id="galleryLightboxImage" src="" alt="Fotografía ampliada de Corazones en Acción">
+      <button class="gallery-lightbox-nav next" id="galleryNext" type="button" aria-label="Fotografía siguiente">›</button>
+      <span class="gallery-lightbox-count" id="galleryLightboxCount"></span>
     </div>
   </section>
 
@@ -2533,6 +2648,89 @@ backToTop.addEventListener("click",()=>{
     behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
   });
 });
+
+// GALERÍA: cargar G1.jpg a G46.jpg como fotografías flotantes y cliqueables.
+(function initFloatingGallery(){
+  const holder = document.getElementById("galleryFloatingPhotos");
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImage = document.getElementById("galleryLightboxImage");
+  const counter = document.getElementById("galleryLightboxCount");
+  if (!holder || !lightbox || !lightboxImage || holder.dataset.initialized === "true") return;
+  holder.dataset.initialized = "true";
+
+  const photoNames = Array.from({length:46}, (_,index) => `G${index + 1}.jpg`);
+  const desktopPositions = [
+    [2,3],[17,1],[72,2],[86,7],[5,13],[20,17],[70,15],[87,21],
+    [1,27],[16,31],[73,29],[88,35],[4,42],[19,46],[71,43],[85,49],
+    [2,57],[17,61],[73,57],[88,64],[5,72],[20,76],[70,73],[86,80],
+    [2,87],[18,91],[72,88],[86,95],[29,8],[57,10],[30,25],[57,27],
+    [28,43],[58,45],[30,62],[57,64],[29,80],[57,83],[10,96],[78,98],
+    [42,2],[43,97],[10,50],[80,52],[40,18],[42,77]
+  ];
+  const mobilePositions = [
+    [1,1],[53,2],[3,8],[55,10],[1,16],[54,18],[3,24],[55,26],
+    [1,32],[54,34],[3,40],[55,42],[1,48],[54,50],[3,56],[55,58],
+    [1,64],[54,66],[3,72],[55,74],[1,80],[54,82],[3,88],[55,90],
+    [1,96],[54,98],[3,104],[55,106],[1,112],[54,114],[3,120],[55,122],
+    [1,128],[54,130],[3,136],[55,138],[1,144],[54,146],[3,152],[55,154],
+    [1,160],[54,162],[3,168],[55,170],[1,176],[54,178]
+  ];
+  const photoButtons = [];
+  let currentIndex = 0;
+
+  photoNames.forEach((name,index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gallery-photo-button";
+    button.setAttribute("aria-label", `Ampliar fotografía ${index + 1}`);
+    const positions = window.matchMedia("(max-width: 700px)").matches ? mobilePositions : desktopPositions;
+    const [left,top] = positions[index];
+    const tilt = ((index % 5) - 2) * 1.7;
+    button.style.left = `${left}%`;
+    button.style.top = `${top}%`;
+    button.style.setProperty("--tilt", `${tilt}deg`);
+    button.style.setProperty("--float-duration", `${6 + (index % 5) * 0.7}s`);
+    button.style.setProperty("--float-delay", `${-(index % 7) * 0.65}s`);
+    const img = document.createElement("img");
+    img.src = name;
+    img.alt = `Corazones en Acción, fotografía ${index + 1}`;
+    img.loading = "lazy";
+    img.onerror = () => { button.remove(); };
+    button.appendChild(img);
+    button.addEventListener("click", () => openGalleryPhoto(index));
+    holder.appendChild(button);
+    photoButtons.push({button,name});
+  });
+
+  function openGalleryPhoto(index){
+    currentIndex = (index + photoNames.length) % photoNames.length;
+    lightboxImage.src = photoNames[currentIndex];
+    lightboxImage.alt = `Fotografía ${currentIndex + 1} de Corazones en Acción`;
+    counter.textContent = `${currentIndex + 1} de ${photoNames.length}`;
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeGalleryPhoto(){
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden","true");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+  }
+  function moveGalleryPhoto(step){ openGalleryPhoto(currentIndex + step); }
+
+  document.getElementById("galleryLightboxClose")?.addEventListener("click",closeGalleryPhoto);
+  document.getElementById("galleryPrev")?.addEventListener("click",() => moveGalleryPhoto(-1));
+  document.getElementById("galleryNext")?.addEventListener("click",() => moveGalleryPhoto(1));
+  lightbox.addEventListener("click",event => { if(event.target === lightbox) closeGalleryPhoto(); });
+  document.addEventListener("keydown",event => {
+    if(!lightbox.classList.contains("active")) return;
+    if(event.key === "Escape") closeGalleryPhoto();
+    if(event.key === "ArrowLeft") moveGalleryPhoto(-1);
+    if(event.key === "ArrowRight") moveGalleryPhoto(1);
+  });
+})();
+
 </script>
 
 </body>
