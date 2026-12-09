@@ -1299,6 +1299,52 @@ button{font:inherit}
 @media(max-width:850px){.intervention-layout{grid-template-columns:1fr}.intervention-map-wrap,#interventionMap{min-height:390px}}
 @media(max-width:560px){.intervention-map-wrap,#interventionMap{min-height:330px}.intervention-place{padding:13px}}
 
+
+/* NUEVAS SECCIONES INSTITUCIONALES, VOLUNTARIADO Y ALIANZAS */
+.values-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.about-content p+p{margin-top:15px}
+.objective-card p+p{margin-top:12px}
+.action-lines-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.action-line{display:flex;align-items:flex-start;gap:15px;padding:22px;border:1px solid rgba(217,130,158,.18);border-radius:20px;background:rgba(255,255,255,.78);box-shadow:0 9px 25px rgba(100,70,70,.05)}
+.action-line span{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:14px;background:linear-gradient(135deg,rgba(246,166,197,.55),rgba(248,177,140,.55));color:#8c596b;font-weight:800}
+.action-line p{color:#766868;font-weight:600;line-height:1.65}
+.volunteer-intro,.alliances-intro{max-width:900px;margin:0 auto 28px;text-align:center;color:#766868;font-size:17px;line-height:1.9}
+.volunteer-intro p+p{margin-top:8px}
+.volunteer-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.volunteer-options article{padding:25px 22px;border:1px solid rgba(217,130,158,.18);border-radius:22px;background:rgba(255,255,255,.8);box-shadow:0 10px 28px rgba(100,70,70,.06);transition:transform .3s ease}
+.volunteer-options article:hover{transform:translateY(-5px)}
+.volunteer-options article>span{display:block;margin-bottom:12px;font-size:30px}
+.volunteer-options h3{margin-bottom:9px;color:var(--accent);font-size:20px}
+.volunteer-options p{color:#766868;line-height:1.75}
+.volunteer-closing{max-width:850px;margin:28px auto 45px;text-align:center;color:#9b6478;font-size:20px;font-weight:700;line-height:1.7}
+.volunteer-form-wrap{max-width:900px;margin:0 auto;padding:35px;border:1px solid rgba(217,130,158,.2);border-radius:28px;background:rgba(255,255,255,.82);box-shadow:0 15px 38px rgba(100,70,70,.08)}
+.volunteer-form-heading{text-align:center;margin-bottom:25px}
+.volunteer-form-heading>span{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.volunteer-form-heading h3{margin:8px 0;color:var(--dark);font-size:29px}
+.volunteer-form-heading p{color:#766868;line-height:1.7}
+.volunteer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.volunteer-form label{display:flex;flex-direction:column;gap:8px;color:#685454;font-size:14px;font-weight:700}
+.volunteer-form input:not([type=checkbox]),.volunteer-form select,.volunteer-form textarea{width:100%;padding:13px 14px;border:1px solid rgba(217,130,158,.3);border-radius:12px;background:#fffdfb;color:var(--dark);font:inherit;font-weight:400;outline:none}
+.volunteer-form input:focus,.volunteer-form select:focus,.volunteer-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,130,158,.13)}
+.volunteer-form textarea{resize:vertical}
+.form-full{grid-column:1/-1}
+.volunteer-form .form-consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;line-height:1.6}
+.form-consent input{margin-top:4px;accent-color:var(--accent)}
+.volunteer-submit{grid-column:1/-1;justify-self:center;min-width:210px;padding:14px 25px;border:0;border-radius:30px;background:var(--accent);color:white;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(217,130,158,.22);transition:transform .25s ease,background .25s ease}
+.volunteer-submit:hover{transform:translateY(-3px);background:#c97090}
+.volunteer-submit span{margin-left:8px}
+.form-note{margin-top:16px;color:#887878;font-size:12px;line-height:1.6;text-align:center}
+.alliances-intro h3{margin-top:20px;color:var(--accent);font-size:19px}
+.alliances-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.alliances-grid article{display:flex;align-items:center;gap:13px;min-height:85px;padding:18px;border:1px solid rgba(217,130,158,.17);border-radius:18px;background:rgba(255,255,255,.8);color:var(--accent);font-size:23px;box-shadow:0 8px 22px rgba(100,70,70,.045)}
+.alliances-grid article span{color:#685454;font-size:15px;font-weight:700;line-height:1.5}
+.contact-card{background:rgba(255,255,255,.75);border:1px solid rgba(217,130,158,.2);box-shadow:0 14px 35px rgba(100,70,70,.06)}
+.contact-details{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-bottom:30px}
+.contact-details p{display:flex;flex-direction:column;gap:5px;min-width:220px;margin:0;padding:16px;border-radius:16px;background:rgba(246,166,197,.15);font-size:15px}
+.contact-details strong{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.7px}
+.contact-details a{color:#685454;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:650px){.volunteer-form-wrap{padding:24px 18px}.volunteer-form{grid-template-columns:1fr}.form-full,.volunteer-submit{grid-column:1}.contact-details{flex-direction:column}.contact-details p{min-width:0}.action-lines-grid{grid-template-columns:1fr}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -1359,12 +1405,15 @@ button{font:inherit}
       <a href="#inicio">Inicio</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#valores">Valores</a>
+      <a href="#que-hacemos">¿Qué hacemos?</a>
       <a href="#ods">ODS</a>
       <a href="#programas">Programas</a>
       <a href="#impacto">Impacto</a>
       <a href="#intervenciones">Intervenciones</a>
       <a href="#equipo">Equipo</a>
       <a href="#galeria">Galería</a>
+      <a href="#voluntariado">Voluntariado</a>
+      <a href="#alianzas">Alianzas</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -1398,7 +1447,9 @@ button{font:inherit}
     </div>
 
     <div class="about-content">
-      <p>Somos una organización enfocada en el bienestar y desarrollo integral de las infancias, mediante acciones afirmativas que promueven la inclusión y el cambio social.</p>
+      <p>Corazones en Acción es una organización juvenil enfocada en la promoción de los derechos humanos, el bienestar y el desarrollo integral de las infancias y adolescencias, mediante acciones afirmativas que impulsan la inclusión, la participación comunitaria y el cambio social.</p>
+      <p>Nacemos de la convicción de que todas las niñas, niños y adolescentes merecen crecer en entornos seguros, con oportunidades para aprender, desarrollarse, expresarse y ejercer plenamente sus derechos.</p>
+      <p>A través de programas educativos, actividades recreativas, intervenciones comunitarias, campañas de sensibilización, jornadas de salud y acciones solidarias, buscamos atender necesidades sociales desde una perspectiva humana, inclusiva y de derechos humanos.</p>
     </div>
 
     <div class="about-team-photo-wrap">
@@ -1408,17 +1459,18 @@ button{font:inherit}
     <div class="about-details">
       <article class="about-detail">
         <h3>💗 Nuestra misión</h3>
-        <p>Empoderar a las niñas y los niños para que conozcan, ejerzan y disfruten plenamente sus derechos humanos a través de la educación y la colaboración comunitaria.</p>
+        <p>Empoderar a las niñas, niños y adolescentes para que conozcan, ejerzan y disfruten plenamente sus derechos humanos, mediante la educación, la colaboración comunitaria y la creación de espacios seguros que favorezcan su desarrollo integral.</p>
       </article>
       <article class="about-detail">
         <h3>🌟 Nuestra visión</h3>
-        <p>Ser una organización referente en la promoción de los derechos humanos de las infancias, generando espacios donde puedan expresarse, participar y desarrollarse plenamente.</p>
+        <p>Ser una organización referente en la promoción y protección de los derechos humanos de las infancias y adolescencias, generando espacios donde puedan expresarse, participar y desarrollarse integralmente, contribuyendo a una sociedad más equitativa, inclusiva y solidaria.</p>
       </article>
     </div>
 
     <div class="objective-card">
-      <h3>¿Qué buscamos?</h3>
-      <p>Acompañar a las infancias para que crezcan libres, protegidas y con igualdad de oportunidades, creando espacios donde puedan expresarse, participar y desarrollarse plenamente como agentes de cambio en la sociedad.</p>
+      <h3>Nuestro objetivo</h3>
+      <p>Impulsar a las infancias y adolescencias a crecer libres, protegidas y con igualdad de oportunidades, mediante iniciativas que atiendan sus necesidades educativas, emocionales, sociales y de salud.</p>
+      <p>Buscamos que cada intervención represente una oportunidad para generar cambios positivos y sostenibles en las personas y comunidades con las que trabajamos.</p>
     </div>
   </section>
 
@@ -1431,21 +1483,31 @@ button{font:inherit}
     </div>
 
     <div class="values-grid">
-      <article class="value-card">
-        <span class="value-icon">⚖️</span>
-        <h3>Equidad</h3>
-        <p>Promover oportunidades y condiciones justas para todas las niñas, niños y adolescentes.</p>
-      </article>
-      <article class="value-card">
-        <span class="value-icon">📚</span>
-        <h3>Educación</h3>
-        <p>Impulsar el aprendizaje como una herramienta para el desarrollo y la transformación social.</p>
-      </article>
-      <article class="value-card">
-        <span class="value-icon">💗</span>
-        <h3>Empatía</h3>
-        <p>Comprender, escuchar y reconocer las necesidades y experiencias de los demás.</p>
-      </article>
+      <article class="value-card"><span class="value-icon">💗</span><h3>Empatía</h3><p>Reconocer las necesidades de los demás y actuar desde la comprensión y el respeto.</p></article>
+      <article class="value-card"><span class="value-icon">⚖️</span><h3>Equidad</h3><p>Promover oportunidades justas y eliminar barreras que generan desigualdad.</p></article>
+      <article class="value-card"><span class="value-icon">📚</span><h3>Educación</h3><p>Reconocer el aprendizaje como una herramienta de transformación social.</p></article>
+      <article class="value-card"><span class="value-icon">🌈</span><h3>Inclusión</h3><p>Construir espacios donde todas las personas sean reconocidas y valoradas.</p></article>
+      <article class="value-card"><span class="value-icon">🤝</span><h3>Solidaridad</h3><p>Convertir la voluntad de ayudar en acciones colectivas.</p></article>
+      <article class="value-card"><span class="value-icon">✨</span><h3>Compromiso</h3><p>Trabajar con responsabilidad, sensibilidad y constancia.</p></article>
+      <article class="value-card"><span class="value-icon">🫶</span><h3>Respeto</h3><p>Reconocer la dignidad y los derechos de todas las personas.</p></article>
+    </div>
+  </section>
+
+  <!-- ¿QUÉ HACEMOS? -->
+  <section class="section" id="que-hacemos">
+    <div class="section-heading">
+      <span>Nuestras líneas de acción</span>
+      <h2>¿Qué hacemos?</h2>
+      <p>En Corazones en Acción desarrollamos iniciativas que responden a distintas necesidades sociales, particularmente aquellas que afectan a niñas, niños, adolescentes y familias en contextos de vulnerabilidad.</p>
+    </div>
+    <div class="action-lines-grid">
+      <article class="action-line"><span>01</span><p>Educación y desarrollo de habilidades.</p></article>
+      <article class="action-line"><span>02</span><p>Promoción de la salud y bienestar integral.</p></article>
+      <article class="action-line"><span>03</span><p>Salud mental y acompañamiento emocional.</p></article>
+      <article class="action-line"><span>04</span><p>Prevención de la violencia y promoción de los derechos de las infancias.</p></article>
+      <article class="action-line"><span>05</span><p>Atención y acompañamiento comunitario.</p></article>
+      <article class="action-line"><span>06</span><p>Asistencia humanitaria y campañas solidarias.</p></article>
+      <article class="action-line"><span>07</span><p>Participación juvenil y voluntariado.</p></article>
     </div>
   </section>
 
@@ -2088,6 +2150,83 @@ button{font:inherit}
     </div>
   </section>
 
+  <!-- VOLUNTARIADO -->
+  <section class="section" id="voluntariado">
+    <div class="section-heading">
+      <span>Tu participación transforma</span>
+      <h2>Voluntariado</h2>
+      <p>¿Cómo puedes sumarte?</p>
+    </div>
+    <div class="volunteer-intro">
+      <p>Corazones en Acción es un espacio abierto a todas las personas que desean contribuir a construir una sociedad más humana, equitativa e inclusiva.</p>
+      <p>Existen diferentes maneras de participar:</p>
+    </div>
+    <div class="volunteer-options">
+      <article><span>💗</span><h3>Sé voluntario</h3><p>Súmate a nuestras actividades y forma parte de los proyectos comunitarios.</p></article>
+      <article><span>🎁</span><h3>Dona</h3><p>Contribuye con ropa, juguetes, útiles escolares, cobijas, alimentos no perecederos y otros artículos de acuerdo con nuestras campañas vigentes.</p></article>
+      <article><span>🤝</span><h3>Genera una alianza</h3><p>Si representas una institución, empresa u organización, podemos construir iniciativas en conjunto.</p></article>
+      <article><span>🧁</span><h3>Participa como emprendedor</h3><p>Súmate a nuestros eventos y actividades con causa.</p></article>
+      <article><span>📣</span><h3>Comparte nuestras iniciativas</h3><p>Difundir nuestras campañas también ayuda a que lleguen a más personas.</p></article>
+    </div>
+    <p class="volunteer-closing">Cada persona puede aportar algo diferente. Lo importante es convertir esa voluntad en acciones.</p>
+
+    <div class="volunteer-form-wrap">
+      <div class="volunteer-form-heading">
+        <span>Da el primer paso</span>
+        <h3>Quiero ser voluntario/a</h3>
+        <p>Completa el formulario y nuestro equipo podrá ponerse en contacto contigo.</p>
+      </div>
+      <form class="volunteer-form" action="https://formsubmit.co/r.torres.y.55@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nueva solicitud de voluntariado - Corazones en Acción">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+        <label>Nombre completo<input type="text" name="Nombre completo" autocomplete="name" required></label>
+        <label>Correo electrónico<input type="email" name="_replyto" autocomplete="email" required></label>
+        <label>Teléfono de contacto<input type="tel" name="Teléfono" autocomplete="tel" required></label>
+        <label>¿Cómo te gustaría participar?
+          <select name="Forma de participación" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option>Voluntariado en actividades</option>
+            <option>Donación</option>
+            <option>Alianza o colaboración</option>
+            <option>Emprendimiento en eventos con causa</option>
+            <option>Difusión de iniciativas</option>
+            <option>Otra forma de participación</option>
+          </select>
+        </label>
+        <label class="form-full">Cuéntanos un poco más<textarea name="Mensaje" rows="4" placeholder="Disponibilidad, intereses o cualquier información que quieras compartir..."></textarea></label>
+        <label class="form-consent form-full"><input type="checkbox" name="Autorización de contacto" value="Acepto que Corazones en Acción me contacte respecto a esta solicitud." required><span>Autorizo que Corazones en Acción utilice estos datos para dar seguimiento a mi solicitud.</span></label>
+        <button class="volunteer-submit" type="submit">Enviar solicitud <span>→</span></button>
+      </form>
+      <p class="form-note">Al enviar el formulario, tus datos se utilizarán para dar seguimiento a tu solicitud de participación.</p>
+    </div>
+  </section>
+
+  <!-- ALIANZAS Y COLABORACIONES -->
+  <section class="section" id="alianzas">
+    <div class="section-heading">
+      <span>Juntos hacemos más</span>
+      <h2>Alianzas y colaboraciones</h2>
+      <p>Creemos que el cambio social no se construye de manera individual.</p>
+    </div>
+    <div class="alliances-intro">
+      <p>Por ello, trabajamos mediante la colaboración con instituciones, organizaciones de la sociedad civil, empresas, emprendimientos, espacios educativos y personas comprometidas con el bienestar comunitario.</p>
+      <h3>Entre nuestras colaboraciones se encuentran:</h3>
+    </div>
+    <div class="alliances-grid">
+      <article>🏛️ <span>Museo del Desierto</span></article>
+      <article>🏥 <span>Hospital Materno Infantil de Saltillo</span></article>
+      <article>🏥 <span>Hospital General de Saltillo</span></article>
+      <article>🏠 <span>Casa del Migrante de Saltillo A.C.</span></article>
+      <article>💗 <span>Casa Hogar de los Pequeños San José</span></article>
+      <article>🤝 <span>Fundación RCG</span></article>
+      <article>🏗️ <span>CTU Coahuila y Saltillo</span></article>
+      <article>🎓 <span>Comité de Ciencias de la Salud de UVM</span></article>
+      <article>🧁 <span>Camelia Desserts</span></article>
+      <article>✨ <span>Colaboradores y emprendedores locales</span></article>
+    </div>
+  </section>
+
   <!-- GALERÍA -->
   <section class="section" id="galeria">
     <div class="section-heading">
@@ -2105,16 +2244,26 @@ button{font:inherit}
 
   <!-- CONTACTO -->
   <section class="section" id="contacto">
+    <div class="section-heading">
+      <span>Estamos para escucharte</span>
+      <h2>Contacto</h2>
+      <p>Corazones en Acción</p>
+    </div>
     <div class="contact-card">
-      <h2>¡Seamos parte del cambio! 💗</h2>
-      <p>Cada persona puede aportar algo especial. Acércate a nosotros y descubre cómo puedes formar parte de Corazones en Acción.</p>
+      <div class="contact-details">
+        <p><strong>Correo electrónico</strong><a href="mailto:corazonesaccion.mx@hotmail.com">corazonesaccion.mx@hotmail.com</a></p>
+        <p><strong>Instagram</strong><a href="https://www.instagram.com/corazones.accion/" target="_blank" rel="noopener noreferrer">@corazones.accion</a></p>
+        <p><strong>Teléfono</strong><a href="tel:+528445047566">844 504 7566</a></p>
+      </div>
+      <h2>¡Iluminemos su futuro!</h2>
+      <p>Corazones en Acción: pequeñas acciones, grandes transformaciones.</p>
       <a href="mailto:corazonesaccion.mx@hotmail.com" class="contact-button">Contáctanos</a>
     </div>
   </section>
 
   <footer class="site-footer">
     <p>© 2026 Corazones en Acción. Todos los derechos reservados.</p>
-    <p>Hecho con 💗 para iluminar futuros.</p>
+    <p>Corazones en Acción: pequeñas acciones, grandes transformaciones.</p>
   </footer>
 
 </main>
@@ -2154,10 +2303,10 @@ button{font:inherit}
   const mapElement=document.getElementById("interventionMap");
   if(!mapElement || typeof L === "undefined") return;
   const places={
-    "rincon":{name:"Rincón de los Pastores",activity:"Lectura en Acción",coords:[25.39069,-101.04364]},
+    "rincon":{name:"Rincón de los Pastores",activity:"Lectura en Acción",coords:[25.43,-100.93]},
     "sanantonio":{name:"San Antonio de las Alazanas",activity:"Ruta Solidaria",coords:[25.27134,-100.57870]},
     "hospital-general":{name:"Hospital General de Saltillo",activity:"Apoyo y colaboración comunitaria",coords:[25.41183,-100.95851]},
-    "materno":{name:"Hospital Materno Infantil",activity:"Risoterapia y acompañamiento hospitalario",address:"Calle Timbre 14, 25022, Saltillo, Coahuila",coords:[25.41300,-100.96600]},
+    "materno":{name:"Hospital Materno Infantil",activity:"Risoterapia y acompañamiento hospitalario",coords:[25.42,-100.98]},
     "museo":{name:"Museo del Desierto",activity:"Semillas del Desierto",coords:[25.41347,-100.96407]},
     "casa-hogar":{name:"Casa Hogar de los Pequeños San José",activity:"Mentes Valientes",coords:[25.41,-100.95]},
     "migrante":{name:"Casa del Migrante de Saltillo",activity:"Jornadas de acompañamiento comunitario",coords:[25.40,-100.97]}
@@ -2166,7 +2315,7 @@ button{font:inherit}
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   const markers={};
   Object.entries(places).forEach(([id,place])=>{
-    const marker=L.marker(place.coords).addTo(map).bindPopup('<strong>'+place.name+'</strong><br>'+place.activity+(place.address?'<br>'+place.address:'')+'<br><small>Ubicación aproximada</small>');
+    const marker=L.marker(place.coords).addTo(map).bindPopup('<strong>'+place.name+'</strong><br>'+place.activity+'<br><small>Ubicación aproximada</small>');
     markers[id]=marker;
     marker.on('click',()=>selectPlace(id,false));
   });
