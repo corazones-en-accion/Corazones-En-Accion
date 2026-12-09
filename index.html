@@ -593,6 +593,28 @@ button{font:inherit}
 .activity-detail-photos img{width:100%;height:250px;object-fit:cover;border-radius:17px;box-shadow:0 8px 22px rgba(80,50,50,.1)}
 @media(max-width:650px){.activities-showcase{grid-template-columns:1fr;gap:19px}.activity-cover{height:210px}.activity-card-title{padding:18px;font-size:20px}.activity-details-inner,.activity-card.is-expanded .activity-details-inner{padding-left:20px;padding-right:20px}.activity-detail-photos{grid-template-columns:1fr}.activity-detail-photos img{height:220px}.activity-card.is-expanded{grid-column:auto}}
 
+/* NUESTRO IMPACTO */
+.impact-section{width:min(1450px,92%)}
+.impact-intro{max-width:850px;margin:-18px auto 38px;text-align:center;color:#766868;font-size:17px;line-height:1.85}
+.impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.impact-card{position:relative;min-width:0;min-height:205px;padding:27px 25px;overflow:hidden;border:1px solid rgba(217,130,158,.16);border-radius:25px;background:rgba(255,255,255,.82);box-shadow:0 12px 30px rgba(100,70,70,.06);transition:transform .35s ease,box-shadow .35s ease}
+.impact-card:hover{transform:translateY(-5px);box-shadow:0 17px 36px rgba(100,70,70,.11)}
+.impact-card::after{content:"";position:absolute;width:125px;height:125px;right:-42px;bottom:-48px;border-radius:50%;background:var(--impact-tint,rgba(246,166,197,.25));filter:blur(2px)}
+.impact-card:nth-child(3n+2){--impact-tint:rgba(248,177,140,.35)}
+.impact-card:nth-child(3n){--impact-tint:rgba(245,160,154,.28)}
+.impact-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:18px;border-radius:14px;background:rgba(246,166,197,.22);font-size:22px}
+.impact-number{display:block;margin-bottom:7px;color:#b66e87;font-size:clamp(36px,4vw,49px);font-weight:900;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.impact-label{display:block;max-width:290px;color:var(--dark);font-size:16px;font-weight:800;line-height:1.45}
+.impact-detail{display:block;margin-top:8px;color:#887777;font-size:13px;line-height:1.6}
+.impact-note{margin:22px auto 0;max-width:900px;color:#897979;font-size:12px;line-height:1.7;text-align:center}
+.impact-dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:44px}
+.impact-dimension{display:flex;align-items:flex-start;gap:13px;padding:19px;border-radius:18px;background:linear-gradient(135deg,rgba(246,166,197,.17),rgba(248,177,140,.17))}
+.impact-dimension-icon{flex:0 0 38px;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.75);font-size:19px}
+.impact-dimension h3{margin:1px 0 5px;color:#b66e87;font-size:16px}
+.impact-dimension p{color:#766868;font-size:13px;line-height:1.6}
+@media(max-width:900px){.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-dimensions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.impact-grid{grid-template-columns:1fr;gap:14px}.impact-card{min-height:175px;padding:23px}.impact-number{font-size:42px}.impact-dimensions{grid-template-columns:1fr;gap:11px}.impact-intro{font-size:15px;margin-top:-12px}}
+
 /* EQUIPO: FUNDADORA Y VOLUNTARIAS */
 .team-grid{
   display:grid;
@@ -1320,6 +1342,7 @@ button{font:inherit}
       <a href="#valores">Valores</a>
       <a href="#ods">ODS</a>
       <a href="#programas">Programas</a>
+      <a href="#impacto">Impacto</a>
       <a href="#equipo">Equipo</a>
       <a href="#galeria">Galería</a>
       <a href="#contacto">Contacto</a>
@@ -1839,6 +1862,73 @@ button{font:inherit}
     </div>
   </section>
 
+  <!-- NUESTRO IMPACTO -->
+  <section class="section impact-section" id="impacto">
+    <div class="section-heading">
+      <span>Lo que construimos en comunidad</span>
+      <h2>Nuestro impacto</h2>
+      <p>Pequeñas acciones, grandes transformaciones.</p>
+    </div>
+
+    <p class="impact-intro">Cada cifra representa una historia, una oportunidad y una comunidad en la que hemos podido hacer la diferencia. Nuestro impacto se construye con la participación, la solidaridad y el compromiso de muchas personas.</p>
+
+    <div class="impact-grid" aria-label="Cifras de impacto de Corazones en Acción">
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">💗</span>
+        <strong class="impact-number" data-impact-count="30" data-prefix="~">~30</strong>
+        <span class="impact-label">Voluntarios comprometidos</span>
+        <span class="impact-detail">Personas que forman parte de nuestra comunidad.</span>
+      </article>
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🤝</span>
+        <strong class="impact-number" data-impact-count="100" data-suffix="+">100+</strong>
+        <span class="impact-label">Familias beneficiadas</span>
+        <span class="impact-detail">En las jornadas realizadas de Ruta Solidaria.</span>
+      </article>
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🌱</span>
+        <strong class="impact-number" data-impact-count="100" data-prefix="~">~100</strong>
+        <span class="impact-label">Familias alcanzadas</span>
+        <span class="impact-detail">A través de Semillas del Desierto.</span>
+      </article>
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🧠</span>
+        <strong class="impact-number" data-impact-count="40" data-prefix="~">~40</strong>
+        <span class="impact-label">Niñas, niños y adolescentes</span>
+        <span class="impact-detail">Participantes de Mentes Valientes en Casa Hogar de los Pequeños San José.</span>
+      </article>
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">📚</span>
+        <strong class="impact-number" data-impact-count="15" data-prefix="~">~15</strong>
+        <span class="impact-label">Niñas y niños</span>
+        <span class="impact-detail">Participantes de Lectura en Acción en Rincón de los Pastores.</span>
+      </article>
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🧺</span>
+        <strong class="impact-number" data-impact-count="5">5</strong>
+        <span class="impact-label">Jornadas de Ruta Solidaria</span>
+        <span class="impact-detail">Acciones de apoyo y acompañamiento comunitario.</span>
+      </article>
+      <article class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🫶</span>
+        <strong class="impact-number" data-impact-count="3">3</strong>
+        <span class="impact-label">Jornadas en la Casa del Migrante</span>
+        <span class="impact-detail">Realizadas en colaboración con CTU y el Comité de Ciencias de la Salud de UVM.</span>
+      </article>
+    </div>
+
+    <p class="impact-note">Las cifras son aproximadas cuando así se indica y corresponden a programas, jornadas y poblaciones específicas. No representan necesariamente personas únicas ni deben sumarse entre sí.</p>
+
+    <div class="impact-dimensions">
+      <article class="impact-dimension"><span class="impact-dimension-icon" aria-hidden="true">📖</span><div><h3>Impacto educativo</h3><p>Acercamos la lectura y nuevas oportunidades de aprendizaje.</p></div></article>
+      <article class="impact-dimension"><span class="impact-dimension-icon" aria-hidden="true">💞</span><div><h3>Impacto emocional</h3><p>Promovemos habilidades socioemocionales, resiliencia y acompañamiento.</p></div></article>
+      <article class="impact-dimension"><span class="impact-dimension-icon" aria-hidden="true">🌍</span><div><h3>Impacto comunitario</h3><p>Fortalecemos la participación, la colaboración y las redes de apoyo.</p></div></article>
+      <article class="impact-dimension"><span class="impact-dimension-icon" aria-hidden="true">🩺</span><div><h3>Bienestar y salud</h3><p>Impulsamos acciones solidarias y acompañamiento humano.</p></div></article>
+      <article class="impact-dimension"><span class="impact-dimension-icon" aria-hidden="true">🛡️</span><div><h3>Derechos humanos</h3><p>Sensibilizamos sobre la protección y el buen trato a las infancias.</p></div></article>
+      <article class="impact-dimension"><span class="impact-dimension-icon" aria-hidden="true">✨</span><div><h3>Participación juvenil</h3><p>Convertimos la voluntad de ayudar en acciones colectivas.</p></div></article>
+    </div>
+  </section>
+
   <!-- NUESTRO EQUIPO -->
   <section class="section" id="equipo">
     <div class="section-heading">
@@ -2131,6 +2221,39 @@ activityCards.forEach(card=>{
     }
   });
 });
+
+/* CONTADORES ANIMADOS DE IMPACTO */
+const impactNumbers=document.querySelectorAll("[data-impact-count]");
+const impactReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function showImpactNumber(element,animate=true){
+  const target=Number(element.dataset.impactCount||0);
+  const prefix=element.dataset.prefix||"";
+  const suffix=element.dataset.suffix||"";
+  if(!animate||impactReducedMotion){element.textContent=prefix+target.toLocaleString("es-MX")+suffix;return;}
+  const duration=1250;
+  const start=performance.now();
+  function frame(now){
+    const progress=Math.min((now-start)/duration,1);
+    const eased=1-Math.pow(1-progress,3);
+    const current=Math.round(target*eased);
+    element.textContent=prefix+current.toLocaleString("es-MX")+suffix;
+    if(progress<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+if("IntersectionObserver" in window){
+  const impactObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        showImpactNumber(entry.target,true);
+        impactObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:.35});
+  impactNumbers.forEach(number=>impactObserver.observe(number));
+}else{
+  impactNumbers.forEach(number=>showImpactNumber(number,false));
+}
 
 /* EQUIPO INTERACTIVO: UNA TARJETA ABIERTA A LA VEZ */
 document.querySelectorAll("[data-team-card]").forEach(card=>{
