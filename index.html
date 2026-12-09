@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Corazones en Acción | Iluminemos su futuro</title>
 <meta name="description" content="Corazones en Acción: un espacio para compartir esperanza, sonrisas y momentos especiales.">
-<link rel="icon" type="image/png" href="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png">
-
 <style>
-:root {
+:root{
   --cream:#f8f5e9;
   --pink:#f6a6c5;
   --orange:#f8b18c;
@@ -17,1825 +14,764 @@
   --accent:#d9829e;
   --dark:#594b4b;
   --white:#fff;
+  --shadow:0 15px 40px rgba(89,75,75,.12);
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-
-/* INTRO */
-.intro{
-  position:fixed;
-  inset:0;
-  z-index:10000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+body{
+  margin:0;
   background:var(--cream);
-  transition:opacity 1s ease,visibility 1s ease
-}
-.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-logo{
-  position:relative;
-  z-index:2;
-  width:min(280px,65vw);
-  animation:logoFloat 4s ease-in-out infinite
-}
-.intro-logo img{display:block;width:100%;height:auto;object-fit:contain}
-.skip-intro{
-  position:absolute;
-  z-index:3;
-  bottom:35px;
-  right:35px;
-  padding:11px 22px;
-  border:1px solid rgba(217,130,158,.5);
-  border-radius:30px;
-  background:rgba(255,255,255,.7);
   color:var(--dark);
-  cursor:pointer
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  overflow-x:hidden;
 }
-.skip-intro:hover{background:white}
-@keyframes logoFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-15px)}
-}
-
-.intro-blob{
-  position:absolute;
-  width:240px;
-  height:240px;
-  border-radius:50%;
-  filter:blur(65px);
-  opacity:.42;
-  animation:blobFloat 9s ease-in-out infinite alternate
-}
-.intro-blob:nth-child(1){background:var(--pink);top:8%;left:8%}
-.intro-blob:nth-child(2){background:var(--orange);top:12%;right:12%;animation-delay:1s}
-.intro-blob:nth-child(3){background:var(--coral);bottom:10%;left:18%;animation-delay:2s}
-.intro-blob:nth-child(4){background:var(--pink);bottom:12%;right:10%;animation-delay:3s}
-.intro-blob:nth-child(5){background:var(--orange);top:45%;left:35%;animation-delay:1.5s}
-.intro-blob:nth-child(6){background:var(--coral);top:25%;left:65%;animation-delay:2.5s}
-.intro-blob:nth-child(7){background:var(--pink);bottom:35%;right:35%;animation-delay:1s}
-.intro-blob:nth-child(8){background:var(--orange);top:5%;left:45%;animation-delay:3s}
-.intro-blob:nth-child(9){background:var(--coral);bottom:5%;left:48%;animation-delay:2s}
-.intro-blob:nth-child(10){background:var(--pink);top:55%;right:5%;animation-delay:4s}
-.intro-blob:nth-child(11){background:var(--orange);top:65%;left:5%;animation-delay:2.5s}
-.intro-blob:nth-child(12){background:var(--coral);top:30%;right:40%;animation-delay:1.5s}
-
-@keyframes blobFloat{
-  from{transform:translate(0,0) scale(1)}
-  to{transform:translate(25px,-30px) scale(1.15)}
-}
-
-/* =================================
-   FONDO ANIMADO DE TODA LA PÁGINA
-================================= */
-
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+img{max-width:100%;display:block}
 .home{
   position:relative;
   isolation:isolate;
   min-height:100vh;
   overflow:visible;
-  background:transparent
+  background:transparent;
 }
-
 .home-blobs{
-  position:fixed;
+  position:absolute;
   inset:0;
   z-index:0;
   overflow:hidden;
   pointer-events:none;
-  background:var(--cream)
+  background:transparent;
 }
-
 .home-blob{
   position:absolute;
+  width:clamp(150px,24vw,360px);
+  aspect-ratio:1;
   border-radius:50%;
-  filter:blur(100px);
-  opacity:.35;
-  will-change:transform,opacity;
-  animation:
-    homeBlobFloat 18s ease-in-out infinite,
-    homeBlobPulse 8s ease-in-out infinite alternate
+  filter:blur(55px);
+  opacity:.42;
+  animation:homeBlobFloat 15s ease-in-out infinite alternate,
+            homeBlobPulse 8s ease-in-out infinite alternate;
 }
-
-/* Movimiento de las manchas */
+.home-blob:nth-child(3n){animation-duration:19s,10s}
+.home-blob:nth-child(2n){animation-duration:17s,9s}
+.hb1{background:var(--pink);top:1%;left:2%}
+.hb2{background:var(--orange);top:8%;right:3%}
+.hb3{background:var(--coral);top:24%;left:18%}
+.hb4{background:var(--pink);top:35%;right:15%}
+.hb5{background:var(--orange);top:48%;left:4%}
+.hb6{background:var(--coral);top:59%;right:2%}
+.hb7{background:var(--pink);top:72%;left:25%}
+.hb8{background:var(--orange);top:82%;right:22%}
+.hb9{background:var(--coral);top:95%;left:5%}
+.hb10{background:var(--pink);top:110%;right:8%}
+.hb11{background:var(--orange);top:125%;left:15%}
+.hb12{background:var(--coral);top:140%;right:20%}
+.hb13{background:var(--pink);top:155%;left:3%}
+.hb14{background:var(--orange);top:170%;right:4%}
+.hb15{background:var(--coral);top:185%;left:22%}
+.hb16{background:var(--pink);top:200%;right:15%}
+.hb17{background:var(--orange);top:215%;left:2%}
+.hb18{background:var(--coral);top:230%;right:3%}
+.hb19{background:var(--pink);top:245%;left:18%}
+.hb20{background:var(--orange);top:260%;right:20%}
+.hb21{background:var(--coral);top:275%;left:5%}
+.hb22{background:var(--pink);top:290%;right:5%}
+.hb23{background:var(--orange);top:305%;left:24%}
+.hb24{background:var(--coral);top:320%;right:18%}
 @keyframes homeBlobFloat{
-  0%{transform:translate(0,0) scale(.85)}
-  25%{transform:translate(90px,-60px) scale(1.15)}
-  50%{transform:translate(-50px,75px) scale(1.3)}
-  75%{transform:translate(-90px,-35px) scale(1.05)}
-  100%{transform:translate(0,0) scale(.85)}
+  from{transform:translate3d(-18px,-15px,0) scale(.94)}
+  to{transform:translate3d(25px,25px,0) scale(1.12)}
 }
-
-/* Aparición y desaparición */
 @keyframes homeBlobPulse{
-  0%{opacity:.12}
-  50%{opacity:.4}
-  100%{opacity:.52}
+  from{opacity:.28}
+  to{opacity:.5}
 }
-
-/* 24 manchas de colores */
-.hb1{background:#f6a6c5;top:-10%;left:-8%;width:450px;height:450px}
-.hb2{background:#f8b18c;top:5%;right:-8%;width:400px;height:400px;animation-delay:2s,1s}
-.hb3{background:#f5a09a;top:30%;left:20%;width:500px;height:500px;animation-delay:4s,2s}
-.hb4{background:#f6a6c5;top:50%;right:0;width:420px;height:420px;animation-delay:1s,3s}
-.hb5{background:#f8b18c;top:75%;left:-10%;width:450px;height:450px;animation-delay:3s,2s}
-.hb6{background:#f5a09a;top:90%;right:15%;width:400px;height:400px;animation-delay:2s,4s}
-.hb7{background:#f6a6c5;top:20%;left:70%;width:380px;height:380px;animation-delay:5s,1s}
-.hb8{background:#f8b18c;top:45%;left:0;width:390px;height:390px;animation-delay:2s,3s}
-.hb9{background:#f5a09a;top:65%;left:40%;width:450px;height:450px;animation-delay:4s,2s}
-.hb10{background:#f6a6c5;top:110%;left:70%;width:420px;height:420px;animation-delay:3s,4s}
-.hb11{background:#f8b18c;top:130%;left:10%;width:400px;height:400px;animation-delay:1s,2s}
-.hb12{background:#f5a09a;top:150%;right:-5%;width:450px;height:450px;animation-delay:5s,3s}
-.hb13{background:#f6a6c5;top:170%;left:30%;width:400px;height:400px;animation-delay:2s,1s}
-.hb14{background:#f8b18c;top:190%;right:15%;width:360px;height:360px;animation-delay:4s,3s}
-.hb15{background:#f5a09a;top:210%;left:-5%;width:430px;height:430px;animation-delay:1s,2s}
-.hb16{background:#f6a6c5;top:230%;right:35%;width:380px;height:380px;animation-delay:3s,4s}
-.hb17{background:#f8b18c;top:250%;left:55%;width:420px;height:420px;animation-delay:5s,1s}
-.hb18{background:#f5a09a;top:270%;right:-5%;width:390px;height:390px;animation-delay:2s,3s}
-.hb19{background:#f6a6c5;top:290%;left:10%;width:400px;height:400px;animation-delay:4s,2s}
-.hb20{background:#f8b18c;top:310%;right:25%;width:430px;height:430px;animation-delay:1s,4s}
-.hb21{background:#f5a09a;top:330%;left:40%;width:380px;height:380px;animation-delay:3s,1s}
-.hb22{background:#f6a6c5;top:350%;right:5%;width:420px;height:420px;animation-delay:5s,2s}
-.hb23{background:#f8b18c;top:370%;left:-5%;width:390px;height:390px;animation-delay:2s,4s}
-.hb24{background:#f5a09a;top:390%;left:55%;width:420px;height:420px;animation-delay:4s,1s}
-
-/* CONTENIDO POR ENCIMA DEL FONDO */
-.site-header,.hero,.section,.site-footer{
-  position:relative;
-  z-index:1
-}
-
-/* FOTOGRAFÍAS */
-.photo-float{animation:photoFloat 6s ease-in-out infinite}
-.photo-float:nth-child(even){animation-delay:1.5s}
-@keyframes photoFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-13px)}
-}
-
-/* HEADER */
-.site-header{
-  z-index:5;
-  width:100%;
-  padding:22px 7% 18px;
-  text-align:center
-}
-.brand-logo{
-  display:block;
-  width:175px;
-  margin:0 auto 15px;
-  opacity:1;
-  transform:translateY(0);
-  transition:opacity .45s ease,transform .45s ease
-}
-.site-header.logo-hidden .brand-logo{
-  opacity:0;
-  transform:translateY(-18px) scale(.92);
-  pointer-events:none
-}
-.brand-logo img{display:block;width:100%;height:auto;object-fit:contain}
-.main-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:32px}
-.main-nav a{
-  position:relative;
-  color:var(--dark);
-  font-size:15px;
-  font-weight:600;
-  transition:color .3s ease
-}
-.main-nav a::after{
-  content:"";
-  position:absolute;
-  bottom:-6px;
-  left:0;
-  width:0;
-  height:2px;
-  background:var(--accent);
-  transition:width .3s ease
-}
-.main-nav a:hover{color:var(--accent)}
-.main-nav a:hover::after{width:100%}
-
-/* BOTONES FLOTANTES */
-.floating-actions{
-  position:fixed;
-  right:26px;
-  bottom:26px;
-  z-index:9000;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:15px;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:translateY(18px);
-  transition:opacity .4s ease,visibility .4s ease,transform .4s ease
-}
-.floating-actions.visible{
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  transform:translateY(0)
-}
-.floating-action{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:62px;
-  height:62px;
-  padding:9px;
-  border:2px solid rgba(255,255,255,.9);
-  border-radius:50%;
-  background:rgba(255,255,255,.94);
-  box-shadow:0 8px 24px rgba(89,75,75,.2);
-  cursor:pointer;
-  transition:box-shadow .25s ease,background .25s ease;
-  animation:actionFloat 4s ease-in-out infinite
-}
-.floating-action:hover{
-  box-shadow:0 12px 28px rgba(89,75,75,.28);
-  background:#fff
-}
-.floating-action.instagram{
-  background:linear-gradient(135deg,#f6a6c5,#f8b18c);
-  animation-delay:1.1s
-}
-.floating-action img{display:block;width:100%;height:100%;object-fit:contain}
-.floating-action.instagram svg{
-  width:29px;
-  height:29px;
-  fill:none;
-  stroke:white;
-  stroke-width:2;
-  stroke-linecap:round;
-  stroke-linejoin:round
-}
-@keyframes actionFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-9px)}
-}
-
-/* HERO */
-.hero{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:65px;
-  width:min(1320px,90%);
-  min-height:650px;
-  margin:0 auto;
-  padding:65px 0 100px
-}
-.hero-text{max-width:550px}
-.hero-tag{
-  display:inline-block;
-  margin-bottom:20px;
-  padding:9px 18px;
-  border-radius:30px;
-  background:rgba(246,166,197,.25);
-  color:#b66e87;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:1px
-}
-.hero-text h1{
-  margin-bottom:22px;
-  color:var(--dark);
-  font-size:clamp(42px,5.5vw,72px);
-  line-height:1.08;
-  font-weight:800
-}
-.hero-text h1 span{color:var(--accent)}
-.hero-text p{
-  max-width:470px;
-  margin-bottom:30px;
-  color:#766868;
-  font-size:18px;
-  line-height:1.8
-}
-.hero-button{
-  display:inline-block;
-  padding:15px 28px;
-  border-radius:30px;
-  background:var(--accent);
-  color:white;
-  font-weight:700;
-  box-shadow:0 8px 20px rgba(217,130,158,.25);
-  transition:transform .3s ease,background .3s ease
-}
-.hero-button:hover{transform:translateY(-4px);background:#c97090}
-.hero-image{width:100%;max-width:540px;justify-self:end}
-.memory-photo{
-  position:relative;
-  display:block;
-  width:100%;
-  padding:0;
-  border:0;
-  border-radius:25px;
-  background:transparent;
-  cursor:pointer
-}
-.memory-photo img{
-  display:block;
-  width:100%;
-  height:auto;
-  border-radius:25px;
-  box-shadow:0 18px 40px rgba(80,50,50,.17);
-  transition:transform .3s ease
-}
-.memory-photo:hover img{transform:scale(1.025)}
-.photo-hint{
-  display:inline-block;
-  margin-top:13px;
-  color:#b66e87;
-  font-size:14px;
-  font-weight:600
-}
-
-/* SECCIONES */
-.section{
-  width:min(1320px,90%);
-  margin:0 auto;
-  padding:95px 0
-}
-.section-heading{margin-bottom:45px;text-align:center}
+.home>:not(.home-blobs){position:relative;z-index:1}
+.page-wrap{width:min(1200px,94%);margin:auto}
+section{padding:100px 0;position:relative}
+.section-heading{text-align:center;max-width:850px;margin:0 auto 55px}
 .section-heading span{
-  display:block;
-  margin-bottom:12px;
+  display:inline-block;
   color:var(--accent);
-  font-size:13px;
   font-weight:800;
   letter-spacing:2px;
-  text-transform:uppercase
-}
-.section-heading h2{color:var(--dark);font-size:clamp(30px,4vw,44px)}
-.section-heading p{
-  max-width:650px;
-  margin:15px auto 0;
-  color:#766868;
-  line-height:1.8
-}
-
-/* NOSOTROS */
-.about-content{
-  max-width:1000px;
-  margin:auto;
-  padding:38px;
-  border:1px solid rgba(217,130,158,.15);
-  border-radius:25px;
-  background:rgba(255,255,255,.65);
-  text-align:center;
-  box-shadow:0 12px 35px rgba(100,70,70,.05)
-}
-.about-content p{color:#766868;font-size:17px;line-height:1.9}
-.about-team-photo-wrap{width:100%;margin:42px auto;text-align:center}
-.about-team-photo{
-  display:block;
-  width:min(100%,1050px);
-  height:auto;
-  margin:0 auto;
-  border:7px solid rgba(255,255,255,.85);
-  border-radius:28px;
-  object-fit:contain;
-  box-shadow:0 18px 42px rgba(80,50,50,.15)
-}
-.about-details{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:25px}
-.about-detail{
-  padding:30px;
-  border-radius:22px;
-  background:rgba(255,255,255,.76);
-  box-shadow:0 10px 25px rgba(100,70,70,.05)
-}
-.about-detail h3{margin-bottom:14px;color:var(--accent);font-size:22px}
-.about-detail p{color:#766868;line-height:1.8}
-.objective-card{
-  margin-top:25px;
-  padding:35px;
-  border-radius:24px;
-  background:linear-gradient(135deg,rgba(246,166,197,.25),rgba(248,177,140,.25));
-  text-align:center
-}
-.objective-card h3{margin-bottom:12px;color:var(--dark);font-size:23px}
-.objective-card p{color:#766868;line-height:1.8}
-
-/* VALORES */
-.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.value-card{
-  padding:30px 22px;
-  border-radius:22px;
-  background:rgba(255,255,255,.72);
-  text-align:center;
-  box-shadow:0 10px 25px rgba(100,70,70,.05);
-  transition:transform .3s ease
-}
-.value-card:hover{transform:translateY(-7px)}
-.value-icon{display:block;margin-bottom:15px;font-size:36px}
-.value-card h3{margin-bottom:12px;color:var(--accent);font-size:20px}
-.value-card p{color:#766868;font-size:15px;line-height:1.7}
-
-/* ODS */
-.ods-section{width:min(1450px,92%)}
-.ods-grid{
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:17px;
-  align-items:stretch
-}
-.ods-card{
-  position:relative;
-  min-width:0;
-  min-height:190px;
-  padding:20px 15px;
-  overflow:hidden;
-  border-radius:19px;
-  color:white;
-  box-shadow:0 9px 22px rgba(70,50,50,.12);
-  transition:box-shadow .4s ease
-}
-.ods-card:hover{box-shadow:0 15px 30px rgba(70,50,50,.17)}
-.ods-trigger{
-  display:block;
-  width:100%;
-  padding:0;
-  border:0;
-  background:transparent;
-  color:white;
-  text-align:left;
-  cursor:pointer
-}
-.ods-card-number{display:block;margin-bottom:12px;font-size:35px;font-weight:900;line-height:1}
-.ods-card-title{display:block;max-width:190px;font-size:17px;font-weight:800;line-height:1.25}
-.ods-card-symbol{position:absolute;right:12px;bottom:8px;font-size:48px;opacity:.3;pointer-events:none}
-.ods-card.is-expanded{grid-column:span 3;min-height:430px}
-.ods-card.is-expanded .ods-card-title{max-width:100%;font-size:23px}
-.ods-card.is-expanded .ods-card-symbol{display:none}
-.ods-card-content{display:none}
-.ods-card.is-expanded .ods-card-content{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:17px;
-  margin-top:20px;
-  animation:odsReveal .45s ease
-}
-@keyframes odsReveal{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ods-description{font-size:14px;line-height:1.7}
-.ods-contribution{
-  padding:15px;
-  border-radius:13px;
-  background:rgba(255,255,255,.18);
+  text-transform:uppercase;
   font-size:13px;
-  line-height:1.7
-}
-.ods-contribution strong{display:block;margin-bottom:6px;font-size:14px}
-.ods-photo-button{
-  display:block;
-  width:100%;
-  padding:0;
-  border:0;
-  border-radius:14px;
-  background:transparent;
-  color:white;
-  cursor:pointer;
-  text-align:left
-}
-.ods-photo-button img{
-  display:block;
-  width:100%;
-  max-height:220px;
-  object-fit:cover;
-  border:4px solid rgba(255,255,255,.75);
-  border-radius:14px;
-  box-shadow:0 8px 20px rgba(0,0,0,.15)
-}
-.ods-photo-hint{display:block;margin-top:8px;font-size:12px;font-weight:700;opacity:.9}
-.ods-close{
-  display:none;
-  margin-top:15px;
-  padding:9px 15px;
-  border:1px solid rgba(255,255,255,.65);
-  border-radius:25px;
-  background:rgba(255,255,255,.16);
-  color:white;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer
-}
-.ods-card.is-expanded .ods-close{display:inline-block}
-.ods-empty-note{padding:12px;border-radius:12px;background:rgba(255,255,255,.13);font-size:12px;line-height:1.6}
-
-/* ACTIVIDADES */
-.programs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.program-card{
-  padding:30px;
-  border:1px solid rgba(217,130,158,.13);
-  border-radius:24px;
-  background:rgba(255,255,255,.76);
-  box-shadow:0 10px 25px rgba(100,70,70,.05)
-}
-.program-card h3{margin-bottom:12px;color:#c77995;font-size:24px}
-.program-tag{
-  display:inline-block;
-  margin-bottom:16px;
-  padding:7px 13px;
-  border-radius:20px;
-  background:rgba(246,166,197,.22);
-  color:#b66e87;
-  font-size:12px;
-  font-weight:700
-}
-.activity-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-.activity-photo-button{width:100%;height:210px;overflow:visible;border-radius:17px}
-.activity-photo{
-  width:100%;
-  height:210px!important;
-  object-fit:cover;
-  border-radius:17px;
-  box-shadow:0 8px 22px rgba(80,50,50,.12)
-}
-.activity-photo-button:hover img{transform:scale(1.025)}
-.justification{margin-top:22px;padding:23px;border-radius:18px;background:#fff1e8}
-.justification h4{margin-bottom:14px;color:#b66e87;font-size:18px}
-.justification p{margin-bottom:13px;color:#766868;font-size:14px;line-height:1.8}
-.justification p:last-child{margin-bottom:0}
-.justification .final-message{color:var(--dark);font-weight:600}
-
-/* FUNDADORA */
-.team-card{
-  display:grid;
-  grid-template-columns:1fr;
-  align-items:center;
-  gap:0;
-  max-width:1100px;
-  margin:0 auto;
-  padding:30px;
-  border:1px solid rgba(217,130,158,.16);
-  border-radius:28px;
-  background:rgba(255,255,255,.76);
-  box-shadow:0 14px 38px rgba(100,70,70,.08);
-  transition:grid-template-columns .65s ease
-}
-.team-card.is-open{grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);gap:35px}
-.team-photo-area{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
-.team-photo-button{display:block;width:min(100%,390px);padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
-.team-photo-wrap{position:relative;display:block;width:100%;animation:photoFloat 6s ease-in-out infinite}
-.team-photo-wrap::before{
-  content:"";
-  position:absolute;
-  inset:14px -12px -12px 14px;
-  z-index:-1;
-  border-radius:25px;
-  background:linear-gradient(135deg,var(--pink),var(--orange));
-  opacity:.65
-}
-.team-photo{display:block;width:100%;max-height:480px;border-radius:23px;object-fit:cover;box-shadow:0 15px 35px rgba(80,50,50,.15)}
-.team-name{display:block;margin-top:24px;color:var(--dark);font-size:27px;font-weight:800}
-.team-role{display:block;margin-top:7px;color:var(--accent);font-size:15px;font-weight:700}
-.team-hint{display:inline-block;margin-top:15px;color:#b66e87;font-size:13px;font-weight:600}
-.team-info{
-  min-width:0;
-  max-width:0;
-  max-height:0;
-  overflow:hidden;
-  opacity:0;
-  transform:translateX(35px);
-  transition:max-width .65s ease,max-height .65s ease,opacity .5s ease,transform .65s ease
-}
-.team-card.is-open .team-info{
-  max-width:650px;
-  max-height:1200px;
-  opacity:1;
-  transform:translateX(0);
-  transition-delay:.15s
-}
-.team-info-inner{min-width:0}
-.team-info .team-label{
-  display:inline-block;
   margin-bottom:12px;
-  padding:8px 15px;
-  border-radius:30px;
-  background:rgba(246,166,197,.25);
-  color:#b66e87;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1px;
-  text-transform:uppercase
 }
-.team-info h3{margin-bottom:8px;color:var(--dark);font-size:clamp(27px,3vw,38px)}
-.team-description{color:#766868;font-size:16px;line-height:1.85}
-.founder-quote{
-  position:relative;
-  margin-top:25px;
-  padding:26px 25px 24px;
-  border-left:4px solid var(--accent);
-  border-radius:5px 18px 18px 5px;
-  background:#fff1e8;
-  color:#685454;
-  box-shadow:0 9px 24px rgba(100,70,70,.06)
-}
-.founder-quote::before{
-  content:"“";
-  display:block;
-  margin-bottom:-8px;
-  color:var(--accent);
+.section-heading h2{
+  margin:0 0 15px;
   font-family:Georgia,serif;
-  font-size:48px;
-  line-height:1
+  font-size:clamp(34px,4vw,48px);
+  line-height:1.15;
 }
-.founder-quote p{font-family:Georgia,serif;font-size:15px;line-height:1.8}
-.founder-quote cite{display:block;margin-top:16px;color:#b66e87;font-size:14px;font-style:normal;font-weight:700}
-.team-close-hint{display:block;margin-top:18px;color:#b66e87;font-size:13px;font-weight:600}
-
-/* GALERÍA */
-.gallery-empty{
-  max-width:800px;
-  margin:0 auto;
-  padding:45px 30px;
-  border:2px dashed rgba(217,130,158,.35);
-  border-radius:25px;
-  background:rgba(255,255,255,.58);
-  text-align:center
-}
-.gallery-empty-icon{display:block;margin-bottom:12px;font-size:44px}
-.gallery-empty h3{margin-bottom:10px;color:var(--accent);font-size:23px}
-.gallery-empty p{color:#766868;line-height:1.8}
-
-/* CONTACTO */
-.contact-card{
-  padding:45px 30px;
-  border-radius:28px;
-  background:rgba(246,166,197,.19);
-  text-align:center
-}
-.contact-card h2{margin-bottom:15px;color:var(--dark);font-size:34px}
-.contact-card p{max-width:600px;margin:0 auto 25px;color:#766868;line-height:1.8}
-.contact-button{
-  display:inline-block;
-  padding:14px 28px;
-  border-radius:30px;
-  background:var(--accent);
-  color:white;
-  font-weight:700;
-  transition:transform .3s ease
-}
-.contact-button:hover{transform:translateY(-4px)}
-
-/* FOOTER */
-.site-footer{
-  padding:35px 20px;
-  background:rgba(217,130,158,.13);
-  text-align:center
-}
-.site-footer p{color:#766868;font-size:14px;line-height:1.8}
-
-/* MODAL DE FOTOGRAFÍA Y POST-IT */
-.memory-modal{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  background:rgba(35,25,30,.76);
-  backdrop-filter:blur(8px)
-}
-.memory-modal.active{display:flex}
-.memory-content{
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 300px;
-  align-items:center;
-  gap:30px;
-  width:min(1450px,96vw);
-  height:90vh;
-  animation:memoryAppear .35s ease
-}
-.memory-expanded-image{
-  display:block;
-  width:100%;
-  height:88vh;
-  max-height:88vh;
-  object-fit:contain;
-  border-radius:18px;
-  box-shadow:0 20px 60px rgba(0,0,0,.4)
-}
-.memory-note{
-  position:relative;
-  width:100%;
-  padding:35px 28px;
-  background:#fff1b8;
-  color:#594b3c;
-  border-radius:4px;
-  box-shadow:4px 8px 20px rgba(0,0,0,.2);
-  transform:rotate(2deg)
-}
-.memory-note::before{
-  content:"";
+.section-heading p{font-size:17px;line-height:1.8;margin:0}
+.site-header{
   position:absolute;
-  top:-12px;
-  left:50%;
-  width:90px;
-  height:25px;
-  background:rgba(246,166,197,.7);
-  transform:translateX(-50%) rotate(-3deg)
+  top:0;left:0;width:100%;
+  padding:20px 0;
+  z-index:20;
+  transition:opacity .5s,transform .5s;
 }
-.memory-note h3{margin-bottom:15px;font-family:Georgia,serif;font-size:25px}
-.memory-note p{font-family:Georgia,serif;font-size:17px;line-height:1.7}
-.memory-note strong{display:block;margin-top:22px;font-size:14px}
-.memory-close{
-  position:absolute;
-  top:-18px;
-  right:-18px;
-  z-index:2;
+.site-header.header-hidden{opacity:0;transform:translateY(-25px);pointer-events:none}
+.header-inner{
+  width:min(1300px,94%);
+  margin:auto;
   display:flex;
   align-items:center;
-  justify-content:center;
-  width:43px;
-  height:43px;
-  border:0;
-  border-radius:50%;
-  background:white;
-  color:#594b3c;
-  font-size:26px;
-  cursor:pointer;
-  box-shadow:0 4px 12px rgba(0,0,0,.15)
+  justify-content:space-between;
+  gap:25px;
 }
-.memory-close:hover{background:#fff1b8}
-@keyframes memoryAppear{
-  from{opacity:0;transform:translateY(15px) scale(.96)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+.header-logo{width:105px;transition:transform .4s}
+.header-logo:hover{transform:scale(1.06)}
+.main-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.main-nav a{font-size:14px;font-weight:700;transition:color .3s}
+.main-nav a:hover{color:var(--accent)}
+.menu-toggle{display:none;border:0;background:var(--white);border-radius:50%;width:44px;height:44px;color:var(--dark);font-size:22px}
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:45px;
+  padding-top:130px;
+  padding-bottom:70px;
 }
-
-/* RESPONSIVE */
+.hero-text{max-width:620px}
+.hero-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(217,130,158,.25);
+  border-radius:50px;
+  padding:10px 17px;
+  color:var(--accent);
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:1px;
+  margin-bottom:22px;
+}
+.hero-text h1{
+  font-family:Georgia,serif;
+  font-size:clamp(48px,6vw,76px);
+  line-height:1.05;
+  margin:0 0 22px;
+}
+.hero-text h1 em{color:var(--accent);font-style:normal}
+.hero-text p{font-size:18px;line-height:1.9;max-width:560px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-button,.contact-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:15px 24px;border-radius:50px;
+  font-weight:800;border:0;transition:transform .3s,box-shadow .3s;
+}
+.hero-button:hover,.contact-button:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.hero-button.primary,.contact-button{background:var(--accent);color:white}
+.hero-button.secondary{background:white;color:var(--dark)}
+.hero-image-wrap{position:relative;max-width:550px;margin:auto}
+.hero-image{
+  width:100%;border-radius:48% 48% 30px 30px;
+  object-fit:cover;box-shadow:var(--shadow);
+  animation:photoFloat 6s ease-in-out infinite;
+}
+.photo-float{animation:photoFloat 6s ease-in-out infinite}
+@keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.hero-sticker{
+  position:absolute;right:-15px;bottom:25px;
+  background:white;padding:17px 20px;border-radius:18px;
+  box-shadow:var(--shadow);font-family:Georgia,serif;
+  transform:rotate(4deg);font-size:17px;
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-image{width:100%;border-radius:28px;box-shadow:var(--shadow)}
+.about-content p{font-size:18px;line-height:1.9}
+.about-details{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:25px}
+.about-detail,.objective-card,.value-card{
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(217,130,158,.17);
+  border-radius:22px;padding:23px;
+  box-shadow:0 8px 25px rgba(89,75,75,.06);
+}
+.about-detail h3,.objective-card h3{font-family:Georgia,serif;margin:0 0 10px;font-size:22px;color:var(--accent)}
+.about-detail p,.objective-card p{font-size:15px;line-height:1.8;margin:0}
+.objective-card{margin-top:18px;background:#fff4ef}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.value-card{text-align:center;transition:transform .35s}
+.value-card:hover{transform:translateY(-8px)}
+.value-icon{font-size:36px;margin-bottom:12px}
+.value-card h3{font-family:Georgia,serif;font-size:22px;margin:0 0 10px}
+.value-card p{line-height:1.75;margin:0;font-size:15px}
+.ods-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:13px;align-items:stretch}
+.ods-card{
+  border:0;border-radius:17px;padding:18px 12px;
+  min-height:155px;color:white;text-align:left;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .35s,box-shadow .35s;
+  position:relative;overflow:hidden;
+}
+.ods-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.ods-card-number{font-size:32px;font-weight:900}
+.ods-card-title{font-weight:800;font-size:14px;line-height:1.3}
+.ods-card-content{display:none;grid-column:span 3;background:white;color:var(--dark);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.ods-card.is-expanded{grid-column:span 3;min-height:310px}
+.ods-card.is-expanded .ods-card-content{display:block}
+.ods-description{line-height:1.8}
+.ods-contribution{background:#fff4ef;padding:15px;border-radius:14px;line-height:1.7}
+.ods-close{border:0;background:rgba(255,255,255,.3);color:inherit;border-radius:50%;width:30px;height:30px;float:right}
+.programs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.program-card{
+  background:rgba(255,255,255,.84);border-radius:25px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.program-card img{width:100%;height:260px;object-fit:cover}
+.program-card-body{padding:25px}
+.program-card h3{font-family:Georgia,serif;font-size:26px;margin:0 0 12px}
+.program-card p{line-height:1.8}
+.program-tag{display:inline-block;padding:8px 13px;border-radius:30px;background:#fff0f4;color:var(--accent);font-size:12px;font-weight:800}
+.justification{padding:15px;background:#fff7f1;border-radius:15px;margin-top:18px}
+.justification h4{margin:0 0 8px}
+.justification p{margin:0;font-size:14px}
+.team-section{padding-top:100px}
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:30px;
+  align-items:start;
+}
+.team-card{
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(217,130,158,.2);
+  border-radius:27px;
+  padding:22px;
+  box-shadow:0 12px 35px rgba(89,75,75,.09);
+  transition:transform .35s,box-shadow .35s;
+  overflow:hidden;
+}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-trigger{
+  width:100%;border:0;background:transparent;padding:0;
+  display:flex;align-items:center;gap:20px;text-align:left;color:var(--dark);
+}
+.team-photo-wrap{
+  flex:0 0 145px;height:165px;overflow:hidden;
+  border-radius:20px;background:#fce8ef;
+}
+.team-photo{
+  width:100%;height:100%;object-fit:cover;
+  animation:photoFloat 6s ease-in-out infinite;
+}
+.team-heading{flex:1;min-width:0}
+.team-name{font-family:Georgia,serif;font-size:25px;font-weight:700;display:block;margin-bottom:8px}
+.team-role{color:var(--accent);font-size:14px;font-weight:800;letter-spacing:.5px}
+.team-open-hint{display:block;margin-top:13px;font-size:13px;color:#9b8585}
+.team-info{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .55s ease,margin-top .55s ease;
+  margin-top:0;
+}
+.team-info-inner{overflow:hidden}
+.team-card.is-open .team-info{grid-template-rows:1fr;margin-top:22px}
+.team-info-panel{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  align-items:stretch;padding-top:20px;
+  border-top:1px dashed rgba(217,130,158,.4);
+}
+.team-info-image{width:100%;height:100%;min-height:230px;object-fit:cover;border-radius:18px}
+.team-note{
+  background:#fff1b9;
+  padding:23px 21px;
+  border-radius:4px 4px 18px 4px;
+  box-shadow:0 8px 18px rgba(89,75,75,.1);
+  transform:rotate(1deg);
+  position:relative;
+}
+.team-note:before{
+  content:"";position:absolute;top:-9px;left:42%;
+  width:75px;height:20px;background:rgba(246,166,197,.65);
+  transform:rotate(-4deg);
+}
+.team-note h3{font-family:Georgia,serif;font-size:22px;margin:4px 0 13px}
+.team-note p{font-size:14px;line-height:1.8;margin:0 0 12px;white-space:pre-line}
+.team-note cite{font-size:13px;font-weight:800;font-style:normal}
+.team-card.is-open .team-open-hint{color:var(--accent)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-grid img{width:100%;height:250px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+.gallery-empty{
+  background:rgba(255,255,255,.75);padding:55px 25px;
+  border-radius:25px;text-align:center;
+}
+.gallery-empty h3{font-family:Georgia,serif;font-size:24px}
+.contact-card{
+  max-width:900px;margin:auto;text-align:center;
+  background:#fff;padding:55px 30px;border-radius:30px;box-shadow:var(--shadow);
+}
+.contact-card h2{font-family:Georgia,serif;font-size:36px;margin:0 0 15px}
+.contact-card p{font-size:17px;line-height:1.8}
+.contact-actions{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:25px}
+.site-footer{text-align:center;padding:35px 15px;font-size:13px}
+.floating-buttons{
+  position:fixed;right:22px;bottom:22px;z-index:50;
+  display:flex;flex-direction:column;gap:13px;
+}
+.float-button{
+  width:55px;height:55px;border-radius:50%;border:0;
+  display:grid;place-items:center;background:white;
+  box-shadow:0 8px 25px rgba(89,75,75,.18);
+  animation:photoFloat 5s ease-in-out infinite;
+  font-size:24px;
+}
+.float-button img{width:72%;height:72%;object-fit:contain}
+.float-instagram{background:#f6a6c5;color:white}
+.modal{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(45,35,35,.72);padding:25px;
+  align-items:center;justify-content:center;
+}
+.modal.is-open{display:flex}
+.modal-content{
+  width:min(950px,100%);background:white;border-radius:25px;
+  padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  position:relative;max-height:90vh;overflow:auto;
+}
+.modal-content img{width:100%;height:100%;max-height:600px;object-fit:contain}
+.modal-note{background:#fff1b9;padding:25px;border-radius:12px;align-self:center}
+.modal-note p{line-height:1.8}
+.modal-close{position:absolute;top:12px;right:12px;border:0;background:white;border-radius:50%;width:38px;height:38px;font-size:22px;z-index:2}
 @media(max-width:1000px){
-  .ods-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .ods-card.is-expanded{grid-column:span 2}
+  .main-nav{gap:12px}
+  .main-nav a{font-size:12px}
+  .ods-grid{grid-template-columns:repeat(4,1fr)}
+  .team-info-panel{grid-template-columns:1fr}
+  .team-info-image{height:260px}
 }
-
-@media(max-width:850px){
-  .hero{gap:35px;width:90%}
-  .hero-text h1{font-size:46px}
-  .main-nav{gap:20px}
-  .values-grid{grid-template-columns:repeat(2,1fr)}
-  .team-card.is-open{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:25px}
-  .founder-quote{padding:20px}
-}
-
-@media(max-width:650px){
-  .site-header{padding:20px 5%}
-  .brand-logo{width:135px}
-  .floating-actions{right:15px;bottom:18px;gap:11px}
-  .floating-action{width:52px;height:52px;padding:8px}
-  .floating-action.instagram svg{width:25px;height:25px}
-  .main-nav{gap:15px 20px}
-  .main-nav a{font-size:13px}
-
-  .hero{
-    grid-template-columns:1fr;
-    gap:40px;
-    min-height:auto;
-    padding:65px 0 80px;
-    text-align:center
+@media(max-width:700px){
+  section{padding:70px 0}
+  .site-header{padding:12px 0}
+  .header-logo{width:78px}
+  .menu-toggle{display:block}
+  .main-nav{
+    display:none;position:absolute;top:75px;right:3%;
+    width:min(280px,94%);background:white;border-radius:18px;
+    padding:20px;box-shadow:var(--shadow);
+    flex-direction:column;align-items:flex-start;
   }
+  .main-nav.is-open{display:flex}
+  .main-nav a{font-size:15px;padding:5px}
+  .hero{grid-template-columns:1fr;padding-top:125px;text-align:center;gap:30px}
   .hero-text{margin:auto}
-  .hero-text h1{font-size:43px}
-  .hero-text p{margin-left:auto;margin-right:auto;font-size:16px}
-  .hero-image{width:100%;max-width:480px;justify-self:center}
-
-  .section{width:90%;padding:65px 0}
-  .values-grid,.programs-grid,.about-details{grid-template-columns:1fr}
-  .about-content{padding:25px}
-  .about-team-photo-wrap{margin:30px auto}
-  .about-team-photo{border-width:4px;border-radius:20px}
-  .program-card{padding:23px}
-  .activity-photo-button,.activity-photo{height:160px}
-
-  .team-card,.team-card.is-open{
-    grid-template-columns:1fr;
-    gap:25px;
-    padding:22px
-  }
-  .team-photo-button{width:min(100%,360px)}
-  .team-info,.team-card.is-open .team-info{
-    max-width:100%;
-    max-height:0;
-    opacity:0;
-    transform:translateY(20px);
-    overflow:hidden
-  }
-  .team-card.is-open .team-info{
-    max-height:1500px;
-    opacity:1;
-    transform:translateY(0)
-  }
-  .team-info-inner{text-align:left}
-  .team-info .team-label{display:table;margin-left:auto;margin-right:auto}
-  .team-info h3,.team-description{text-align:center}
-  .founder-quote{text-align:left}
-
-  .gallery-empty{padding:35px 22px}
-
-  .memory-modal{padding:15px;overflow-y:auto}
-  .memory-content{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:20px;
-    width:100%;
-    height:auto;
-    min-height:94vh;
-    max-height:none;
-    overflow:visible;
-    padding:18px 8px
-  }
-  .memory-expanded-image{width:100%;height:auto;max-height:58vh;object-fit:contain}
-  .memory-note{width:min(100%,450px);padding:25px;transform:rotate(1deg)}
-  .memory-close{top:0;right:0}
-
-  .skip-intro{right:20px;bottom:20px}
-
-  .ods-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .ods-card{min-height:155px;padding:15px 12px}
-  .ods-card-number{font-size:29px}
-  .ods-card-title{font-size:14px}
-  .ods-card.is-expanded{grid-column:span 2;min-height:0}
-  .ods-card.is-expanded .ods-card-title{font-size:20px}
-
-  .home-blob{filter:blur(75px)}
+  .hero-text p{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-image-wrap{max-width:420px}
+  .hero-sticker{right:0}
+  .about-grid{grid-template-columns:1fr;gap:25px}
+  .about-details{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .ods-grid{grid-template-columns:repeat(2,1fr)}
+  .ods-card.is-expanded,.ods-card-content{grid-column:span 2}
+  .programs-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr;gap:20px}
+  .team-trigger{gap:14px}
+  .team-photo-wrap{flex-basis:112px;height:130px}
+  .team-name{font-size:21px}
+  .team-info-panel{grid-template-columns:1fr}
+  .team-info-image{height:260px}
+  .team-note{transform:none}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid img{height:180px}
+  .contact-card{padding:35px 20px}
+  .modal-content{grid-template-columns:1fr}
+  .modal-content img{max-height:350px}
 }
-
-/* MOVIMIENTO REDUCIDO */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important
-  }
+@media(max-width:420px){
+  .team-photo-wrap{flex-basis:95px;height:115px}
+  .team-name{font-size:18px}
+  .team-role{font-size:12px}
+  .team-open-hint{font-size:11px}
+  .gallery-grid{grid-template-columns:1fr}
 }
-  
-/* =====================================
-   TIPOGRAFÍA MÁS GRANDE Y LEGIBLE
-===================================== */
-
-/* Títulos principales de cada sección */
-.section-heading h2 {
-  font-size: clamp(36px, 4.5vw, 52px);
-  line-height: 1.2;
-}
-
-/* Texto introductorio de las secciones */
-.section-heading p {
-  max-width: 780px;
-  font-size: 18px;
-  line-height: 1.9;
-}
-
-/* Etiquetas pequeñas de las secciones */
-.section-heading span {
-  font-size: 15px;
-  letter-spacing: 2.5px;
-}
-
-/* Portada */
-.hero-text h1 {
-  font-size: clamp(48px, 6vw, 78px);
-  line-height: 1.1;
-}
-
-.hero-text p {
-  font-size: 20px;
-  line-height: 1.9;
-}
-
-.hero-tag {
-  font-size: 15px;
-}
-
-/* Navegación */
-.main-nav a {
-  font-size: 16px;
-}
-
-/* Texto general de nosotros */
-.about-content p {
-  font-size: 19px;
-  line-height: 2;
-}
-
-/* Misión, visión y objetivo */
-.about-detail h3,
-.objective-card h3 {
-  font-size: 25px;
-}
-
-.about-detail p,
-.objective-card p {
-  font-size: 18px;
-  line-height: 1.9;
-}
-
-/* Tarjetas de valores */
-.value-icon {
-  font-size: 42px;
-}
-
-.value-card h3 {
-  font-size: 24px;
-}
-
-.value-card p {
-  font-size: 17px;
-  line-height: 1.85;
-}
-
-/* Tarjetas ODS */
-.ods-card-number {
-  font-size: 40px;
-}
-
-.ods-card-title {
-  font-size: 19px;
-  line-height: 1.4;
-}
-
-.ods-card.is-expanded .ods-card-title {
-  font-size: 25px;
-}
-
-.ods-description {
-  font-size: 16px;
-  line-height: 1.85;
-}
-
-.ods-contribution {
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.ods-contribution strong {
-  font-size: 17px;
-}
-
-/* Actividades */
-.program-card h3 {
-  font-size: 29px;
-}
-
-.program-card > p {
-  font-size: 17px;
-  line-height: 1.9;
-}
-
-.program-tag {
-  font-size: 14px;
-}
-
-.justification h4 {
-  font-size: 21px;
-}
-
-.justification p {
-  font-size: 16px;
-  line-height: 1.95;
-}
-
-/* Fundadora */
-.team-name {
-  font-size: 30px;
-}
-
-.team-role {
-  font-size: 17px;
-}
-
-.team-info h3 {
-  font-size: 40px;
-}
-
-.team-description {
-  font-size: 18px;
-  line-height: 1.95;
-}
-
-.founder-quote p {
-  font-size: 17px;
-  line-height: 1.95;
-}
-
-.founder-quote cite {
-  font-size: 16px;
-}
-
-/* Galería */
-.gallery-empty h3 {
-  font-size: 26px;
-}
-
-.gallery-empty p {
-  font-size: 17px;
-  line-height: 1.9;
-}
-
-/* Contacto */
-.contact-card h2 {
-  font-size: 40px;
-}
-
-.contact-card p {
-  font-size: 19px;
-  line-height: 1.9;
-}
-
-.contact-button,
-.hero-button {
-  font-size: 17px;
-}
-
-/* Post-it de testimonios */
-.memory-note h3 {
-  font-size: 28px;
-}
-
-.memory-note p {
-  font-size: 19px;
-  line-height: 1.85;
-}
-
-.memory-note strong {
-  font-size: 16px;
-}
-
-/* Pie de página */
-.site-footer p {
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-/* Ajustes para pantallas pequeñas */
-@media (max-width:650px) {
-  .section-heading h2 {
-    font-size: 34px;
-  }
-
-  .section-heading p {
-    font-size: 16px;
-  }
-
-  .hero-text h1 {
-    font-size: 43px;
-  }
-
-  .hero-text p {
-    font-size: 17px;
-  }
-
-  .about-content p,
-  .about-detail p,
-  .objective-card p {
-    font-size: 16px;
-  }
-
-  .value-card h3 {
-    font-size: 21px;
-  }
-
-  .value-card p {
-    font-size: 15px;
-  }
-
-  .ods-card-number {
-    font-size: 32px;
-  }
-
-  .ods-card-title {
-    font-size: 15px;
-  }
-
-  .ods-card.is-expanded .ods-card-title {
-    font-size: 21px;
-  }
-
-  .program-card h3 {
-    font-size: 25px;
-  }
-
-  .justification p {
-    font-size: 15px;
-  }
-
-  .team-name {
-    font-size: 26px;
-  }
-
-  .team-info h3 {
-    font-size: 30px;
-  }
-
-  .team-description {
-    font-size: 16px;
-  }
-
-  .founder-quote p {
-    font-size: 15px;
-  }
-
-  .contact-card h2 {
-    font-size: 30px;
-  }
-
-  .contact-card p {
-    font-size: 16px;
-  }
-
-  .memory-note p {
-    font-size: 17px;
-  }
-}
-
 </style>
 </head>
-
 <body>
-
-<!-- INTRODUCCIÓN -->
-<div class="intro" id="intro">
-  <div class="intro-blob"></div><div class="intro-blob"></div>
-  <div class="intro-blob"></div><div class="intro-blob"></div>
-  <div class="intro-blob"></div><div class="intro-blob"></div>
-  <div class="intro-blob"></div><div class="intro-blob"></div>
-  <div class="intro-blob"></div><div class="intro-blob"></div>
-  <div class="intro-blob"></div><div class="intro-blob"></div>
-
-  <div class="intro-logo">
-    <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="Corazones en Acción">
-  </div>
-  <button class="skip-intro" id="skipIntro" type="button">Omitir intro</button>
-</div>
-
-<main class="home" id="inicio">
-
-  <!-- FONDO: 24 MANCHAS ANIMADAS -->
+<div class="home">
   <div class="home-blobs" aria-hidden="true">
-    <div class="home-blob hb1"></div>
-    <div class="home-blob hb2"></div>
-    <div class="home-blob hb3"></div>
-    <div class="home-blob hb4"></div>
-    <div class="home-blob hb5"></div>
-    <div class="home-blob hb6"></div>
-    <div class="home-blob hb7"></div>
-    <div class="home-blob hb8"></div>
-    <div class="home-blob hb9"></div>
-    <div class="home-blob hb10"></div>
-    <div class="home-blob hb11"></div>
-    <div class="home-blob hb12"></div>
-    <div class="home-blob hb13"></div>
-    <div class="home-blob hb14"></div>
-    <div class="home-blob hb15"></div>
-    <div class="home-blob hb16"></div>
-    <div class="home-blob hb17"></div>
-    <div class="home-blob hb18"></div>
-    <div class="home-blob hb19"></div>
-    <div class="home-blob hb20"></div>
-    <div class="home-blob hb21"></div>
-    <div class="home-blob hb22"></div>
-    <div class="home-blob hb23"></div>
-    <div class="home-blob hb24"></div>
+    <span class="home-blob hb1"></span><span class="home-blob hb2"></span>
+    <span class="home-blob hb3"></span><span class="home-blob hb4"></span>
+    <span class="home-blob hb5"></span><span class="home-blob hb6"></span>
+    <span class="home-blob hb7"></span><span class="home-blob hb8"></span>
+    <span class="home-blob hb9"></span><span class="home-blob hb10"></span>
+    <span class="home-blob hb11"></span><span class="home-blob hb12"></span>
+    <span class="home-blob hb13"></span><span class="home-blob hb14"></span>
+    <span class="home-blob hb15"></span><span class="home-blob hb16"></span>
+    <span class="home-blob hb17"></span><span class="home-blob hb18"></span>
+    <span class="home-blob hb19"></span><span class="home-blob hb20"></span>
+    <span class="home-blob hb21"></span><span class="home-blob hb22"></span>
+    <span class="home-blob hb23"></span><span class="home-blob hb24"></span>
   </div>
 
-  <!-- ENCABEZADO -->
-  <header class="site-header">
-    <a href="#inicio" class="brand-logo">
-      <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="Logo Corazones en Acción">
-    </a>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="#inicio">Inicio</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#valores">Valores</a>
-      <a href="#ods">ODS</a>
-      <a href="#programas">Actividades</a>
-      <a href="#equipo">Equipo</a>
-      <a href="#galeria">Galería</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#inicio" aria-label="Ir al inicio">
+        <img class="header-logo" src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="Corazones en Acción">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#valores">Valores</a>
+        <a href="#ods">ODS</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- PORTADA -->
-  <section class="hero">
-    <div class="hero-text">
-      <span class="hero-tag">CORAZONES EN ACCIÓN</span>
-      <h1>¡Iluminemos <span>su futuro!</span></h1>
-      <p>Cada sonrisa cuenta, cada gesto importa y cada pequeño momento puede convertirse en un recuerdo inolvidable. Juntos podemos crear un futuro lleno de esperanza.</p>
-      <a href="#nosotros" class="hero-button">Conoce nuestra labor</a>
-    </div>
-
-    <div class="hero-image">
-      <button class="memory-photo photo-float" type="button"
-        data-comment="Se sintió increíble estar ese día con los niños. Sus sonrisas y su alegría hicieron que fuera un momento inolvidable."
-        data-author="Nombre de la persona"
-        aria-label="Ver fotografía y testimonio">
-        <img src="NI%C3%91OYFUNDA.png" alt="Un recuerdo especial con los niños">
-      </button>
-      <span class="photo-hint">✨ Haz clic en la fotografía para descubrir este recuerdo</span>
-    </div>
-  </section>
-
-  <!-- NOSOTROS -->
-  <section class="section" id="nosotros">
-    <div class="section-heading">
-      <span>Conócenos</span>
-      <h2>¿Quiénes somos?</h2>
-      <p>Conoce más sobre nuestra historia, nuestra misión y el propósito que nos mueve.</p>
-    </div>
-
-    <div class="about-content">
-      <p>Somos una organización enfocada en el bienestar y desarrollo integral de las infancias, mediante acciones afirmativas que promueven la inclusión y el cambio social.</p>
-    </div>
-
-    <div class="about-team-photo-wrap">
-      <img class="about-team-photo photo-float" src="EQUIPO.png" alt="Equipo de Corazones en Acción" loading="lazy">
-    </div>
-
-    <div class="about-details">
-      <article class="about-detail">
-        <h3>💗 Nuestra misión</h3>
-        <p>Empoderar a las niñas y los niños para que conozcan, ejerzan y disfruten plenamente sus derechos humanos a través de la educación y la colaboración comunitaria.</p>
-      </article>
-      <article class="about-detail">
-        <h3>🌟 Nuestra visión</h3>
-        <p>Ser una organización referente en la promoción de los derechos humanos de las infancias, generando espacios donde puedan expresarse, participar y desarrollarse plenamente.</p>
-      </article>
-    </div>
-
-    <div class="objective-card">
-      <h3>¿Qué buscamos?</h3>
-      <p>Acompañar a las infancias para que crezcan libres, protegidas y con igualdad de oportunidades, creando espacios donde puedan expresarse, participar y desarrollarse plenamente como agentes de cambio en la sociedad.</p>
-    </div>
-  </section>
-
-  <!-- VALORES -->
-  <section class="section" id="valores">
-    <div class="section-heading">
-      <span>Lo que nos representa</span>
-      <h2>Nuestros valores</h2>
-      <p>Los principios que guían nuestras acciones y nuestro compromiso.</p>
-    </div>
-
-    <div class="values-grid">
-      <article class="value-card">
-        <span class="value-icon">⚖️</span>
-        <h3>Equidad</h3>
-        <p>Promover oportunidades y condiciones justas para todas las niñas, niños y adolescentes.</p>
-      </article>
-      <article class="value-card">
-        <span class="value-icon">📚</span>
-        <h3>Educación</h3>
-        <p>Impulsar el aprendizaje como una herramienta para el desarrollo y la transformación social.</p>
-      </article>
-      <article class="value-card">
-        <span class="value-icon">💗</span>
-        <h3>Empatía</h3>
-        <p>Comprender, escuchar y reconocer las necesidades y experiencias de los demás.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- OBJETIVOS DE DESARROLLO SOSTENIBLE -->
-  <section class="section ods-section" id="ods">
-    <div class="section-heading">
-      <span>Un compromiso con el futuro</span>
-      <h2>Objetivos de Desarrollo Sostenible</h2>
-      <p>Conoce los 17 objetivos que buscan construir un mundo más justo, inclusivo y sostenible. Haz clic en cada cuadro para descubrir más sobre ellos.</p>
-    </div>
-
-    <div class="ods-grid">
-
-      <article class="ods-card" style="background:#E5243B" data-ods="1">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">01</span><span class="ods-card-title">Fin de la pobreza</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Poner fin a la pobreza en todas sus formas y en todo el mundo.</p>
-          <div class="ods-contribution"><strong>¿Cómo nos relacionamos con este objetivo?</strong>Buscamos contribuir al bienestar de las infancias y promover oportunidades para su desarrollo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#DDA63A" data-ods="2">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">02</span><span class="ods-card-title">Hambre cero</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Poner fin al hambre, lograr la seguridad alimentaria y mejorar la nutrición.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#4C9F38" data-ods="3">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">03</span><span class="ods-card-title">Salud y bienestar</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Garantizar una vida sana y promover el bienestar para todas las personas.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>La salud y el bienestar forman parte de los ámbitos que buscamos atender para favorecer el desarrollo integral de las infancias.</div>
-          <button class="ods-photo-button memory-photo" type="button" data-comment="Aquí podrás escribir el testimonio relacionado con esta fotografía." data-author="Corazones en Acción">
-            <img src="3.png" alt="Acción relacionada con salud y bienestar" loading="lazy">
-            <span class="ods-photo-hint">✨ Haz clic para ampliar la fotografía</span>
-          </button>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#C5192D" data-ods="4">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">04</span><span class="ods-card-title">Educación de calidad</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Garantizar una educación inclusiva, equitativa y de calidad, y promover oportunidades de aprendizaje para todos.</p>
-          <div class="ods-contribution"><strong>¿Cómo contribuimos?</strong>A través de iniciativas como <b>Lectura en Acción</b>, buscamos combatir el rezago lector y promover el acceso a oportunidades de aprendizaje.</div>
-          <button class="ods-photo-button memory-photo" type="button" data-comment="Aquí podrás escribir el testimonio relacionado con Lectura en Acción y esta fotografía." data-author="Corazones en Acción">
-            <img src="4.png" alt="Acción relacionada con educación de calidad" loading="lazy">
-            <span class="ods-photo-hint">✨ Haz clic para ampliar la fotografía</span>
-          </button>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#FF3A21" data-ods="5">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">05</span><span class="ods-card-title">Igualdad de género</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Lograr la igualdad de género y empoderar a todas las mujeres y niñas.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Promovemos una visión de igualdad, respeto y oportunidades para todas las infancias.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#26BDE2" data-ods="6">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">06</span><span class="ods-card-title">Agua limpia y saneamiento</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Garantizar la disponibilidad de agua y su gestión sostenible y el saneamiento para todos.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#FCC30B" data-ods="7">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">07</span><span class="ods-card-title">Energía asequible y no contaminante</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Garantizar el acceso a una energía asequible, segura, sostenible y moderna.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#A21942" data-ods="8">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">08</span><span class="ods-card-title">Trabajo decente y crecimiento económico</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Promover el crecimiento económico inclusivo y sostenible, el empleo pleno y el trabajo decente.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#FD6925" data-ods="9">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">09</span><span class="ods-card-title">Industria, innovación e infraestructura</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Construir infraestructuras resilientes, promover la industrialización sostenible y fomentar la innovación.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#DD1367" data-ods="10">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">10</span><span class="ods-card-title">Reducción de las desigualdades</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Reducir la desigualdad en los países y entre ellos.</p>
-          <div class="ods-contribution"><strong>¿Cómo contribuimos?</strong>Nuestra labor busca promover la inclusión, la equidad y la igualdad de oportunidades para las infancias, reconociendo sus derechos y necesidades.</div>
-          <button class="ods-photo-button memory-photo" type="button" data-comment="Aquí podrás escribir el testimonio relacionado con la inclusión y la reducción de las desigualdades." data-author="Corazones en Acción">
-            <img src="10.png" alt="Acción relacionada con la reducción de las desigualdades" loading="lazy">
-            <span class="ods-photo-hint">✨ Haz clic para ampliar la fotografía</span>
-          </button>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#FD9D24" data-ods="11">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">11</span><span class="ods-card-title">Ciudades y comunidades sostenibles</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Lograr que las ciudades y los asentamientos humanos sean inclusivos, seguros, resilientes y sostenibles.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#BF8B2E" data-ods="12">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">12</span><span class="ods-card-title">Producción y consumo responsables</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Garantizar modalidades de consumo y producción sostenibles.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#3F7E44" data-ods="13">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">13</span><span class="ods-card-title">Acción por el clima</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Adoptar medidas urgentes para combatir el cambio climático y sus efectos.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#0A97D9" data-ods="14">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">14</span><span class="ods-card-title">Vida submarina</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Conservar y utilizar sosteniblemente los océanos, los mares y los recursos marinos.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#56C02B" data-ods="15">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">15</span><span class="ods-card-title">Vida de ecosistemas terrestres</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Proteger, restablecer y promover el uso sostenible de los ecosistemas terrestres.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Estamos preparando información sobre las acciones relacionadas con este objetivo.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#00689D" data-ods="16">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">16</span><span class="ods-card-title">Paz, justicia e instituciones sólidas</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Promover sociedades pacíficas e inclusivas, facilitar el acceso a la justicia y crear instituciones eficaces.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Promovemos el respeto a los derechos humanos de las infancias y su participación en la sociedad.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-      <article class="ods-card" style="background:#19486A" data-ods="17">
-        <button class="ods-trigger" type="button" aria-expanded="false">
-          <span class="ods-card-number">17</span><span class="ods-card-title">Alianzas para lograr los objetivos</span>
-        </button>
-        <span class="ods-card-symbol">♡</span>
-        <div class="ods-card-content">
-          <p class="ods-description">Fortalecer los medios de implementación y revitalizar las alianzas mundiales para el desarrollo sostenible.</p>
-          <div class="ods-contribution"><strong>Nuestro compromiso</strong>Nuestra misión reconoce la importancia de la educación y la colaboración comunitaria para generar cambios positivos.</div>
-        </div>
-        <button class="ods-close" type="button">Cerrar objetivo ↑</button>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ACTIVIDADES -->
-  <section class="section" id="programas">
-    <div class="section-heading">
-      <span>Nuestras actividades</span>
-      <h2>Lo que hacemos</h2>
-      <p>Conoce algunas de las actividades que hemos realizado para compartir, aprender y generar un impacto positivo.</p>
-    </div>
-
-    <div class="programs-grid">
-
-      <article class="program-card">
-        <span class="program-tag">Actividad realizada</span>
-        <h3>📚 Lectura en Acción</h3>
-        <p>Una iniciativa enfocada en combatir el rezago lector y promover una educación de calidad para niñas, niños, adolescentes y jóvenes.</p>
-
-        <div class="activity-photos">
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Lectura en Acción">
-            <img class="activity-photo" src="Lectura1.png" alt="Actividad Lectura en Acción, fotografía 1" loading="lazy">
-          </button>
-
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Lectura en Acción">
-            <img class="activity-photo" src="Lectura2.png" alt="Actividad Lectura en Acción, fotografía 2" loading="lazy">
-          </button>
-        </div>
-
-        <div class="justification">
-          <h4>¿Por qué nace esta iniciativa?</h4>
-          <p>En 2024, 24.2 millones de personas en México presentan rezago educativo, es decir, no completaron el nivel educativo que corresponde a su edad.</p>
-          <p>El rezago educativo afectó tanto a zonas urbanas (15.1 millones) como rurales (9.2 millones), con desigualdades claras entre regiones.</p>
-          <p>El rezago es especialmente alto en grupos vulnerables, como comunidades indígenas, donde una proporción significativa enfrenta barreras de acceso escolar y analfabetismo.</p>
-          <p class="final-message">📌 Estas cifras muestran que millones de niñas, niños, adolescentes y jóvenes enfrentan barreras para acceder y permanecer en el sistema educativo, lo cual limita sus oportunidades de desarrollo personal, profesional, social y ciudadano.</p>
-        </div>
-      </article>
-
-      <article class="program-card">
-        <span class="program-tag">Actividad realizada</span>
-        <h3>🤝 Ruta Solidaria</h3>
-
-        <div class="activity-photos">
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Ruta Solidaria">
-            <img class="activity-photo" src="RutaS1.png" alt="Actividad Ruta Solidaria, fotografía 1" loading="lazy">
-          </button>
-
-          <button class="memory-photo activity-photo-button photo-float" type="button"
-            data-comment="Aquí irá el testimonio del integrante del equipo que participó en esta actividad."
-            data-author="Nombre del integrante"
-            aria-label="Ver fotografía y testimonio de Ruta Solidaria">
-            <img class="activity-photo" src="RutaS2.png" alt="Actividad Ruta Solidaria, fotografía 2" loading="lazy">
-          </button>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- NUESTRO EQUIPO -->
-  <section class="section" id="equipo">
-    <div class="section-heading">
-      <span>Las personas detrás de esta labor</span>
-      <h2>Nuestro equipo</h2>
-      <p>Conoce a quienes impulsan este proyecto y trabajan para transformar realidades.</p>
-    </div>
-
-    <article class="team-card" id="founderCard">
-      <div class="team-photo-area">
-        <button class="team-photo-button" id="founderToggle" type="button" aria-expanded="false" aria-controls="founderInfo">
-          <span class="team-photo-wrap">
-            <img class="team-photo" src="FUNDADORA.png" alt="Rebeca Yaverino, fundadora de Corazones en Acción" loading="lazy">
-          </span>
-          <span class="team-name">Rebeca Yaverino</span>
-          <span class="team-role">Fundadora de Corazones en Acción</span>
-          <span class="team-hint" id="founderHint">✨ Haz clic para conocer más sobre ella</span>
-        </button>
-      </div>
-
-      <div class="team-info" id="founderInfo" aria-hidden="true">
-        <div class="team-info-inner">
-          <span class="team-label">Nuestra fundadora</span>
-          <h3>Rebeca Yaverino</h3>
-          <p class="team-description">A través de su compromiso y del deseo de hacer algo por los demás, nació un proyecto que reúne voluntades, suma esfuerzos y busca transformar realidades.</p>
-
-          <blockquote class="founder-quote">
-            <p>Ayer tuvimos el honor de recibir, a través de Corazones en Acción, una Mención Honorífica en la categoría de Innovación y Creatividad del Premio Estatal Yo por la Inclusión.<br><br>Me llena de orgullo ver cómo una idea que nació del deseo de hacer algo por los demás se ha convertido en un proyecto que reúne voluntades, suma esfuerzos y busca transformar realidades.</p>
-            <cite>Rebeca Yaverino</cite>
-          </blockquote>
-
-          <span class="team-close-hint">↑ Haz clic en la fotografía para regresar</span>
+  <main>
+    <section class="hero page-wrap" id="inicio">
+      <div class="hero-text">
+        <span class="hero-tag">PEQUEÑAS ACCIONES, GRANDES CAMBIOS</span>
+        <h1>Iluminemos <em>su futuro</em></h1>
+        <p>Creemos en el poder de las pequeñas acciones para transformar realidades. En Corazones en Acción trabajamos para que las niñas y los niños conozcan, ejerzan y disfruten plenamente sus derechos.</p>
+        <div class="hero-actions">
+          <a class="hero-button primary" href="#nosotros">Conócenos</a>
+          <a class="hero-button secondary" href="#actividades">Lo que hacemos</a>
         </div>
       </div>
-    </article>
-  </section>
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="NIÑOYFUNDA.png" alt="Iluminemos su futuro">
+        <div class="hero-sticker">Pequeñas acciones,<br>grandes cambios ♡</div>
+      </div>
+    </section>
 
-  <!-- GALERÍA -->
-  <section class="section" id="galeria">
-    <div class="section-heading">
-      <span>Recuerdos que nos inspiran</span>
-      <h2>Galería</h2>
-      <p>Fotografías y videos de nuestras actividades, eventos y momentos especiales.</p>
-    </div>
+    <section id="nosotros">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <span>Conócenos</span>
+          <h2>¿Quiénes somos?</h2>
+          <p>Somos una asociación comprometida con el bienestar y desarrollo integral de las infancias.</p>
+        </div>
+        <div class="about-grid">
+          <img class="about-image photo-float" src="EQUIPO.png" alt="Equipo de Corazones en Acción">
+          <div class="about-content">
+            <p>En Corazones en Acción creemos que todas las niñas y los niños merecen crecer en entornos donde sus derechos sean respetados, protegidos y promovidos. Impulsamos acciones afirmativas, inclusión y colaboración comunitaria para contribuir a una transformación social positiva.</p>
+            <div class="about-details">
+              <article class="about-detail">
+                <h3>Misión</h3>
+                <p>Empoderar a las infancias para que conozcan, ejerzan y disfruten plenamente sus derechos humanos mediante la educación y la colaboración comunitaria.</p>
+              </article>
+              <article class="about-detail">
+                <h3>Visión</h3>
+                <p>Ser una organización referente en la promoción de los derechos humanos de las infancias, creando espacios para expresarse, participar y desarrollarse.</p>
+              </article>
+            </div>
+            <article class="objective-card">
+              <h3>Nuestro objetivo</h3>
+              <p>Acompañar a las niñas y los niños para que crezcan libres, protegidos y con igualdad de oportunidades.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="gallery-empty">
-      <span class="gallery-empty-icon">📸💗</span>
-      <h3>Muy pronto compartiremos nuestros recuerdos</h3>
-      <p>Estamos preparando este espacio para reunir fotografías y videos de los momentos que dan vida a Corazones en Acción.</p>
-    </div>
-  </section>
+    <section id="valores">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <span>Lo que nos mueve</span>
+          <h2>Nuestros valores</h2>
+          <p>Principios que guían cada una de nuestras acciones.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card"><div class="value-icon">⚖️</div><h3>Equidad</h3><p>Promovemos oportunidades justas para que cada niña y niño pueda desarrollarse plenamente.</p></article>
+          <article class="value-card"><div class="value-icon">📚</div><h3>Educación</h3><p>Creemos en la educación como una herramienta para abrir oportunidades y transformar vidas.</p></article>
+          <article class="value-card"><div class="value-icon">💗</div><h3>Empatía</h3><p>Escuchamos, comprendemos y acompañamos las realidades de quienes nos rodean.</p></article>
+        </div>
+      </div>
+    </section>
 
-  <!-- CONTACTO -->
-  <section class="section" id="contacto">
-    <div class="contact-card">
-      <h2>¡Seamos parte del cambio! 💗</h2>
-      <p>Cada persona puede aportar algo especial. Acércate a nosotros y descubre cómo puedes formar parte de Corazones en Acción.</p>
-      <a href="mailto:corazonesaccion.mx@hotmail.com" class="contact-button">Contáctanos</a>
-    </div>
-  </section>
+    <section id="ods">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <span>Un compromiso compartido</span>
+          <h2>Objetivos de Desarrollo Sostenible</h2>
+          <p>Conoce los 17 objetivos globales y cómo se relacionan con la construcción de un futuro más justo para las infancias.</p>
+        </div>
+        <div class="ods-grid" id="odsGrid">
+          <button class="ods-card" style="background:#E5243B" data-ods="1"><span class="ods-card-number">01</span><span class="ods-card-title">Fin de la pobreza</span><div class="ods-card-content"><p class="ods-description">Poner fin a la pobreza en todas sus formas y en todo el mundo.</p><p class="ods-contribution">La organización busca acompañar a comunidades y familias en situación de vulnerabilidad mediante acciones solidarias y colaboración comunitaria.</p></div></button>
+          <button class="ods-card" style="background:#DDA63A" data-ods="2"><span class="ods-card-number">02</span><span class="ods-card-title">Hambre cero</span><div class="ods-card-content"><p class="ods-description">Poner fin al hambre, lograr la seguridad alimentaria y mejorar la nutrición.</p><p class="ods-contribution">Las iniciativas de apoyo comunitario y entrega de alimentos se relacionan con el propósito de contribuir al bienestar de las familias.</p></div></button>
+          <button class="ods-card" style="background:#4C9F38" data-ods="3"><span class="ods-card-number">03</span><span class="ods-card-title">Salud y bienestar</span><div class="ods-card-content"><p class="ods-description">Garantizar una vida sana y promover el bienestar para todas las personas en todas las edades.</p><p class="ods-contribution">El bienestar integral de las infancias es parte de nuestro compromiso, incluyendo el acompañamiento emocional y las actividades de risoterapia.</p><img src="3.png" alt="ODS 3 Salud y bienestar" style="width:100%;max-height:190px;object-fit:contain;margin-top:15px"></div></button>
+          <button class="ods-card" style="background:#C5192D" data-ods="4"><span class="ods-card-number">04</span><span class="ods-card-title">Educación de calidad</span><div class="ods-card-content"><p class="ods-description">Garantizar una educación inclusiva, equitativa y de calidad, y promover oportunidades de aprendizaje durante toda la vida.</p><p class="ods-contribution">A través de Lectura en Acción promovemos la lectura, la comprensión lectora y el aprendizaje de niñas y niños.</p><img src="4.png" alt="ODS 4 Educación de calidad" style="width:100%;max-height:190px;object-fit:contain;margin-top:15px"></div></button>
+          <button class="ods-card" style="background:#FF3A21" data-ods="5"><span class="ods-card-number">05</span><span class="ods-card-title">Igualdad de género</span><div class="ods-card-content"><p class="ods-description">Lograr la igualdad de género y empoderar a todas las mujeres y las niñas.</p><p class="ods-contribution">Promover el respeto, la igualdad de oportunidades y el reconocimiento de los derechos de todas las infancias contribuye a una sociedad más justa.</p></div></button>
+          <button class="ods-card" style="background:#26BDE2" data-ods="6"><span class="ods-card-number">06</span><span class="ods-card-title">Agua limpia y saneamiento</span><div class="ods-card-content"><p class="ods-description">Garantizar la disponibilidad de agua y su gestión sostenible y el saneamiento para todos.</p><p class="ods-contribution">El acceso al agua limpia y al saneamiento es una condición importante para la salud, la dignidad y el desarrollo de las comunidades.</p></div></button>
+          <button class="ods-card" style="background:#FCC30B" data-ods="7"><span class="ods-card-number">07</span><span class="ods-card-title">Energía asequible y no contaminante</span><div class="ods-card-content"><p class="ods-description">Garantizar el acceso a una energía asequible, segura, sostenible y moderna.</p><p class="ods-contribution">Reconocemos la importancia de que todas las comunidades cuenten con condiciones dignas para su desarrollo.</p></div></button>
+          <button class="ods-card" style="background:#A21942" data-ods="8"><span class="ods-card-number">08</span><span class="ods-card-title">Trabajo decente y crecimiento económico</span><div class="ods-card-content"><p class="ods-description">Promover el crecimiento económico inclusivo y sostenible, el empleo y el trabajo decente para todos.</p><p class="ods-contribution">El desarrollo integral de las infancias también implica construir oportunidades para su futuro.</p></div></button>
+          <button class="ods-card" style="background:#FD6925" data-ods="9"><span class="ods-card-number">09</span><span class="ods-card-title">Industria, innovación e infraestructura</span><div class="ods-card-content"><p class="ods-description">Construir infraestructuras resilientes, promover la industrialización sostenible y fomentar la innovación.</p><p class="ods-contribution">Impulsamos iniciativas creativas y colaborativas que permiten acercar oportunidades de aprendizaje y participación.</p></div></button>
+          <button class="ods-card" style="background:#DD1367" data-ods="10"><span class="ods-card-number">10</span><span class="ods-card-title">Reducción de las desigualdades</span><div class="ods-card-content"><p class="ods-description">Reducir la desigualdad en los países y entre ellos.</p><p class="ods-contribution">Trabajamos desde la inclusión, la equidad y los derechos humanos para que las infancias tengan igualdad de oportunidades.</p><img src="10.png" alt="ODS 10 Reducción de las desigualdades" style="width:100%;max-height:190px;object-fit:contain;margin-top:15px"></div></button>
+          <button class="ods-card" style="background:#FD9D24" data-ods="11"><span class="ods-card-number">11</span><span class="ods-card-title">Ciudades y comunidades sostenibles</span><div class="ods-card-content"><p class="ods-description">Lograr que las ciudades y los asentamientos humanos sean inclusivos, seguros, resilientes y sostenibles.</p><p class="ods-contribution">La colaboración con comunidades y familias fortalece los espacios donde las infancias crecen y se desarrollan.</p></div></button>
+          <button class="ods-card" style="background:#BF8B2E" data-ods="12"><span class="ods-card-number">12</span><span class="ods-card-title">Producción y consumo responsables</span><div class="ods-card-content"><p class="ods-description">Garantizar modalidades de consumo y producción sostenibles.</p><p class="ods-contribution">Las campañas de recolección y donación fomentan el aprovechamiento solidario de recursos y artículos que pueden apoyar a otras personas.</p></div></button>
+          <button class="ods-card" style="background:#3F7E44" data-ods="13"><span class="ods-card-number">13</span><span class="ods-card-title">Acción por el clima</span><div class="ods-card-content"><p class="ods-description">Adoptar medidas urgentes para combatir el cambio climático y sus efectos.</p><p class="ods-contribution">Reconocemos la importancia de construir conciencia y cuidar el entorno para las generaciones presentes y futuras.</p></div></button>
+          <button class="ods-card" style="background:#0A97D9" data-ods="14"><span class="ods-card-number">14</span><span class="ods-card-title">Vida submarina</span><div class="ods-card-content"><p class="ods-description">Conservar y utilizar sosteniblemente los océanos, los mares y los recursos marinos.</p><p class="ods-contribution">La protección del medio ambiente forma parte de la construcción de un futuro sostenible para las próximas generaciones.</p></div></button>
+          <button class="ods-card" style="background:#56C02B" data-ods="15"><span class="ods-card-number">15</span><span class="ods-card-title">Vida de ecosistemas terrestres</span><div class="ods-card-content"><p class="ods-description">Proteger, restablecer y promover el uso sostenible de los ecosistemas terrestres.</p><p class="ods-contribution">Promover el cuidado de nuestro entorno ayuda a construir comunidades responsables y comprometidas.</p></div></button>
+          <button class="ods-card" style="background:#00689D" data-ods="16"><span class="ods-card-number">16</span><span class="ods-card-title">Paz, justicia e instituciones sólidas</span><div class="ods-card-content"><p class="ods-description">Promover sociedades pacíficas e inclusivas y garantizar el acceso a la justicia.</p><p class="ods-contribution">La promoción y defensa de los derechos humanos de las infancias es parte central de nuestra razón de ser.</p></div></button>
+          <button class="ods-card" style="background:#19486A" data-ods="17"><span class="ods-card-number">17</span><span class="ods-card-title">Alianzas para lograr los objetivos</span><div class="ods-card-content"><p class="ods-description">Fortalecer los medios de implementación y revitalizar las alianzas mundiales para el desarrollo sostenible.</p><p class="ods-contribution">Creemos en la colaboración entre personas, comunidades e instituciones para multiplicar el impacto de las acciones.</p></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <span>Manos a la obra</span>
+          <h2>Actividades</h2>
+          <p>Conoce algunas de las acciones con las que buscamos acompañar y apoyar a las infancias y sus comunidades.</p>
+        </div>
+        <div class="programs-grid">
+          <article class="program-card">
+            <img src="Lectura1.png" alt="Lectura en Acción" loading="lazy">
+            <div class="program-card-body">
+              <span class="program-tag">EDUCACIÓN</span>
+              <h3>Lectura en Acción</h3>
+              <p>Una iniciativa para acercar la lectura a niñas y niños mediante actividades educativas y dinámicas que fortalecen el aprendizaje y la comprensión lectora.</p>
+              <div class="justification">
+                <h4>¿Por qué es importante?</h4>
+                <p>En 2024, 24.2 millones de personas en México presentaban rezago educativo: 15.1 millones en zonas urbanas y 9.2 millones en zonas rurales. Esta situación afecta especialmente a grupos en condición de vulnerabilidad, como las comunidades indígenas, y limita oportunidades de desarrollo.</p>
+              </div>
+              <img src="Lectura2.png" alt="Actividad de Lectura en Acción" loading="lazy" style="height:190px;border-radius:15px;margin-top:18px">
+            </div>
+          </article>
+          <article class="program-card">
+            <img src="RutaS1.png" alt="Ruta Solidaria" loading="lazy">
+            <div class="program-card-body">
+              <span class="program-tag">SOLIDARIDAD</span>
+              <h3>Ruta Solidaria</h3>
+              <p>Una iniciativa de apoyo comunitario que busca acercar donaciones y acompañamiento a familias y comunidades que lo necesitan.</p>
+              <img src="RutaS2.png" alt="Jornada de Ruta Solidaria" loading="lazy" style="height:190px;border-radius:15px;margin-top:18px">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section" id="equipo">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <span>Las personas detrás de cada acción</span>
+          <h2>Nuestro equipo</h2>
+          <p>Personas que comparten el compromiso de acompañar, ayudar y construir un futuro con más oportunidades para las infancias. Conoce sus experiencias en Corazones en Acción.</p>
+        </div>
+
+        <div class="team-grid">
+
+          <!-- REBECA YAVERINO -->
+          <article class="team-card">
+            <button class="team-trigger" type="button" aria-expanded="false">
+              <span class="team-photo-wrap">
+                <img class="team-photo" src="FUNDADORA.png" alt="Rebeca Yaverino, fundadora de Corazones en Acción" loading="lazy">
+              </span>
+              <span class="team-heading">
+                <span class="team-name">Rebeca Yaverino</span>
+                <span class="team-role">FUNDADORA</span>
+                <span class="team-open-hint">Conoce su historia ↗</span>
+              </span>
+            </button>
+            <div class="team-info">
+              <div class="team-info-inner">
+                <div class="team-info-panel">
+                  <img class="team-info-image" src="FUNDADORA.png" alt="Rebeca Yaverino">
+                  <div class="team-note">
+                    <h3>Una idea que transforma</h3>
+                    <p>Ayer tuvimos el honor de recibir, a través de Corazones en Acción, una Mención Honorífica en la categoría de Innovación y Creatividad del Premio Estatal Yo por la Inclusión.
+
+Me llena de orgullo ver cómo una idea que nació del deseo de hacer algo por los demás se ha convertido en un proyecto que reúne voluntades, suma esfuerzos y busca transformar realidades.</p>
+                    <cite>Rebeca Yaverino</cite>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ESTEFANIA AMADOR -->
+          <article class="team-card">
+            <button class="team-trigger" type="button" aria-expanded="false">
+              <span class="team-photo-wrap">
+                <img class="team-photo" src="AMORDEMIVIDA.png" alt="Estefanía Amador, integrante de Corazones en Acción" loading="lazy">
+              </span>
+              <span class="team-heading">
+                <span class="team-name">Estefanía Amador</span>
+                <span class="team-role">VOLUNTARIA</span>
+                <span class="team-open-hint">Conoce su historia ↗</span>
+              </span>
+            </button>
+            <div class="team-info">
+              <div class="team-info-inner">
+                <div class="team-info-panel">
+                  <img class="team-info-image" src="AMORDEMIVIDA.png" alt="Estefanía Amador">
+                  <div class="team-note">
+                    <h3>Lo que significa ayudar</h3>
+                    <p>Comencé en Corazones en Acción hace nueve meses, con la esperanza de poder aportar a su causa. Recuerdo que mi primera actividad fue la Ruta Solidaria y me encantó la manera en que trabaja el equipo y lo bien recibido que es por la comunidad. Esto me motivó a seguir participando en las actividades, cada una diferente y con la oportunidad de acercarme a las infancias y brindarles un poco de apoyo.
+
+Recuerdo especialmente una ocasión en la que tuvimos un problema con nuestro medio de transporte y los familiares de los pequeños nos ayudaron a solucionarlo sin dudarlo. Fue ahí cuando me di cuenta de que todo lo que hacemos también nos es retribuido; no solamente ayudamos a sembrar cosas buenas en las infancias, sino también en todas las personas que forman parte de estas experiencias, incluyéndonos a nosotros mismos.
+
+Gracias a estas vivencias he aprendido a ser más consciente de mi entorno y a entender que nadie debería permanecer ajeno a las problemáticas sociales. Que sí podemos hacer algo al respecto y que somos muchas las personas que queremos hacerlo.
+
+En Corazones en Acción me enseñaron que el primer paso nunca debería ser difícil.</p>
+                    <cite>Estefanía Amador</cite>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ALEXANDRA ZERTUCHE -->
+          <article class="team-card">
+            <button class="team-trigger" type="button" aria-expanded="false">
+              <span class="team-photo-wrap">
+                <img class="team-photo" src="alxandra.png" alt="Alexandra Zertuche, integrante de Corazones en Acción" loading="lazy">
+              </span>
+              <span class="team-heading">
+                <span class="team-name">Alexandra Zertuche</span>
+                <span class="team-role">VOLUNTARIA</span>
+                <span class="team-open-hint">Conoce su historia ↗</span>
+              </span>
+            </button>
+            <div class="team-info">
+              <div class="team-info-inner">
+                <div class="team-info-panel">
+                  <img class="team-info-image" src="alxandra.png" alt="Alexandra Zertuche">
+                  <div class="team-note">
+                    <h3>Pequeños actos, grandes cambios</h3>
+                    <p>Mi experiencia en la asociación Corazones en Acción fue muy bonita y significativa. Me gustó mucho participar en las visitas al Hospital Materno, donde realizábamos actividades como risoterapia para alegrar a los niños. También participé en Letras en Acción, enseñándoles a leer a través de distintas actividades en ejidos, y en la entrega de ropa en estos y comunidades que lo necesitaban. Sin duda, fue una experiencia que me permitió aprender el valor de ayudar a los demás y comprender que pequeños actos pueden hacer una gran diferencia en la vida de las personas.</p>
+                    <cite>Alexandra Zertuche</cite>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- JIMENA ORTIZ -->
+          <article class="team-card">
+            <button class="team-trigger" type="button" aria-expanded="false">
+              <span class="team-photo-wrap">
+                <img class="team-photo" src="Jimena.png" alt="Jimena Ortiz, integrante de Corazones en Acción" loading="lazy">
+              </span>
+              <span class="team-heading">
+                <span class="team-name">Jimena Ortiz</span>
+                <span class="team-role">VOLUNTARIA</span>
+                <span class="team-open-hint">Conoce su historia ↗</span>
+              </span>
+            </button>
+            <div class="team-info">
+              <div class="team-info-inner">
+                <div class="team-info-panel">
+                  <img class="team-info-image" src="Jimena.png" alt="Jimena Ortiz">
+                  <div class="team-note">
+                    <h3>Un pequeño gesto importa</h3>
+                    <p>Una de las actividades que más me ha marcado de Corazones en Acción es cuando vamos al Hospital General a repartir comida y ropa a las familias que están acompañando a sus pacientes. Creo que es de esas experiencias que te hacen detenerte un momento y darte cuenta de muchas cosas. A veces llegamos y nos encontramos con familias que prácticamente no tienen nada, que llevan horas o incluso días ahí, pasando hambre, frío, cansancio y, sobre todo, la desesperación de no saber qué va a pasar con sus familiares. Y algo que siempre se me queda muy presente es ver cómo algo tan sencillo como ofrecerles un pedazo de pan o un café puede significar tanto para ellos. A veces te agradecen con una sonrisa o con un Dios te bendiga. Creo que ahí es cuando entiendes que no necesitas hacer algo enorme para ayudar a alguien. A veces basta con compartir un poquito de lo que tienes, acercarte y hacerles saber que alguien está pensando en ellos. Son experiencias que me recuerdan por qué empecé a formar parte de esto y que me hacen valorar muchísimo lo que tenemos. Porque al final, tal vez nosotros no podamos resolver todo lo que están viviendo esas familias, pero sí podemos hacer que, aunque sea por un ratito, su día sea un poquito más fácil.</p>
+                    <cite>Jimena Ortiz</cite>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="page-wrap">
+        <div class="section-heading">
+          <span>Momentos que nos inspiran</span>
+          <h2>Galería</h2>
+          <p>Cada fotografía cuenta una historia de solidaridad, aprendizaje y esperanza.</p>
+        </div>
+        <div class="gallery-empty">
+          <h3>Muy pronto, más momentos para compartir ♡</h3>
+          <p>Estamos preparando una galería con fotografías y videos de nuestras actividades.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="page-wrap">
+        <div class="contact-card">
+          <span class="hero-tag">Súmate al cambio</span>
+          <h2>¡Hagamos algo grande juntos!</h2>
+          <p>Cada acción cuenta. Si quieres conocer más sobre nuestro trabajo, colaborar o formar parte de Corazones en Acción, nos encantará escucharte.</p>
+          <div class="contact-actions">
+            <a class="contact-button" href="mailto:corazonesaccion.mx@hotmail.com">Escríbenos</a>
+            <a class="hero-button secondary" href="https://www.instagram.com/corazones.accion/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    <p>© 2026 Corazones en Acción. Todos los derechos reservados.</p>
-    <p>Hecho con 💗 para iluminar futuros.</p>
+    <p>© <span id="year"></span> Corazones en Acción. Pequeñas acciones, grandes cambios. ♡</p>
   </footer>
-
-</main>
-
-<!-- ACCESOS FLOTANTES -->
-<div class="floating-actions" id="floatingActions" aria-label="Accesos rápidos">
-  <button class="floating-action back-to-top" id="backToTop" type="button" aria-label="Volver al inicio" title="Volver al inicio">
-    <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="">
-  </button>
-
-  <a class="floating-action instagram" href="https://www.instagram.com/corazones.accion/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de Corazones en Acción" title="Instagram de Corazones en Acción">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-      <circle cx="12" cy="12" r="4"></circle>
-      <circle cx="17.5" cy="6.5" r="1"></circle>
-    </svg>
-  </a>
 </div>
 
-<!-- VENTANA DE FOTOGRAFÍA / POST-IT -->
-<div class="memory-modal" id="memoryModal" role="dialog" aria-modal="true" aria-label="Recuerdo y testimonio" aria-hidden="true">
-  <div class="memory-content">
-    <button class="memory-close" id="memoryClose" type="button" aria-label="Cerrar ventana">×</button>
-    <img class="memory-expanded-image" id="memoryExpandedImage" src="" alt="">
-    <div class="memory-note">
-      <h3>Un recuerdo especial 💛</h3>
-      <p id="memoryComment"></p>
-      <strong id="memoryAuthor"></strong>
-    </div>
-  </div>
+<div class="floating-buttons">
+  <button class="float-button" id="backToTop" aria-label="Volver al inicio">
+    <img src="Captura%20de%20pantalla%202026-12-05%20022812-fotor-bg-remover-2026120523126.png" alt="Volver al inicio">
+  </button>
+  <a class="float-button float-instagram" href="https://www.instagram.com/corazones.accion/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
 </div>
 
 <script>
-/* INTRODUCCIÓN */
-const intro=document.getElementById("intro");
-const skipIntro=document.getElementById("skipIntro");
-let introFinished=false;
+document.getElementById("year").textContent=new Date().getFullYear();
 
-function finishIntro(){
-  if(introFinished)return;
-  introFinished=true;
-  intro.classList.add("hide");
-}
-
-const introDuration=window.matchMedia("(prefers-reduced-motion: reduce)").matches?2500:6000;
-const introTimer=setTimeout(finishIntro,introDuration);
-
-skipIntro.addEventListener("click",()=>{
-  clearTimeout(introTimer);
-  finishIntro();
+/* MENÚ MÓVIL */
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+menuToggle.addEventListener("click",()=>{
+  mainNav.classList.toggle("is-open");
+});
+mainNav.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>mainNav.classList.remove("is-open"));
 });
 
-/* FOTOGRAFÍAS Y TESTIMONIOS */
-const memoryModal=document.getElementById("memoryModal");
-const memoryClose=document.getElementById("memoryClose");
-const expandedImage=document.getElementById("memoryExpandedImage");
-const memoryComment=document.getElementById("memoryComment");
-const memoryAuthor=document.getElementById("memoryAuthor");
-let previousFocus=null;
-
-function openMemory(photo){
-  const image=photo.querySelector("img");
-  if(!image)return;
-
-  previousFocus=photo;
-  expandedImage.src=image.src;
-  expandedImage.alt=image.alt;
-  memoryComment.textContent=photo.dataset.comment||"Un recuerdo para compartir.";
-  memoryAuthor.textContent="— "+(photo.dataset.author||"Anónimo");
-
-  memoryModal.classList.add("active");
-  memoryModal.setAttribute("aria-hidden","false");
-  document.body.style.overflow="hidden";
-  memoryClose.focus();
-}
-
-document.querySelectorAll(".memory-photo").forEach(photo=>{
-  photo.addEventListener("click",event=>{
-    event.stopPropagation();
-    openMemory(photo);
-  });
-});
-
-function closeMemory(){
-  memoryModal.classList.remove("active");
-  memoryModal.setAttribute("aria-hidden","true");
-  document.body.style.overflow="";
-  expandedImage.src="";
-
-  if(previousFocus)previousFocus.focus();
-}
-
-memoryClose.addEventListener("click",closeMemory);
-
-memoryModal.addEventListener("click",event=>{
-  if(event.target===memoryModal)closeMemory();
-});
-
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&memoryModal.classList.contains("active"))closeMemory();
-});
-
-/* OBJETIVOS ODS */
-const odsCards=document.querySelectorAll(".ods-card");
-
-odsCards.forEach(card=>{
-  const trigger=card.querySelector(".ods-trigger");
-  const closeButton=card.querySelector(".ods-close");
-
-  function toggleCard(){
-    const wasOpen=card.classList.contains("is-expanded");
-
-    odsCards.forEach(other=>{
-      other.classList.remove("is-expanded");
-      const otherTrigger=other.querySelector(".ods-trigger");
-
-      if(otherTrigger)otherTrigger.setAttribute("aria-expanded","false");
-    });
-
-    if(!wasOpen){
-      card.classList.add("is-expanded");
-      trigger.setAttribute("aria-expanded","true");
-    }
-  }
-
-  trigger.addEventListener("click",toggleCard);
-
-  closeButton.addEventListener("click",()=>{
-    card.classList.remove("is-expanded");
-    trigger.setAttribute("aria-expanded","false");
-  });
-});
-
-/* FUNDADORA INTERACTIVA */
-const founderCard=document.getElementById("founderCard");
-const founderToggle=document.getElementById("founderToggle");
-const founderInfo=document.getElementById("founderInfo");
-const founderHint=document.getElementById("founderHint");
-
-founderToggle.addEventListener("click",()=>{
-  const isOpen=founderCard.classList.toggle("is-open");
-
-  founderToggle.setAttribute("aria-expanded",String(isOpen));
-  founderInfo.setAttribute("aria-hidden",String(!isOpen));
-
-  founderHint.textContent=isOpen
-    ?"✨ Haz clic nuevamente para regresar"
-    :"✨ Haz clic para conocer más sobre ella";
-});
-
-/* LOGO FLOTANTE E INSTAGRAM */
-const siteHeader=document.querySelector(".site-header");
-const floatingActions=document.getElementById("floatingActions");
+/* LOGO FLOTANTE Y REGRESO AL INICIO */
+const siteHeader=document.getElementById("siteHeader");
 const backToTop=document.getElementById("backToTop");
-
-function updateFloatingActions(){
-  const shouldShow=window.scrollY>220;
-  floatingActions.classList.toggle("visible",shouldShow);
-  siteHeader.classList.toggle("logo-hidden",shouldShow);
-}
-
-window.addEventListener("scroll",updateFloatingActions,{passive:true});
-updateFloatingActions();
-
+window.addEventListener("scroll",()=>{
+  if(window.scrollY>180) siteHeader.classList.add("header-hidden");
+  else siteHeader.classList.remove("header-hidden");
+});
 backToTop.addEventListener("click",()=>{
   window.scrollTo({
     top:0,
     behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"
   });
 });
-</script>
 
+/* TARJETAS ODS EXPANSIBLES */
+document.querySelectorAll(".ods-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const wasOpen=card.classList.contains("is-expanded");
+    document.querySelectorAll(".ods-card").forEach(item=>item.classList.remove("is-expanded"));
+    if(!wasOpen) card.classList.add("is-expanded");
+  });
+});
+
+/* TARJETAS DEL EQUIPO: UNA ABIERTA A LA VEZ */
+const teamCards=document.querySelectorAll(".team-card");
+teamCards.forEach(card=>{
+  const trigger=card.querySelector(".team-trigger");
+  trigger.addEventListener("click",()=>{
+    const wasOpen=card.classList.contains("is-open");
+    teamCards.forEach(item=>{
+      item.classList.remove("is-open");
+      item.querySelector(".team-trigger").setAttribute("aria-expanded","false");
+    });
+    if(!wasOpen){
+      card.classList.add("is-open");
+      trigger.setAttribute("aria-expanded","true");
+    }
+  });
+});
+</script>
 </body>
 </html>
